@@ -6,7 +6,7 @@
 | `plugin/giannilabbate-core/` | Plugin core: moduli newsletter e contatti (Brevo), SEO di base, redirect 301, pulizie |
 | `tools/` | Generatore di template e pattern (`build.py`) e sorgenti dell'avatar animato |
 | `.github/workflows/release.yml` | Crea gli zip di tema e plugin |
-| `.github/workflows/deploy.yml` | Pubblica tema e plugin su Netsons via SSH |
+| `.github/workflows/deploy.yml` | Pubblica tema e plugin su Netsons via FTPS |
 
 Le guide d'uso sono in `theme/giannilabbate/LEGGIMI.md` e `plugin/giannilabbate-core/LEGGIMI.md`.
 
@@ -19,24 +19,27 @@ Poi in WordPress: Aspetto → Temi → Carica tema (oppure Plugin → Aggiungi n
 
 ## Pubblicazione automatica su Netsons
 
-`.github/workflows/deploy.yml` copia tema e plugin sul sito a ogni push su `main` che modifica `theme/` o `plugin/` (oppure a mano: Actions → *Pubblica su Netsons* → *Run workflow*). Tocca solo le due cartelle `wp-content/themes/giannilabbate` e `wp-content/plugins/giannilabbate-core`.
+`.github/workflows/deploy.yml` copia tema e plugin sul sito via FTP cifrato (FTPS) a ogni push su `main` che modifica `theme/` o `plugin/` (oppure a mano: Actions → *Pubblica su Netsons* → *Run workflow*). Copia solo i file cambiati.
 
-Configurazione, una volta sola (tutto da browser, niente terminale):
+Configurazione, una volta sola:
 
-1. **cPanel Netsons** → Sicurezza → *Accesso SSH* → *Gestisci chiavi SSH* → **Genera una nuova chiave**: nome `github`, password vuota, tipo Ed25519 (o RSA 4096). Poi, nell'elenco delle chiavi pubbliche, *Gestisci* → **Autorizza**. Nell'elenco delle chiavi private, *Visualizza/Scarica* → copia il testo.
-2. **GitHub** → repo → Settings → Secrets and variables → Actions → *New repository secret*, tre volte:
+1. **cPanel Netsons** → File → **Account FTP** → *Aggiungi account FTP*:
+   - Accesso: `github`
+   - Password: generala con il pulsante e copiala
+   - Directory: `public_html/wp-content` (la cartella `wp-content` del tuo WordPress)
+   Così l'account vede solo `wp-content` e non il resto del sito.
+2. Nella stessa pagina, accanto al nuovo account → *Configura client FTP*: annota il **server** (es. `ftp.giannilabbate.com` o `srvXXX.netsons.com`) e il **nome utente completo** (es. `github@giannilabbate.com`).
+3. **GitHub** → repo → Settings → Secrets and variables → Actions → *New repository secret*, tre volte:
 
 | Secret | Valore |
 |---|---|
-| `NETSONS_SSH_KEY` | il testo della chiave privata copiato al passo 1 (tutto, righe BEGIN/END comprese) |
-| `NETSONS_USER` | il nome utente cPanel (in alto a destra o in *Informazioni generali*) |
-| `NETSONS_HOST` | il server (*Informazioni generali* → nome host / server, es. `srv123.netsons.com`) |
+| `FTP_SERVER` | il server del passo 2 |
+| `FTP_USERNAME` | il nome utente completo del passo 2 |
+| `FTP_PASSWORD` | la password del passo 1 |
 
-3. GitHub → Actions → *Pubblica su Netsons* → **Run workflow**. Verde = fatto. Rosso = apri l'esecuzione e leggi il messaggio.
+4. GitHub → Actions → *Pubblica su Netsons* → **Run workflow**. Verde = fatto.
 
-Facoltativi: `NETSONS_WP_PATH` se WordPress non è in `/home/UTENTE/public_html`; `NETSONS_PORT` se la porta SSH non è `65100`; `NETSONS_KNOWN_HOSTS` per fissare l'impronta del server.
-
-Prima di copiare, l'Action controlla che nel percorso ci sia `wp-config.php`: se il percorso è sbagliato si ferma senza scrivere nulla.
+Se fallisce con un errore di certificato o TLS, prova come server il nome `srvXXX.netsons.com` mostrato in cPanel; come ultima risorsa aggiungi il secret `FTP_PROTOCOL` con valore `ftp` (non cifrato, sconsigliato).
 
 ## Rigenerare template e pattern
 
