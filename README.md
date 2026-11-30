@@ -21,24 +21,20 @@ Poi in WordPress: Aspetto → Temi → Carica tema (oppure Plugin → Aggiungi n
 
 `.github/workflows/deploy.yml` copia tema e plugin sul sito a ogni push su `main` che modifica `theme/` o `plugin/` (oppure a mano: Actions → *Pubblica su Netsons* → *Run workflow*). Tocca solo le due cartelle `wp-content/themes/giannilabbate` e `wp-content/plugins/giannilabbate-core`.
 
-Configurazione, una volta sola:
+Configurazione, una volta sola (tutto da browser, niente terminale):
 
-1. **Chiave SSH** sul tuo computer: `ssh-keygen -t ed25519 -f ~/.ssh/netsons_deploy -N "" -C "github-deploy"`
-2. **cPanel Netsons** → Sicurezza → *Accesso SSH* → *Gestisci chiavi SSH* → *Importa chiave*: incolla il contenuto di `netsons_deploy.pub`, poi *Gestisci* → **Autorizza**.
-3. **Prova** dal terminale: `ssh -p 65100 -i ~/.ssh/netsons_deploy UTENTE@SERVER.netsons.com` (utente e server sono nel riepilogo di cPanel). Una volta dentro, `ls` ti mostra la cartella del sito (di solito `public_html`).
-4. **Impronta del server**: `ssh-keyscan -p 65100 SERVER.netsons.com`
-5. **GitHub** → repo → Settings → Secrets and variables → Actions → *New repository secret*:
+1. **cPanel Netsons** → Sicurezza → *Accesso SSH* → *Gestisci chiavi SSH* → **Genera una nuova chiave**: nome `github`, password vuota, tipo Ed25519 (o RSA 4096). Poi, nell'elenco delle chiavi pubbliche, *Gestisci* → **Autorizza**. Nell'elenco delle chiavi private, *Visualizza/Scarica* → copia il testo.
+2. **GitHub** → repo → Settings → Secrets and variables → Actions → *New repository secret*, tre volte:
 
 | Secret | Valore |
 |---|---|
-| `NETSONS_HOST` | es. `srv123.netsons.com` |
-| `NETSONS_USER` | utente cPanel |
-| `NETSONS_SSH_KEY` | tutto il contenuto di `~/.ssh/netsons_deploy` (la chiave privata) |
-| `NETSONS_KNOWN_HOSTS` | l'output del passo 4 |
-| `NETSONS_WP_PATH` | percorso assoluto di WordPress, es. `/home/utente/public_html` |
-| `NETSONS_PORT` | facoltativo, predefinito `65100` |
+| `NETSONS_SSH_KEY` | il testo della chiave privata copiato al passo 1 (tutto, righe BEGIN/END comprese) |
+| `NETSONS_USER` | il nome utente cPanel (in alto a destra o in *Informazioni generali*) |
+| `NETSONS_HOST` | il server (*Informazioni generali* → nome host / server, es. `srv123.netsons.com`) |
 
-6. Lancia a mano la prima esecuzione e controlla il sito. Se usi un plugin di cache, svuotala dopo ogni pubblicazione.
+3. GitHub → Actions → *Pubblica su Netsons* → **Run workflow**. Verde = fatto. Rosso = apri l'esecuzione e leggi il messaggio.
+
+Facoltativi: `NETSONS_WP_PATH` se WordPress non è in `/home/UTENTE/public_html`; `NETSONS_PORT` se la porta SSH non è `65100`; `NETSONS_KNOWN_HOSTS` per fissare l'impronta del server.
 
 Prima di copiare, l'Action controlla che nel percorso ci sia `wp-config.php`: se il percorso è sbagliato si ferma senza scrivere nulla.
 
