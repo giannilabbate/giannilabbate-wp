@@ -1,0 +1,54 @@
+name: Pubblica su Netsons
+
+# A ogni push su main che tocca il tema o il plugin, copia le due cartelle
+# sul sito via SSH (rsync). Si può lanciare anche a mano da Actions.
+# Tocca solo wp-content/themes/giannilabbate e wp-content/plugins/giannilabbate-core.
+on:
+  push:
+    branches: [main]
+    paths: ['theme/**', 'plugin/**']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-netsons
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Controllo sintassi PHP e JSON
+        run: |
+          find theme plugin -name '*.php' -print0 | xargs -0 -n1 php -l
+          python3 -m json.tool theme/giannilabbate/theme.json > /dev/null
+
+      - name: Chiave SSH
+        env:
+          SSH_KEY: ${{ secrets.NETSONS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.NETSONS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Copia tema e plugin
+        env:
+          HOST: ${{ secrets.NETSONS_HOST }}
+          USER: ${{ secrets.NETSONS_USER }}
+          WP_PATH: ${{ secrets.NETSONS_WP_PATH }}
+          PORT: ${{ secrets.NETSONS_PORT || '65100' }}
+        run: |
+          SSH="ssh -p $PORT -i ~/.ssh/id_deploy -o IdentitiesOnly=yes"
+          # Controlla che il percorso sia davvero un WordPress prima di copiare.
+          $SSH "$USER@$HOST" "test -f '$WP_PATH/wp-config.php' && mkdir -p '$WP_PATH/wp-content/themes/giannilabbate' '$WP_PATH/wp-content/plugins/giannilabbate-core'"
+          rsync -rlptz --delete --exclude '.DS_Store' -e "$SSH" \
+            theme/giannilabbate/ "$USER@$HOST:$WP_PATH/wp-content/themes/giannilabbate/"
+          rsync -rlptz --delete --exclude '.DS_Store' -e "$SSH" \
+            plugin/giannilabbate-core/ "$USER@$HOST:$WP_PATH/wp-content/plugins/giannilabbate-core/"
+
+      - name: Pulizia
+        if: always()
+        run: rm -f ~/.ssh/id_deploy
