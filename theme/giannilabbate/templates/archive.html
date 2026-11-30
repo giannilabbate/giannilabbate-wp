@@ -1,0 +1,40 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","className":"site-main"} -->
+<main class="wp-block-group site-main"><!-- wp:group {"className":"wrap page-head"} -->
+<div class="wp-block-group wrap page-head"><!-- wp:query-title {"type":"archive","showPrefix":false,"className":"d1"} /-->
+<!-- wp:term-description {"className":"lead mt-m"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"wrap mt-l"} -->
+<div class="wp-block-group wrap mt-l"><!-- wp:pattern {"slug":"giannilabbate/filtro-temi"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","className":"wrap block"} -->
+<section class="wp-block-group wrap block"><!-- wp:query {"queryId":2,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"className":"post-grid"} -->
+<div class="wp-block-query post-grid"><!-- wp:post-template -->
+<!-- wp:group {"className":"post"} -->
+<div class="wp-block-group post">
+<!-- wp:post-terms {"term":"category"} /-->
+<!-- wp:post-title {"isLink":true,"level":3} /-->
+<!-- wp:post-date {"className":"meta"} /-->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-pagination -->
+<!-- wp:query-pagination-previous {"label":"← Precedenti"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Successivi →"} /-->
+<!-- /wp:query-pagination -->
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"className":"muted"} -->
+<p class="muted">Non ci sono ancora articoli qui.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+</div>
+<!-- /wp:query -->
+</section>
+<!-- /wp:group -->
+<!-- wp:pattern {"slug":"giannilabbate/newsletter"} /-->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

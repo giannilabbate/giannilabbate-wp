@@ -1,0 +1,88 @@
+<div class="gl-avatar mood-smile" data-avatar>
+  <button type="button" class="av-btn" aria-label="Avatar di Gianni: tocca per cambiare espressione">
+    <svg class="av-svg" width="400" height="500" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="avBg" x1="0" y1="0" x2="0" y2="1">
+          <stop class="av-bg-a" offset="0"/>
+          <stop class="av-bg-b" offset="1"/>
+        </linearGradient>
+        <radialGradient id="avShine" cx=".35" cy=".25" r=".7">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="avSkin" cx=".42" cy=".38" r=".75">
+          <stop offset="0" stop-color="#F6D3B3"/>
+          <stop offset=".65" stop-color="#E8B48C"/>
+          <stop offset="1" stop-color="#C98E66"/>
+        </radialGradient>
+        <linearGradient id="avHair" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3A2E27"/>
+          <stop offset="1" stop-color="#120D0A"/>
+        </linearGradient>
+        <clipPath id="avCircle"><circle cx="200" cy="244" r="186"/></clipPath>
+      </defs>
+
+      <circle class="av-bg" cx="200" cy="244" r="186" fill="url(#avBg)"/>
+      <circle cx="200" cy="244" r="186" fill="url(#avShine)"/>
+
+      <g clip-path="url(#avCircle)">
+        <g class="av-figure">
+          <!-- maglietta e collo -->
+          <path d="M58 500 C66 432 126 402 200 402 C274 402 334 432 342 500 Z" fill="#F5F5F2"/>
+          <path d="M162 406 Q200 432 238 406" fill="none" stroke="#D9D9D4" stroke-width="8" stroke-linecap="round"/>
+          <rect x="170" y="346" width="60" height="70" rx="26" fill="#C98E66"/>
+
+          <g class="av-head">
+            <!-- orecchie -->
+            <ellipse cx="117" cy="258" rx="19" ry="27" fill="#E2A77E"/>
+            <ellipse cx="283" cy="258" rx="19" ry="27" fill="#E2A77E"/>
+            <!-- viso -->
+            <path d="M120 246 C120 168 156 128 200 128 C244 128 280 168 280 246 C280 318 246 362 200 362 C154 362 120 318 120 246 Z" fill="url(#avSkin)"/>
+            <!-- capelli con ciuffo -->
+            <path d="M116 240 C106 172 134 124 184 112 C218 104 256 110 274 130 C292 150 294 180 284 214 C282 226 281 238 281 248 C276 214 264 194 250 186 C232 176 212 174 194 180 C176 186 158 180 148 166 C138 188 126 212 121 248 Z" fill="url(#avHair)"/>
+            <path d="M186 116 C218 88 270 96 290 128 C298 142 300 160 294 176 C284 152 264 138 238 134 C216 132 198 126 186 116 Z" fill="#2A211B"/>
+            <path d="M206 112 C232 102 262 108 278 126" fill="none" stroke="#4A3B32" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+            <!-- sopracciglia -->
+            <g class="av-brows">
+              <path d="M142 224 C154 214 172 212 186 218" fill="none" stroke="#17120F" stroke-width="9" stroke-linecap="round"/>
+              <path d="M214 218 C228 212 246 214 258 224" fill="none" stroke="#17120F" stroke-width="9" stroke-linecap="round"/>
+            </g>
+            <!-- occhi -->
+            <g class="av-eye av-eye-l">
+              <ellipse cx="166" cy="250" rx="16" ry="13" fill="#FFFFFF"/>
+              <g class="av-iris"><circle cx="166" cy="251" r="9.5" fill="#5A3624"/><circle cx="166" cy="251" r="4.6" fill="#120C08"/><circle cx="169" cy="247.5" r="2.6" fill="#FFFFFF"/></g>
+              <ellipse class="av-lid" cx="166" cy="250" rx="17" ry="14" fill="#E8B48C"/>
+              <path d="M149 246 Q166 232 183 246" fill="none" stroke="#2A1D16" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+            <g class="av-eye av-eye-r">
+              <ellipse cx="234" cy="250" rx="16" ry="13" fill="#FFFFFF"/>
+              <g class="av-iris"><circle cx="234" cy="251" r="9.5" fill="#5A3624"/><circle cx="234" cy="251" r="4.6" fill="#120C08"/><circle cx="237" cy="247.5" r="2.6" fill="#FFFFFF"/></g>
+              <ellipse class="av-lid" cx="234" cy="250" rx="17" ry="14" fill="#E8B48C"/>
+              <path d="M217 246 Q234 232 251 246" fill="none" stroke="#2A1D16" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+            <!-- occhiolino -->
+            <path class="av-wink" d="M218 252 Q234 242 250 252" fill="none" stroke="#2A1D16" stroke-width="5" stroke-linecap="round"/>
+            <!-- occhi a stella -->
+            <g class="av-stars">
+              <path d="M166 230 L171.9 242 L185 243.8 L175.5 253 L177.8 266 L166 259.8 L154.2 266 L156.5 253 L147 243.8 L160.1 242 Z" fill="#FFD23F" stroke="#E39A00" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M234 230 L239.9 242 L253 243.8 L243.5 253 L245.8 266 L234 259.8 L222.2 266 L224.5 253 L215 243.8 L228.1 242 Z" fill="#FFD23F" stroke="#E39A00" stroke-width="2.5" stroke-linejoin="round"/>
+            </g>
+            <!-- naso -->
+            <ellipse cx="200" cy="284" rx="15" ry="11" fill="#D99B72" opacity=".55"/><ellipse cx="197" cy="279" rx="5" ry="3.5" fill="#FBE3CF" opacity=".8"/><path d="M190 290 Q200 296 210 290" fill="none" stroke="#B97650" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- barba e baffi -->
+            <path d="M121 262 C122 302 132 332 150 352 C164 368 178 382 190 394 L196 404 L200 396 L204 404 L210 394 C222 382 236 368 250 352 C268 332 278 302 279 262 C272 290 262 302 248 306 C236 309 224 300 200 300 C176 300 164 309 152 306 C138 302 128 290 121 262 Z" fill="#17120F"/>
+            <path d="M166 304 C178 292 192 292 200 298 C208 292 222 292 234 304 C222 310 208 309 200 304 C192 309 178 310 166 304 Z" fill="#0E0A08"/>
+            <!-- bocca: tre forme, una visibile per volta -->
+            <path class="av-m av-m-smile" d="M178 316 Q200 336 222 316 Q200 324 178 316 Z" fill="#6B2A2A"/>
+            <g class="av-m av-m-laugh">
+              <path d="M172 312 Q200 354 228 312 Z" fill="#3B0F12"/>
+              <path d="M176 313 Q200 318 224 313 L221 321 Q200 325 179 321 Z" fill="#FFFFFF"/>
+              <path d="M186 334 Q200 344 214 334 Q200 338 186 334 Z" fill="#D9575E"/>
+            </g>
+            <ellipse class="av-m av-m-wow" cx="200" cy="322" rx="11" ry="14" fill="#3B0F12"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </button>
+</div>

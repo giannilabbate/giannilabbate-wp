@@ -1,0 +1,36 @@
+/* ---------- Avatar dinamico ---------- */
+.photo.has-avatar{padding:0;overflow:visible;background:transparent;aspect-ratio:auto;display:block}
+.gl-avatar{position:relative;width:100%;max-width:440px;margin:0 auto}
+.gl-avatar .av-btn{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.gl-avatar .av-btn:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+.gl-avatar .av-svg{display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+/* sfondo per espressione */
+.gl-avatar .av-bg-a,.gl-avatar .av-bg-b{transition:stop-color .5s}
+.gl-avatar.mood-smile .av-bg-a{stop-color:#A7B2FF}.gl-avatar.mood-smile .av-bg-b{stop-color:#2C3587}
+.gl-avatar.mood-laugh .av-bg-a{stop-color:#A9D99A}.gl-avatar.mood-laugh .av-bg-b{stop-color:#3B7A36}
+.gl-avatar.mood-stars .av-bg-a{stop-color:#B4E3F2}.gl-avatar.mood-stars .av-bg-b{stop-color:#3F86A8}
+.gl-avatar.mood-wink .av-bg-a{stop-color:#FFB1A9}.gl-avatar.mood-wink .av-bg-b{stop-color:#FF4F58}
+.gl-avatar.mood-wow .av-bg-a{stop-color:#FFE680}.gl-avatar.mood-wow .av-bg-b{stop-color:#E99A14}
+/* parti che cambiano */
+.gl-avatar .av-m,.gl-avatar .av-stars,.gl-avatar .av-wink{display:none}
+.gl-avatar.mood-smile .av-m-smile,.gl-avatar.mood-stars .av-m-laugh,.gl-avatar.mood-wink .av-m-smile,
+.gl-avatar.mood-laugh .av-m-laugh,.gl-avatar.mood-wow .av-m-wow{display:inline}
+.gl-avatar.mood-stars .av-stars{display:inline}
+.gl-avatar.mood-stars .av-eye{display:none}
+.gl-avatar.mood-wink .av-eye-r{display:none}
+.gl-avatar.mood-wink .av-wink{display:inline}
+.gl-avatar .av-brows{transition:transform .25s}
+.gl-avatar.mood-laugh .av-brows,.gl-avatar.mood-stars .av-brows{transform:translateY(-5px)}
+.gl-avatar.mood-wow .av-brows{transform:translateY(-10px)}
+/* movimento */
+.gl-avatar .av-iris{transition:transform .12s ease-out}
+.gl-avatar .av-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:av-blink 5.5s infinite}
+.gl-avatar .av-head{transform-box:fill-box;transform-origin:50% 90%;transition:transform .3s}
+.gl-avatar .av-figure{transform-box:fill-box;transform-origin:50% 100%;animation:av-breathe 4s ease-in-out infinite}
+.gl-avatar.is-wave .av-head{animation:av-tilt .7s ease-in-out}
+@keyframes av-blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+@keyframes av-tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}60%{transform:rotate(5deg)}}
+@keyframes av-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.gl-avatar .av-lid,.gl-avatar .av-figure,.gl-avatar.is-wave .av-head{animation:none!important}}
+.hero-side .float{z-index:2}
+

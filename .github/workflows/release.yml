@@ -1,0 +1,41 @@
+name: Zip tema e plugin
+
+# A ogni tag "v1.2.0" (o lanciandolo a mano da Actions) crea
+# giannilabbate.zip e giannilabbate-core.zip, pronti da caricare in WordPress.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Controllo sintassi PHP e JSON
+        run: |
+          find theme plugin -name '*.php' -print0 | xargs -0 -n1 php -l
+          python3 -m json.tool theme/giannilabbate/theme.json > /dev/null
+
+      - name: Crea gli zip
+        run: |
+          mkdir -p dist
+          (cd theme && zip -rq ../dist/giannilabbate.zip giannilabbate -x '*.DS_Store')
+          (cd plugin && zip -rq ../dist/giannilabbate-core.zip giannilabbate-core -x '*.DS_Store')
+          ls -la dist
+
+      - name: Allega gli zip all'esecuzione
+        uses: actions/upload-artifact@v4
+        with:
+          name: giannilabbate-zip
+          path: dist/*.zip
+
+      - name: Pubblica la release (solo con un tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes
