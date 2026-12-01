@@ -34,3 +34,44 @@
 @media (prefers-reduced-motion:reduce){.gl-avatar .av-lid,.gl-avatar .av-figure,.gl-avatar.is-wave .av-head{animation:none!important}}
 .hero-side .float{z-index:2}
 
+/* modalità nerd: al passaggio del mouse, al focus o al tocco */
+.gl-avatar{--av-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;--av-term:#0D0D12;--av-green:#7CFFB2}
+.gl-avatar .av-net{opacity:0;transition:opacity .4s}
+.gl-avatar .av-net circle{fill:#FFFFFF;transform-box:fill-box;transform-origin:center}
+.gl-avatar .av-net-l{stroke:#FFFFFF;stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:5 7}
+.gl-avatar .av-tint{opacity:0;transition:opacity .3s}
+.gl-avatar .av-code{opacity:0;transition:opacity .3s}
+.gl-avatar.is-nerd .av-net{opacity:1}
+.gl-avatar.is-nerd .av-net-l{animation:av-flow 1.6s linear infinite}
+.gl-avatar.is-nerd .av-net circle{animation:av-node 1.8s ease-in-out infinite}
+.gl-avatar.is-nerd .av-net circle:nth-of-type(2n){animation-delay:.6s}
+.gl-avatar.is-nerd .av-net circle:nth-of-type(3n){animation-delay:1.1s}
+.gl-avatar.is-nerd .av-tint{opacity:.72}
+.gl-avatar.is-nerd .av-code{opacity:1;animation:av-scroll 2.4s linear infinite}
+.gl-avatar.is-nerd .av-code-2{animation-duration:1.9s}
+.gl-avatar.is-nerd .av-bg-a{stop-color:#3B4BC8}.gl-avatar.is-nerd .av-bg-b{stop-color:#0D0D12}
+/* etichette di codice */
+.gl-avatar .av-orbit{position:absolute;inset:0;pointer-events:none;z-index:3}
+.gl-avatar .av-chip{position:absolute;max-width:72%;font:600 clamp(11px,1.15vw,13.5px)/1.25 var(--av-mono);color:var(--av-green);background:var(--av-term);border:2px solid #FFFFFF;border-radius:999px;padding:7px 12px;white-space:nowrap;overflow:hidden;text-overflow:clip;box-shadow:0 6px 18px rgba(13,13,18,.25);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .25s,transform .25s}
+.gl-avatar .av-chip::before{content:"\203A";color:#FF4F58;margin-right:6px}
+.gl-avatar .av-chip.on{opacity:1;transform:none}
+.gl-avatar .av-c1{top:0;left:0}
+.gl-avatar .av-c2{top:12%;right:0}
+.gl-avatar .av-c3{top:29%;left:0}
+.gl-avatar .av-c4{top:71%;right:0}
+.gl-avatar .av-term{bottom:0;right:0;max-width:96%;border-radius:12px;color:#E8E8F0}
+@media (min-width:900px){.gl-avatar .av-c1{left:-6%}.gl-avatar .av-c2{right:-9%}.gl-avatar .av-c3{left:-14%}.gl-avatar .av-c4{right:-10%}.gl-avatar .av-term{right:-4%;bottom:-2%}}
+.gl-avatar .av-term::before{content:none}
+.gl-avatar .av-term b{color:var(--av-green);font-weight:700}
+.gl-avatar .av-term i{font-style:normal}
+.gl-avatar .av-term u{display:inline-block;width:.55em;height:1em;vertical-align:-.15em;background:var(--av-green);text-decoration:none;margin-left:2px;animation:av-caret 1s steps(1) infinite}
+/* easter egg: codice Konami o 5 tocchi veloci */
+.gl-avatar.is-matrix .av-bg-a{stop-color:#0F5A2C!important}.gl-avatar.is-matrix .av-bg-b{stop-color:#020A05!important}
+.gl-avatar.is-matrix .av-net-l{stroke:var(--av-green)}.gl-avatar.is-matrix .av-net circle{fill:var(--av-green)}
+.gl-avatar.is-matrix .av-chip{border-color:var(--av-green)}
+@keyframes av-flow{to{stroke-dashoffset:-24}}
+@keyframes av-node{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.6);opacity:1}}
+@keyframes av-scroll{from{transform:translateY(0)}to{transform:translateY(-48px)}}
+@keyframes av-caret{50%{opacity:0}}
+@media (max-width:600px){.gl-avatar .av-chip{padding:5px 9px}.gl-avatar .av-c2,.gl-avatar .av-c4{max-width:64%}}
+@media (prefers-reduced-motion:reduce){.gl-avatar .av-net-l,.gl-avatar .av-net circle,.gl-avatar .av-code,.gl-avatar .av-term u{animation:none!important}.gl-avatar .av-chip{transition:none}}

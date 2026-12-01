@@ -22,7 +22,7 @@
 <div class="wp-block-group hero-side"><!-- wp:group {"className":"photo has-avatar"} -->
 <div class="wp-block-group photo has-avatar"><!-- wp:html -->
 <div class="gl-avatar mood-smile" data-avatar>
-  <button type="button" class="av-btn" aria-label="Avatar di Gianni: tocca per cambiare espressione">
+  <button type="button" class="av-btn" aria-label="Avatar di Gianni: passa sopra o tocca per la modalità nerd">
     <svg class="av-svg" width="400" height="500" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="avBg" x1="0" y1="0" x2="0" y2="1">
@@ -43,10 +43,18 @@
           <stop offset="1" stop-color="#120D0A"/>
         </linearGradient>
         <clipPath id="avCircle"><circle cx="200" cy="244" r="186"/></clipPath>
+        <clipPath id="avLensL"><rect x="136" y="228" width="60" height="44" rx="14"/></clipPath>
+        <clipPath id="avLensR"><rect x="204" y="228" width="60" height="44" rx="14"/></clipPath>
       </defs>
 
       <circle class="av-bg" cx="200" cy="244" r="186" fill="url(#avBg)"/>
       <circle cx="200" cy="244" r="186" fill="url(#avShine)"/>
+
+      <g class="av-net" aria-hidden="true">
+        <path class="av-net-l" d="M70 150 L110 92 L200 70 L290 92 L330 150 L346 240 L322 330 M70 150 L56 240 L80 330 M110 92 L56 240 M290 92 L346 240 M200 70 L330 150 M200 70 L70 150 M110 92 L330 150 M56 240 L110 92" fill="none"/>
+        <circle cx="70" cy="150" r="5"/><circle cx="110" cy="92" r="5"/><circle cx="200" cy="70" r="6"/><circle cx="290" cy="92" r="5"/>
+        <circle cx="330" cy="150" r="5"/><circle cx="346" cy="240" r="5"/><circle cx="56" cy="240" r="5"/><circle cx="80" cy="330" r="5"/><circle cx="322" cy="330" r="5"/>
+      </g>
 
       <g clip-path="url(#avCircle)">
         <g class="av-figure">
@@ -90,6 +98,16 @@
               <path d="M166 230 L171.9 242 L185 243.8 L175.5 253 L177.8 266 L166 259.8 L154.2 266 L156.5 253 L147 243.8 L160.1 242 Z" fill="#FFD23F" stroke="#E39A00" stroke-width="2.5" stroke-linejoin="round"/>
               <path d="M234 230 L239.9 242 L253 243.8 L243.5 253 L245.8 266 L234 259.8 L222.2 266 L224.5 253 L215 243.8 L228.1 242 Z" fill="#FFD23F" stroke="#E39A00" stroke-width="2.5" stroke-linejoin="round"/>
             </g>
+            <!-- occhiali nerd: lenti con codice che scorre -->
+            <g class="av-glasses">
+              <g clip-path="url(#avLensL)"><rect class="av-tint" x="136" y="228" width="60" height="44" fill="#0D0D12"/><g class="av-code"><rect x="148" y="226" width="18" height="3" rx="1.5" fill="#7CFFB2"/><rect x="154" y="232" width="14" height="3" rx="1.5" fill="#7CFFB2"/><rect x="154" y="238" width="15" height="3" rx="1.5" fill="#A7B2FF"/><rect x="154" y="244" width="14" height="3" rx="1.5" fill="#E8E8F0"/><rect x="142" y="250" width="15" height="3" rx="1.5" fill="#7CFFB2"/><rect x="148" y="256" width="27" height="3" rx="1.5" fill="#7CFFB2"/><rect x="142" y="262" width="16" height="3" rx="1.5" fill="#E8E8F0"/><rect x="148" y="268" width="15" height="3" rx="1.5" fill="#E8E8F0"/><rect x="142" y="274" width="21" height="3" rx="1.5" fill="#E8E8F0"/><rect x="142" y="280" width="32" height="3" rx="1.5" fill="#E8E8F0"/><rect x="148" y="286" width="15" height="3" rx="1.5" fill="#FF4F58"/><rect x="142" y="292" width="31" height="3" rx="1.5" fill="#FF4F58"/><rect x="148" y="298" width="27" height="3" rx="1.5" fill="#FF4F58"/><rect x="154" y="304" width="15" height="3" rx="1.5" fill="#E8E8F0"/><rect x="148" y="310" width="31" height="3" rx="1.5" fill="#FF4F58"/><rect x="142" y="316" width="32" height="3" rx="1.5" fill="#E8E8F0"/></g></g>
+              <g clip-path="url(#avLensR)"><rect class="av-tint" x="204" y="228" width="60" height="44" fill="#0D0D12"/><g class="av-code av-code-2"><rect x="222" y="226" width="17" height="3" rx="1.5" fill="#A7B2FF"/><rect x="210" y="232" width="31" height="3" rx="1.5" fill="#7CFFB2"/><rect x="222" y="238" width="14" height="3" rx="1.5" fill="#E8E8F0"/><rect x="210" y="244" width="29" height="3" rx="1.5" fill="#E8E8F0"/><rect x="216" y="250" width="24" height="3" rx="1.5" fill="#7CFFB2"/><rect x="222" y="256" width="28" height="3" rx="1.5" fill="#7CFFB2"/><rect x="216" y="262" width="23" height="3" rx="1.5" fill="#FF4F58"/><rect x="210" y="268" width="36" height="3" rx="1.5" fill="#FF4F58"/><rect x="210" y="274" width="32" height="3" rx="1.5" fill="#A7B2FF"/><rect x="222" y="280" width="21" height="3" rx="1.5" fill="#A7B2FF"/><rect x="222" y="286" width="21" height="3" rx="1.5" fill="#A7B2FF"/><rect x="222" y="292" width="15" height="3" rx="1.5" fill="#7CFFB2"/><rect x="222" y="298" width="20" height="3" rx="1.5" fill="#FF4F58"/><rect x="216" y="304" width="18" height="3" rx="1.5" fill="#7CFFB2"/><rect x="216" y="310" width="15" height="3" rx="1.5" fill="#7CFFB2"/><rect x="222" y="316" width="23" height="3" rx="1.5" fill="#A7B2FF"/></g></g>
+              <rect x="136" y="228" width="60" height="44" rx="14" fill="#FFFFFF" fill-opacity=".08" stroke="#16161E" stroke-width="6"/>
+              <rect x="204" y="228" width="60" height="44" rx="14" fill="#FFFFFF" fill-opacity=".08" stroke="#16161E" stroke-width="6"/>
+              <path d="M196 244 Q200 238 204 244" fill="none" stroke="#16161E" stroke-width="6" stroke-linecap="round"/>
+              <path d="M137 240 L118 236 M263 240 L282 236" stroke="#16161E" stroke-width="6" stroke-linecap="round"/>
+              <path class="av-glare" d="M146 236 L160 236 M214 236 L228 236" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+            </g>
             <!-- naso -->
             <ellipse cx="200" cy="284" rx="15" ry="11" fill="#D99B72" opacity=".55"/><ellipse cx="197" cy="279" rx="5" ry="3.5" fill="#FBE3CF" opacity=".8"/><path d="M190 290 Q200 296 210 290" fill="none" stroke="#B97650" stroke-width="3.5" stroke-linecap="round"/>
             <!-- barba e baffi -->
@@ -108,6 +126,10 @@
       </g>
     </svg>
   </button>
+  <div class="av-orbit" aria-hidden="true">
+    <span class="av-chip av-c1"></span><span class="av-chip av-c2"></span><span class="av-chip av-c3"></span>
+    <span class="av-chip av-c4"></span><span class="av-chip av-term"><b>gianni@growth:~$</b> <i></i><u></u></span>
+  </div>
 </div>
 <!-- /wp:html -->
 </div>
