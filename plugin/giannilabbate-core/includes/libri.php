@@ -182,9 +182,30 @@ function gl_libri_autofill( $post_id, $force = false ) {
 	if ( ! $asin ) {
 		return new WP_Error( 'gl_no_asin', __( 'Manca il link Amazon.', 'giannilabbate-core' ) );
 	}
+	// 1. Amazon (Creators API), se configurata: copertina ufficiale e dati del prodotto.
+	$amz = array();
+	if ( gl_amazon_api_ready() ) {
+		$res = gl_amazon_get_items( array( $asin ) );
+		if ( ! is_wp_error( $res ) && isset( $res[ $asin ] ) ) {
+			$amz = $res[ $asin ];
+			gl_amazon_store_item( $post_id, $amz );
+		}
+	}
+	// 2. Google Books / Open Library per i campi che mancano.
 	$d = gl_book_lookup( $asin );
 	if ( is_wp_error( $d ) ) {
-		return $d;
+		if ( ! $amz ) {
+			return $d;
+		}
+		$d = array( 'title' => '', 'authors' => '', 'year' => '', 'cover' => '' );
+	}
+	foreach ( array( 'title', 'authors', 'year' ) as $k ) {
+		if ( ! empty( $amz[ $k ] ) && ( 'title' !== $k || '' === $d['title'] ) ) {
+			$d[ $k ] = $amz[ $k ];
+		}
+	}
+	if ( ! empty( $amz['image'] ) ) {
+		$d['cover'] = ''; // C'è la copertina di Amazon: niente copie nella libreria media.
 	}
 	$post   = get_post( $post_id );
 	$update = array( 'ID' => $post_id );
@@ -317,7 +338,8 @@ add_filter( 'manage_gl_libro_posts_columns', 'gl_libri_columns' );
  */
 function gl_libri_column( $col, $post_id ) {
 	if ( 'gl_cover' === $col ) {
-		echo get_the_post_thumbnail( $post_id, array( 40, 60 ), array( 'style' => 'width:40px;height:auto;border-radius:3px' ) );
+		$amz = (string) get_post_meta( $post_id, '_gl_amazon_img', true );
+		echo $amz ? '<img src="' . esc_url( $amz ) . '" alt="" style="width:40px;height:auto;border-radius:3px">' : get_the_post_thumbnail( $post_id, array( 40, 60 ), array( 'style' => 'width:40px;height:auto;border-radius:3px' ) ); // phpcs:ignore
 	} elseif ( 'gl_autore' === $col ) {
 		echo esc_html( get_post_meta( $post_id, '_gl_autore', true ) );
 	} elseif ( 'gl_livello' === $col ) {
@@ -478,6 +500,41 @@ function gl_libri_query( $args ) {
 }
 
 /**
+ * URL della copertina: quella di Amazon (Creators API) se c'è, altrimenti l'immagine in evidenza.
+ *
+ * @param WP_Post|int $p    Libro.
+ * @param string      $size Dimensione WordPress.
+ * @return string
+ */
+function gl_libri_cover_url( $p, $size = 'medium' ) {
+	$p   = get_post( $p );
+	$amz = (string) get_post_meta( $p->ID, '_gl_amazon_img', true );
+	if ( $amz ) {
+		return $amz;
+	}
+	return has_post_thumbnail( $p ) ? (string) get_the_post_thumbnail_url( $p, $size ) : '';
+}
+
+/**
+ * HTML della copertina.
+ *
+ * @param WP_Post $p Libro.
+ * @return string
+ */
+function gl_libri_cover_html( $p ) {
+	$amz = (string) get_post_meta( $p->ID, '_gl_amazon_img', true );
+	/* translators: %s: titolo del libro. */
+	$alt = sprintf( __( 'Copertina di %s', 'giannilabbate-core' ), get_the_title( $p ) );
+	if ( $amz ) {
+		return '<img src="' . esc_url( $amz ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async" referrerpolicy="no-referrer-when-downgrade">';
+	}
+	if ( has_post_thumbnail( $p ) ) {
+		return get_the_post_thumbnail( $p, 'medium', array( 'loading' => 'lazy', 'alt' => $alt ) );
+	}
+	return '<p>' . esc_html( get_the_title( $p ) ) . '</p>';
+}
+
+/**
  * Scheda di un libro (stessa struttura del pattern "Scheda libro" del tema).
  *
  * @param WP_Post $p   Libro.
@@ -493,7 +550,7 @@ function gl_libri_card( $p, $n, $tag = 'h3' ) {
 	$anno   = (string) get_post_meta( $p->ID, '_gl_anno', true );
 	$per    = (string) get_post_meta( $p->ID, '_gl_per', true );
 	$link   = $asin ? gl_amazon_link( $asin ) : (string) get_post_meta( $p->ID, '_gl_amazon_url', true );
-	$cover  = has_post_thumbnail( $p ) ? get_the_post_thumbnail( $p, 'medium', array( 'loading' => 'lazy' ) ) : '<p>' . esc_html( get_the_title( $p ) ) . '</p>';
+	$cover  = gl_libri_cover_html( $p );
 	$meta   = implode( ' · ', array_filter( array( $autore, $anno ) ) );
 	$labels = gl_libri_livelli();
 

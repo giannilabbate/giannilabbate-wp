@@ -3,7 +3,7 @@
  * Plugin Name:       Gianni L'Abbate Core
  * Plugin URI:        https://www.giannilabbate.com/
  * Description:       Funzioni del sito giannilabbate.com: moduli newsletter e contatti, libri consigliati con link di affiliazione Amazon, formati del blog, configurazione guidata, redirect, SEO di base e pulizia. Pensato per il tema "Gianni L'Abbate".
- * Version:           1.2.2
+ * Version:           1.3.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Gianni L'Abbate
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GL_CORE_VERSION', '1.2.2' );
+define( 'GL_CORE_VERSION', '1.3.0' );
 define( 'GL_CORE_FILE', __FILE__ );
 define( 'GL_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -45,6 +45,8 @@ function gl_core_settings() {
 		'amazon_rewrite'     => 1,
 		'amazon_disclosure'  => 'In qualità di Affiliato Amazon ricevo un guadagno dagli acquisti idonei.',
 		'libri_cats'         => 'libri, libri-marketing-comunicazione',
+		'amazon_api_id'      => '',
+		'amazon_api_secret'  => '',
 	);
 	$saved = get_option( 'gl_core', array() );
 	return wp_parse_args( is_array( $saved ) ? $saved : array(), $defaults );
@@ -175,3 +177,10 @@ function gl_core_maybe_upgrade() {
 	update_option( 'gl_core_version', GL_CORE_VERSION, false );
 }
 add_action( 'init', 'gl_core_maybe_upgrade', 99 );
+
+register_deactivation_hook(
+	__FILE__,
+	function () {
+		wp_clear_scheduled_hook( 'gl_amazon_refresh' );
+	}
+);

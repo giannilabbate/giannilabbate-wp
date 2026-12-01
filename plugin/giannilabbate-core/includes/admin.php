@@ -66,6 +66,8 @@ function gl_core_sanitize_settings( $in ) {
 		'amazon_domain'      => in_array( $in['amazon_domain'] ?? '', gl_core_amazon_domains(), true ) ? $in['amazon_domain'] : 'amazon.it',
 		'amazon_rewrite'     => empty( $in['amazon_rewrite'] ) ? 0 : 1,
 		'amazon_disclosure'  => sanitize_text_field( $in['amazon_disclosure'] ?? '' ),
+		'amazon_api_id'      => sanitize_text_field( $in['amazon_api_id'] ?? '' ),
+		'amazon_api_secret'  => isset( $in['amazon_api_secret'] ) && '' !== trim( $in['amazon_api_secret'] ) ? sanitize_text_field( $in['amazon_api_secret'] ) : ( empty( $in['amazon_api_secret_clear'] ) ? $prev['amazon_api_secret'] : '' ),
 		'libri_cats'         => implode( ', ', array_filter( array_map( 'sanitize_title', explode( ',', (string) ( $in['libri_cats'] ?? '' ) ) ) ) ),
 	);
 	if ( ! empty( $in['brevo_key_clear'] ) ) {
@@ -187,6 +189,36 @@ function gl_core_render_settings() {
 				<th scope="row"><label for="gl-amz-disc"><?php esc_html_e( 'Informativa', 'giannilabbate-core' ); ?></label></th>
 				<td><input id="gl-amz-disc" type="text" class="large-text" name="gl_core[amazon_disclosure]" value="<?php echo esc_attr( $s['amazon_disclosure'] ); ?>">
 				<p class="description"><?php esc_html_e( 'Obbligatoria per il programma Amazon: appare sotto le liste di libri e in fondo agli articoli con link Amazon.', 'giannilabbate-core' ); ?></p></td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Copertine da Amazon (Creators API)', 'giannilabbate-core' ); ?></th>
+				<td>
+					<?php
+					$test = get_transient( 'gl_amazon_test_' . get_current_user_id() );
+					if ( $test ) {
+						delete_transient( 'gl_amazon_test_' . get_current_user_id() );
+						echo '<div class="notice notice-' . esc_attr( $test[0] ) . ' inline"><p>' . esc_html( $test[1] ) . '</p></div>';
+					}
+					$last_err = get_option( 'gl_amazon_last_error' );
+					if ( $last_err ) {
+						echo '<div class="notice notice-warning inline"><p>' . esc_html( sprintf( __( 'Ultimo aggiornamento non riuscito: %s', 'giannilabbate-core' ), $last_err ) ) . '</p></div>';
+					}
+					$by_c = defined( 'GL_AMAZON_CREDENTIAL_ID' );
+					?>
+					<p class="description" style="margin-bottom:8px"><?php esc_html_e( 'Con queste credenziali la copertina e i dati di ogni libro arrivano direttamente da Amazon e si aggiornano ogni giorno. Le crei in Amazon Associates → Strumenti → Creators API → Crea credenziali (versione 3.x). Senza, uso Google Books e Open Library.', 'giannilabbate-core' ); ?></p>
+					<?php if ( $by_c ) : ?>
+						<p><?php esc_html_e( 'Impostate in wp-config.php (GL_AMAZON_CREDENTIAL_ID e GL_AMAZON_CREDENTIAL_SECRET).', 'giannilabbate-core' ); ?></p>
+					<?php else : ?>
+						<p><label for="gl-amz-id"><?php esc_html_e( 'Credential ID', 'giannilabbate-core' ); ?></label><br><input id="gl-amz-id" type="text" class="regular-text code" name="gl_core[amazon_api_id]" value="<?php echo esc_attr( $s['amazon_api_id'] ); ?>" autocomplete="off"></p>
+						<p><label for="gl-amz-secret"><?php esc_html_e( 'Credential Secret', 'giannilabbate-core' ); ?></label><br><input id="gl-amz-secret" type="password" class="regular-text code" name="gl_core[amazon_api_secret]" value="" autocomplete="new-password" placeholder="<?php echo '' !== $s['amazon_api_secret'] ? esc_attr__( 'Salvato — lascia vuoto per non cambiarlo', 'giannilabbate-core' ) : ''; ?>">
+						<?php if ( '' !== $s['amazon_api_secret'] ) : ?>
+							<label><input type="checkbox" name="gl_core[amazon_api_secret_clear]" value="1"> <?php esc_html_e( 'Rimuovi', 'giannilabbate-core' ); ?></label>
+						<?php endif; ?></p>
+					<?php endif; ?>
+					<?php if ( gl_amazon_api_ready() ) : ?>
+						<p><a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=gl_amazon_test' ), 'gl_amazon_test' ) ); ?>"><?php esc_html_e( 'Prova e aggiorna le copertine', 'giannilabbate-core' ); ?></a></p>
+					<?php endif; ?>
+				</td>
 			</tr>
 			<tr>
 				<th scope="row"><label for="gl-libri-cats"><?php esc_html_e( 'Categorie dei libri', 'giannilabbate-core' ); ?></label></th>

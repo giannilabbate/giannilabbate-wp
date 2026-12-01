@@ -47,3 +47,16 @@ Le richieste e gli iscritti sono contenuti privati, visibili solo agli amministr
 ## Formati del blog
 
 Guide, Articoli e Riflessioni: si scelgono nell'editor dell'articolo (pannello "Formati"). Ogni formato ha la sua pagina (/formato/guide/ …) e compare come filtro nel Blog. Gli articoli senza formato diventano "Articoli" (la configurazione guidata li sistema in un colpo). Gli articoli delle categorie dei libri (Impostazioni → Categorie dei libri) escono dal Blog e dalla home e vanno nella pagina Libri.
+
+## Copertine direttamente da Amazon (Creators API, dalla 1.3.0)
+
+La Creators API è l'API ufficiale di Amazon Associates (dal 2026 sostituisce la PA-API 5). Con le credenziali, ogni libro prende da Amazon copertina, titolo, autore e anno.
+
+1. Amazon Associates (programma-affiliazione.amazon.it) → **Strumenti → Creators API** → crea le credenziali (versione 3.x). Copia **Credential ID** e **Credential Secret**.
+2. WordPress → **Gianni L'Abbate → Impostazioni → Affiliazione Amazon e libri** → incolla le due credenziali → Salva.
+   In alternativa, più sicuro: in wp-config.php `define( 'GL_AMAZON_CREDENTIAL_ID', '…' );` e `define( 'GL_AMAZON_CREDENTIAL_SECRET', '…' );`.
+3. Premi **Prova e aggiorna le copertine**: se funziona, tutti i libri prendono subito la copertina di Amazon.
+
+Regole rispettate in automatico: l'immagine resta sui server di Amazon (non viene copiata nella libreria media) e i dati vengono aggiornati ogni giorno. Se Amazon smette di fornire un prodotto, il libro torna alla copertina salvata.
+
+Requisito di Amazon: l'account deve essere abilitato alla Creators API (di solito servono vendite qualificate recenti). Se non lo è, il pulsante di prova lo dice e il plugin continua a usare Google Books / Open Library.

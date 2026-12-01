@@ -220,8 +220,9 @@ function gl_core_seo_head() {
 			if ( preg_match( '/^\d{9}[\dX]$/', $asin ) ) {
 				$book['isbn'] = $asin;
 			}
-			if ( has_post_thumbnail( $b ) ) {
-				$book['image'] = get_the_post_thumbnail_url( $b, 'medium' );
+			$cover = function_exists( 'gl_libri_cover_url' ) ? gl_libri_cover_url( $b ) : '';
+			if ( $cover ) {
+				$book['image'] = $cover;
 			}
 			if ( has_excerpt( $b ) ) {
 				$book['description'] = get_the_excerpt( $b );
