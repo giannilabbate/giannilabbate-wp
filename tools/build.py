@@ -84,6 +84,9 @@ def asset(p):
 def cat(s):
     return f"<?php echo giannilabbate_cat_url( '{s}' ); ?>"
 
+def fmt(s):
+    return f"<?php echo giannilabbate_term_url( 'gl_formato', '{s}', 'formato' ); ?>"
+
 def page(s):
     return f"<?php echo giannilabbate_page_url( '{s}' ); ?>"
 
@@ -94,8 +97,9 @@ def QUERY(per_page=6, inherit=False, qid=1, pagination=False, cls='post-grid'):
     q = {"perPage": per_page, "pages": 0, "offset": 0, "postType": "post", "order": "desc",
          "orderBy": "date", "author": "", "search": "", "exclude": [], "sticky": "", "inherit": inherit}
     a = {"queryId": qid, "query": q, "className": cls}
-    card = G('\n<!-- wp:post-terms {"term":"category"} /-->\n'
-             '<!-- wp:post-title {"isLink":true,"level":3} /-->\n'
+    card = G(G('\n<!-- wp:post-terms {"term":"gl_formato","className":"formato"} /-->\n'
+               '<!-- wp:post-terms {"term":"category"} /-->\n', cls='post-tax')
+             + '<!-- wp:post-title {"isLink":true,"level":3} /-->\n'
              '<!-- wp:post-date {"className":"meta"} /-->\n', cls='post')
     pag = ''
     if pagination:
@@ -215,7 +219,7 @@ def txt(t):
     return re.sub(r'\[([^\]]+)\]', lambda m: ph('[' + m.group(1) + ']'), t)
 
 # ---------------------------------------------------------------- header / footer
-nav_links = [('Temi', cat('intelligenza-artificiale')), ('Blog', BLOG), ('Stack', page('stack')),
+nav_links = [('Temi', cat('intelligenza-artificiale')), ('Blog', BLOG), ('Libri', page('libri')), ('Stack', page('stack')),
              ('Newsletter', HOME + '#newsletter'), ('Chi sono', page('chi-sono'))]
 nav = ('<!-- wp:navigation {"overlayMenu":"mobile","className":"nav","layout":{"type":"flex","justifyContent":"right","flexWrap":"wrap"}} -->\n'
        + ''.join('<!-- wp:navigation-link {"label":"%s","url":"%s","kind":"custom"} /-->\n' % (l, u) for l, u in nav_links)
@@ -231,7 +235,7 @@ foot = G(
       + HTML('<div class="copy-row"><span style="font-weight:600;user-select:all">me@giannilabbate.com</span><button class="copy-btn" type="button" data-copy="me@giannilabbate.com">Copia email</button></div>'),
       cls='foot-brand')
     + G(P('Temi', 'lbl') + ''.join(P(f'<a href="{cat(t["slug"])}">{t["name"]}</a>') for t in THEMES), cls='foot-col')
-    + G(P('Risorse', 'lbl') + P(f'<a href="{BLOG}">Blog</a>') + P(f'<a href="{page("stack")}">Stack</a>')
+    + G(P('Risorse', 'lbl') + P(f'<a href="{BLOG}">Blog</a>') + P(f'<a href="{page("libri")}">Libri</a>') + P(f'<a href="{page("stack")}">Stack</a>')
         + P(f'<a href="{HOME}#newsletter">Newsletter</a>') + P(f'<a href="{page("chi-sono")}">Press kit</a>'), cls='foot-col')
     + G(P('Gianni', 'lbl') + P(f'<a href="{page("chi-sono")}">Chi sono</a>') + P(f'<a href="{page("lavora-con-me")}">Lavora con me</a>')
         + P('<a href="#linkedin">LinkedIn</a>') + P('<a href="https://instagram.com/giannilabbate">Instagram</a>'), cls='foot-col'),
@@ -283,6 +287,12 @@ def tema_pills(current=None):
     return HTML('<nav class="pills" aria-label="Temi">' + ''.join(links) + '</nav>')
 
 pattern('filtro-temi', 'Pillole dei temi', tema_pills())
+
+FORMATI = [('guide', 'Guide'), ('articoli', 'Articoli'), ('riflessioni', 'Riflessioni')]
+pattern('filtro-formati', 'Pillole dei formati', HTML(
+    '<nav class="pills" aria-label="Formati"><span class="pills-label">Formato</span>'
+    f'<a class="pill" href="{BLOG}">Tutti</a>'
+    + ''.join(f'<a class="pill" href="{fmt(sl)}">{n}</a>' for sl, n in FORMATI) + '</nav>'))
 
 pattern('ultimi-articoli', 'Ultimi articoli', G(
     G(H('Ultime dal blog', 2, 'd2') + PAT('filtro-temi'), cls='sec-head')
@@ -536,8 +546,15 @@ pattern('breadcrumb', 'Percorso articolo', G(
     P(f'<a href="{HOME}">Home</a> /') + P(f'<a href="{BLOG}">Blog</a> /') + '<!-- wp:post-terms {"term":"category"} /-->\n', cls='breadcrumb'), inserter=False)
 
 pattern('pagina-blog-testa', 'Testata del blog', G(
-    H('Blog', 1, 'd1') + P('Guide, tutorial e libri consigliati su growth, intelligenza artificiale, content design e advertising.', 'lead mt-m')
-    + G(PAT('filtro-temi'), cls='mt-l'), cls='wrap page-head'), inserter=False)
+    H('Blog', 1, 'd1') + P('Guide, articoli e riflessioni su growth hacking, intelligenza artificiale, content design e advertising.', 'lead mt-m')
+    + G(PAT('filtro-formati') + PAT('filtro-temi'), cls='mt-l filtri'), cls='wrap page-head'), inserter=False)
+
+pattern('pagina-libri', 'Pagina Libri', G(
+    H('Libri', 1, 'd1') + P('I libri che consiglio su digital marketing, growth hacking, intelligenza artificiale, content design e advertising. Divisi per tema e per livello, da chi inizia a chi vuole andare a fondo.', 'lead mt-m'),
+    cls='wrap page-head')
+    + G('<!-- wp:shortcode -->\n[gl_libri_pagina]\n<!-- /wp:shortcode -->\n', cls='wrap block')
+    + G(manca, cls='wrap block'), inserter=False,
+    desc='Liste automatiche dei libri (Libri → Aggiungi da Amazon), divise per tema, con filtri per tema e livello.')
 
 # ---------------------------------------------------------------- templates
 HEADER = '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->\n'
@@ -555,6 +572,12 @@ write('templates/index.html', HEADER + main(PAT('pagina-blog-testa') + blog_list
 
 archive_head = G('<!-- wp:query-title {"type":"archive","showPrefix":false,"className":"d1"} /-->\n'
                  '<!-- wp:term-description {"className":"lead mt-m"} /-->\n', cls='wrap page-head')
+formato_head = G('<!-- wp:query-title {"type":"archive","showPrefix":false,"className":"d1"} /-->\n'
+                 '<!-- wp:term-description {"className":"lead mt-m"} /-->\n'
+                 + G(PAT('filtro-formati') + PAT('filtro-temi'), cls='mt-l filtri'), cls='wrap page-head')
+write('templates/taxonomy-gl_formato.html', HEADER + main(formato_head + blog_list + PAT('newsletter')) + FOOTER)
+write('templates/page-libri.html', HEADER + main(PAT('pagina-libri') + PAT('newsletter')) + FOOTER)
+
 write('templates/archive.html', HEADER + main(archive_head + G(PAT('filtro-temi'), cls='wrap mt-l') + blog_list + PAT('newsletter')) + FOOTER)
 
 cat_head = G(G(G('<!-- wp:query-title {"type":"archive","showPrefix":false,"level":1,"className":"d1"} /-->\n'

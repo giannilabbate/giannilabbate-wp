@@ -46,6 +46,9 @@
 <p><a href="<?php echo giannilabbate_blog_url(); ?>">Blog</a></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
+<p><a href="<?php echo giannilabbate_page_url( 'libri' ); ?>">Libri</a></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
 <p><a href="<?php echo giannilabbate_page_url( 'stack' ); ?>">Stack</a></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->

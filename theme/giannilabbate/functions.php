@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GIANNILABBATE_VERSION', '1.2.0' );
+define( 'GIANNILABBATE_VERSION', '1.3.0' );
 
 /**
  * Supporti del tema.
@@ -95,6 +95,39 @@ function giannilabbate_cat_url( $slug ) {
 }
 
 /**
+ * URL di un termine di una tassonomia (es. i formati del blog), con ripiego su /<base>/<slug>/.
+ *
+ * @param string $taxonomy Tassonomia.
+ * @param string $slug     Slug del termine.
+ * @param string $base     Base dell'indirizzo di ripiego.
+ * @return string
+ */
+function giannilabbate_term_url( $taxonomy, $slug, $base ) {
+	if ( taxonomy_exists( $taxonomy ) ) {
+		$term = get_term_by( 'slug', $slug, $taxonomy );
+		if ( $term && ! is_wp_error( $term ) ) {
+			$link = get_term_link( $term );
+			if ( ! is_wp_error( $link ) ) {
+				return esc_url( $link );
+			}
+		}
+	}
+	return esc_url( home_url( '/' . $base . '/' . $slug . '/' ) );
+}
+
+/**
+ * Senza il plugin "Gianni L'Abbate Core" gli shortcode dei libri non mostrano testo grezzo.
+ */
+function giannilabbate_fallback_shortcodes() {
+	foreach ( array( 'gl_libri', 'gl_libri_pagina' ) as $tag ) {
+		if ( ! shortcode_exists( $tag ) ) {
+			add_shortcode( $tag, '__return_empty_string' );
+		}
+	}
+}
+add_action( 'init', 'giannilabbate_fallback_shortcodes', 99 );
+
+/**
  * URL di una pagina dato lo slug, con ripiego su /<slug>/.
  *
  * @param string $slug Slug della pagina.
@@ -142,6 +175,9 @@ add_action( 'wp_head', 'giannilabbate_favicon' );
  * @return string
  */
 function giannilabbate_affiliate_rel( $content ) {
+	if ( function_exists( 'gl_amazon_filter_content' ) ) {
+		return $content; // Ci pensa il plugin core (tag di affiliazione, rel, informativa).
+	}
 	return preg_replace_callback(
 		'#<a\s([^>]*href="https?://(?:www\.)?(?:amzn\.to|amazon\.it)[^"]*"[^>]*)>#i',
 		function ( $m ) {

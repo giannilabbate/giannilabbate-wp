@@ -16,8 +16,12 @@
 <!-- wp:query {"queryId":1,"query":{"perPage":6,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"post-grid"} -->
 <div class="wp-block-query post-grid"><!-- wp:post-template -->
 <!-- wp:group {"className":"post"} -->
-<div class="wp-block-group post">
+<div class="wp-block-group post"><!-- wp:group {"className":"post-tax"} -->
+<div class="wp-block-group post-tax">
+<!-- wp:post-terms {"term":"gl_formato","className":"formato"} /-->
 <!-- wp:post-terms {"term":"category"} /-->
+</div>
+<!-- /wp:group -->
 <!-- wp:post-title {"isLink":true,"level":3} /-->
 <!-- wp:post-date {"className":"meta"} /-->
 </div>

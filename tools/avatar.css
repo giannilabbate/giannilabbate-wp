@@ -60,7 +60,7 @@
 .gl-avatar .av-c3{top:29%;left:0}
 .gl-avatar .av-c4{top:71%;right:0}
 .gl-avatar .av-term{bottom:0;right:0;max-width:96%;border-radius:12px;color:#E8E8F0}
-@media (min-width:900px){.gl-avatar .av-c1{left:-6%}.gl-avatar .av-c2{right:-9%}.gl-avatar .av-c3{left:-14%}.gl-avatar .av-c4{right:-10%}.gl-avatar .av-term{right:-4%;bottom:-2%}}
+@media (min-width:900px){.gl-avatar .av-c1{left:-6%}.gl-avatar .av-c3{left:-14%}.gl-avatar .av-term{bottom:-2%}}
 .gl-avatar .av-term::before{content:none}
 .gl-avatar .av-term b{color:var(--av-green);font-weight:700}
 .gl-avatar .av-term i{font-style:normal}

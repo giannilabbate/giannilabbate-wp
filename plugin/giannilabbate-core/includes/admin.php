@@ -62,11 +62,25 @@ function gl_core_sanitize_settings( $in ) {
 		'redirects_enabled'  => empty( $in['redirects_enabled'] ) ? 0 : 1,
 		'redirects'          => sanitize_textarea_field( $in['redirects'] ?? '' ),
 		'disable_emoji'      => empty( $in['disable_emoji'] ) ? 0 : 1,
+		'amazon_tag'         => preg_replace( '/[^A-Za-z0-9_-]/', '', (string) ( $in['amazon_tag'] ?? '' ) ),
+		'amazon_domain'      => in_array( $in['amazon_domain'] ?? '', gl_core_amazon_domains(), true ) ? $in['amazon_domain'] : 'amazon.it',
+		'amazon_rewrite'     => empty( $in['amazon_rewrite'] ) ? 0 : 1,
+		'amazon_disclosure'  => sanitize_text_field( $in['amazon_disclosure'] ?? '' ),
+		'libri_cats'         => implode( ', ', array_filter( array_map( 'sanitize_title', explode( ',', (string) ( $in['libri_cats'] ?? '' ) ) ) ) ),
 	);
 	if ( ! empty( $in['brevo_key_clear'] ) ) {
 		$out['brevo_key'] = '';
 	}
 	return $out;
+}
+
+/**
+ * Negozi Amazon supportati.
+ *
+ * @return string[]
+ */
+function gl_core_amazon_domains() {
+	return array( 'amazon.it', 'amazon.com', 'amazon.co.uk', 'amazon.de', 'amazon.fr', 'amazon.es' );
 }
 
 /**
@@ -145,6 +159,39 @@ function gl_core_render_settings() {
 			<tr>
 				<th scope="row"><label for="gl-brevo-redir"><?php esc_html_e( 'Pagina dopo la conferma', 'giannilabbate-core' ); ?></label></th>
 				<td><input id="gl-brevo-redir" type="url" class="regular-text" name="gl_core[brevo_doi_redirect]" value="<?php echo esc_attr( $s['brevo_doi_redirect'] ); ?>" placeholder="<?php echo esc_attr( home_url( '/' ) ); ?>"></td>
+			</tr>
+		</table>
+
+		<h2 id="amazon"><?php esc_html_e( 'Affiliazione Amazon e libri', 'giannilabbate-core' ); ?></h2>
+		<p><?php esc_html_e( 'I link di affiliazione hanno questa forma: https://www.amazon.it/dp/CODICE/?tag=TUO-ID. Il codice (ASIN) lo ricavo dal link che incolli; l\'ID di monitoraggio è il tuo.', 'giannilabbate-core' ); ?></p>
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><label for="gl-amz-tag"><?php esc_html_e( 'ID di monitoraggio', 'giannilabbate-core' ); ?></label></th>
+				<td><input id="gl-amz-tag" type="text" class="regular-text code" name="gl_core[amazon_tag]" value="<?php echo esc_attr( $s['amazon_tag'] ); ?>" placeholder="lbbgnn491-21">
+				<p class="description"><?php esc_html_e( 'Lo trovi in Amazon Associates (programma-affiliazione.amazon.it) → in alto a destra, "Gestisci ID di monitoraggio". Per amazon.it finisce con -21.', 'giannilabbate-core' ); ?></p></td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="gl-amz-dom"><?php esc_html_e( 'Negozio', 'giannilabbate-core' ); ?></label></th>
+				<td><select id="gl-amz-dom" name="gl_core[amazon_domain]">
+					<?php foreach ( gl_core_amazon_domains() as $d ) : ?>
+						<option value="<?php echo esc_attr( $d ); ?>" <?php selected( $s['amazon_domain'], $d ); ?>><?php echo esc_html( $d ); ?></option>
+					<?php endforeach; ?>
+				</select></td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Link negli articoli', 'giannilabbate-core' ); ?></th>
+				<td><label><input type="checkbox" name="gl_core[amazon_rewrite]" value="1" <?php checked( $s['amazon_rewrite'] ); ?>> <?php esc_html_e( 'Aggiungi il mio ID a tutti i link Amazon negli articoli (i link brevi amzn.to restano come sono)', 'giannilabbate-core' ); ?></label>
+				<p class="description"><?php esc_html_e( 'Se usi ancora un altro plugin di affiliazione che riscrive i link, tieni attivo solo uno dei due.', 'giannilabbate-core' ); ?></p></td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="gl-amz-disc"><?php esc_html_e( 'Informativa', 'giannilabbate-core' ); ?></label></th>
+				<td><input id="gl-amz-disc" type="text" class="large-text" name="gl_core[amazon_disclosure]" value="<?php echo esc_attr( $s['amazon_disclosure'] ); ?>">
+				<p class="description"><?php esc_html_e( 'Obbligatoria per il programma Amazon: appare sotto le liste di libri e in fondo agli articoli con link Amazon.', 'giannilabbate-core' ); ?></p></td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="gl-libri-cats"><?php esc_html_e( 'Categorie dei libri', 'giannilabbate-core' ); ?></label></th>
+				<td><input id="gl-libri-cats" type="text" class="regular-text code" name="gl_core[libri_cats]" value="<?php echo esc_attr( $s['libri_cats'] ); ?>">
+				<p class="description"><?php esc_html_e( 'Slug delle categorie, separati da virgola. Questi articoli escono dal Blog e compaiono nella pagina Libri.', 'giannilabbate-core' ); ?></p></td>
 			</tr>
 		</table>
 

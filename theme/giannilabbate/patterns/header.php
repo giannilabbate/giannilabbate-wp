@@ -20,6 +20,7 @@
 <!-- wp:navigation {"overlayMenu":"mobile","className":"nav","layout":{"type":"flex","justifyContent":"right","flexWrap":"wrap"}} -->
 <!-- wp:navigation-link {"label":"Temi","url":"<?php echo giannilabbate_cat_url( 'intelligenza-artificiale' ); ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Blog","url":"<?php echo giannilabbate_blog_url(); ?>","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Libri","url":"<?php echo giannilabbate_page_url( 'libri' ); ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Stack","url":"<?php echo giannilabbate_page_url( 'stack' ); ?>","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Newsletter","url":"<?php echo esc_url( home_url( '/' ) ); ?>#newsletter","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Chi sono","url":"<?php echo giannilabbate_page_url( 'chi-sono' ); ?>","kind":"custom"} /-->

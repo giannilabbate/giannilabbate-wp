@@ -32,6 +32,7 @@ function gl_core_pages() {
 	return array(
 		'home'          => array( 'Home', 'publish' ),
 		'blog'          => array( 'Blog', 'publish' ),
+		'libri'         => array( 'Libri', 'publish' ),
 		'stack'         => array( 'Stack', 'publish' ),
 		'chi-sono'      => array( 'Chi sono', 'publish' ),
 		'lavora-con-me' => array( 'Lavora con me', 'publish' ),
@@ -57,6 +58,13 @@ function gl_core_checklist() {
 	foreach ( gl_core_themes() as $slug => $data ) {
 		$items[] = array( 'Categoria ' . $data[0], (bool) get_term_by( 'slug', $slug, 'category' ), '/' . $slug . '/' );
 	}
+	foreach ( gl_formati() as $slug => $f ) {
+		$items[] = array( 'Formato ' . $f[0], (bool) get_term_by( 'slug', $slug, 'gl_formato' ), '/formato/' . $slug . '/' );
+	}
+	$temi_libri = get_terms( array( 'taxonomy' => 'gl_tema_libro', 'hide_empty' => false, 'fields' => 'ids' ) );
+	$items[]    = array( 'Temi dei libri', ! is_wp_error( $temi_libri ) && count( $temi_libri ) > 0, is_wp_error( $temi_libri ) ? '' : count( $temi_libri ) . ' temi' );
+	$items[]    = array( 'ID di monitoraggio Amazon', '' !== gl_core_settings()['amazon_tag'], gl_core_settings()['amazon_tag'] ? gl_core_settings()['amazon_tag'] : 'Impostazioni → Affiliazione Amazon' );
+
 	foreach ( gl_core_pages() as $slug => $data ) {
 		$p       = get_page_by_path( $slug );
 		$items[] = array( 'Pagina ' . $data[0], $p && 'publish' === $p->post_status, $p ? $p->post_status : 'mancante' );
@@ -111,6 +119,20 @@ function gl_core_run_setup() {
 			);
 			if ( $id && ! is_wp_error( $id ) ) {
 				$done[] = 'Creata la pagina ' . $data[0] . ( 'draft' === $data[1] ? ' (bozza)' : '' );
+			}
+		}
+	}
+
+	$done = array_merge( $done, gl_formati_ensure_terms() );
+	$n    = gl_formati_assign_default();
+	if ( $n ) {
+		$done[] = sprintf( 'Formato "Articoli" assegnato a %d articoli che non ne avevano uno', $n );
+	}
+	foreach ( gl_libri_temi_default() as $slug => $name ) {
+		if ( ! get_term_by( 'slug', $slug, 'gl_tema_libro' ) ) {
+			$r = wp_insert_term( $name, 'gl_tema_libro', array( 'slug' => $slug ) );
+			if ( ! is_wp_error( $r ) ) {
+				$done[] = 'Creato il tema dei libri ' . $name;
 			}
 		}
 	}

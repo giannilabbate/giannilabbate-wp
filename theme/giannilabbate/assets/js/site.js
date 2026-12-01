@@ -85,6 +85,49 @@
     });
   });
 
+  /* Pillole di navigazione: evidenzia la pagina corrente */
+  $$('nav.pills a.pill').forEach(function (a) {
+    try {
+      var u = new URL(a.href, location.href);
+      if (u.pathname.replace(/\/+$/, '') === location.pathname.replace(/\/+$/, '')) a.setAttribute('aria-current', 'page');
+    } catch (e) {}
+  });
+
+  /* Pagina Libri: filtri per tema e livello */
+  $$('[data-libri]').forEach(function (root) {
+    var state = { tema: 'tutti', livello: 'tutti' };
+    function apply() {
+      $$('.libri-tema', root).forEach(function (sec) {
+        var temaOk = state.tema === 'tutti' || sec.getAttribute('data-tema') === state.tema;
+        var shown = 0;
+        $$('.book', sec).forEach(function (bk) {
+          var ok = state.livello === 'tutti' || bk.classList.contains('livello-' + state.livello);
+          bk.hidden = !ok;
+          if (ok) shown++;
+        });
+        sec.hidden = !temaOk;
+        var empty = $('.libri-vuoto', sec);
+        if (empty) empty.hidden = shown > 0;
+      });
+      var art = $('.libri-articoli', root);
+      if (art) art.hidden = state.tema !== 'tutti';
+    }
+    ['tema', 'livello'].forEach(function (k) {
+      var btns = $$('[data-libri-' + k + ']', root);
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          state[k] = b.getAttribute('data-libri-' + k);
+          btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          apply();
+        });
+      });
+    });
+    /* /libri/#libri-growth-hacking apre direttamente quel tema */
+    var h = location.hash.replace('#libri-', '');
+    var pre = h && $('[data-libri-tema="' + h + '"]', root);
+    if (pre) pre.click();
+  });
+
   /* Pulsanti servizio → modulo contatti */
   $$('.service .wp-block-button__link[href^="#contatto"]').forEach(function (a) {
     a.addEventListener('click', function () {

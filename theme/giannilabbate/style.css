@@ -3,7 +3,7 @@ Theme Name: Gianni L'Abbate
 Theme URI: https://www.giannilabbate.com/
 Author: Gianni L'Abbate
 Description: Tema a blocchi per giannilabbate.com. Growth, intelligenza artificiale e content design: blocchi colore indaco e corallo, bordi spessi, titoli Bricolage Grotesque.
-Version: 1.2.0
+Version: 1.3.0
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -326,6 +326,27 @@ body.admin-bar .wp-site-blocks > header.wp-block-template-part{top:32px}
 .art-main > .wp-block-post-featured-image{margin-bottom:32px}
 .site-main{display:block}
 
+/* ---------- Blog: formati e filtri ---------- */
+.filtri{display:flex;flex-direction:column;gap:12px}
+.pills-label{font-weight:600;align-self:center;margin-right:6px;min-width:4.6em}
+.filtri nav[aria-label="Temi"]::before{content:"Tema";font-weight:600;align-self:center;margin-right:6px;min-width:4.6em}
+.post-tax{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wp-block-post-terms.taxonomy-gl_formato a{background:var(--fg);color:var(--bg)}
+.post-tax:empty{display:none}
+
+/* ---------- Libri ---------- */
+.libri{display:flex;flex-direction:column;gap:72px}
+.libri-filtri{display:flex;flex-direction:column;gap:12px}
+.libri-tema{display:flex;flex-direction:column;gap:28px;scroll-margin-top:96px}
+.libri-tema[hidden],.libri-articoli[hidden]{display:none!important}
+.libri-tema-head{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.libri-tema-head .lead{margin:0}
+.libri-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.libri-grid .book{height:100%}
+.libri-articoli{display:flex;flex-direction:column;gap:28px}
+.gl-libri-lista{display:flex;flex-direction:column;gap:20px;margin-block:32px}
+.gl-aff-note{margin-top:24px}
+
 /* ---------- Avatar dinamico ---------- */
 .photo.has-avatar{padding:0;overflow:visible;background:transparent;aspect-ratio:auto;display:block}
 .gl-avatar{position:relative;width:100%;max-width:440px;margin:0 auto}
@@ -388,7 +409,7 @@ body.admin-bar .wp-site-blocks > header.wp-block-template-part{top:32px}
 .gl-avatar .av-c3{top:29%;left:0}
 .gl-avatar .av-c4{top:71%;right:0}
 .gl-avatar .av-term{bottom:0;right:0;max-width:96%;border-radius:12px;color:#E8E8F0}
-@media (min-width:900px){.gl-avatar .av-c1{left:-6%}.gl-avatar .av-c2{right:-9%}.gl-avatar .av-c3{left:-14%}.gl-avatar .av-c4{right:-10%}.gl-avatar .av-term{right:-4%;bottom:-2%}}
+@media (min-width:900px){.gl-avatar .av-c1{left:-6%}.gl-avatar .av-c3{left:-14%}.gl-avatar .av-term{bottom:-2%}}
 .gl-avatar .av-term::before{content:none}
 .gl-avatar .av-term b{color:var(--av-green);font-weight:700}
 .gl-avatar .av-term i{font-style:normal}
@@ -412,3 +433,4 @@ body.admin-bar .wp-site-blocks > header.wp-block-template-part{top:32px}
 .gl-check input{width:20px;height:20px!important;flex:0 0 20px;margin-top:2px;padding:0!important}
 .gl-check a{color:inherit}
 form[aria-busy="true"] button[type="submit"]{opacity:.6;pointer-events:none}
+.band-navy .ph,.band-navy mark.ph{color:#FFD23F;background:rgba(255,210,63,.16)}

@@ -30,3 +30,18 @@ Le richieste e gli iscritti sono contenuti privati, visibili solo agli amministr
 
 ## Endpoint (per sviluppatori)
 `POST /wp-json/gl/v1/newsletter` · `POST /wp-json/gl/v1/contatto` (JSON). Il tema li trova tramite `window.glCore.rest`.
+
+## Libri e link di affiliazione Amazon (dalla 1.1.0)
+
+- **Aggiungere libri**: Bacheca → **Libri → Aggiungi da Amazon**. Incolla uno o più link (uno per riga, vanno bene anche amzn.eu / amzn.to), scegli tema e livello, premi "Aggiungi libri". Per ogni link il plugin ricava il codice ASIN, crea il link di affiliazione e compila titolo, autore, anno e copertina da Google Books / Open Library (gratuiti, senza chiave). Poi apri il libro e scrivi due righe in "Perché lo consiglio".
+- **eBook Kindle** (codice che inizia con B0…): non hanno ISBN, quindi i dati vanno inseriti a mano; il libro resta in bozza finché non lo completi. Meglio usare il link dell'edizione cartacea.
+- **Link di affiliazione**: `https://www.amazon.it/dp/ASIN/?tag=ID`. L'ID di monitoraggio (lbbgnn491-21) è in Gianni L'Abbate → Impostazioni → Affiliazione Amazon. Con "Aggiungi il mio ID a tutti i link Amazon negli articoli" il tag viene aggiunto anche ai link già presenti nei post; i link brevi amzn.to restano come sono. Se tieni attivo un altro plugin di affiliazione che riscrive i link, spegni una delle due funzioni.
+- **Informativa Amazon**: compare in automatico sotto le liste e in fondo agli articoli che contengono link Amazon.
+- **Pagina Libri** (/libri/): una lista per tema ("I migliori libri di …"), con filtri per tema e livello, più gli articoli delle categorie dei libri. Per aprire direttamente un tema: /libri/#libri-growth-hacking.
+- **Lista in un articolo**: blocco Shortcode con `[gl_libri tema="growth-hacking" livello="base" max="5"]` (livello e max facoltativi).
+- **Ordine**: nel libro, Attributi → Ordine (0 = primo); a parità, i più recenti prima.
+- **Temi dei libri**: Libri → Temi dei libri (aggiungi, rinomina, scrivi una descrizione che appare sotto il titolo della lista).
+
+## Formati del blog
+
+Guide, Articoli e Riflessioni: si scelgono nell'editor dell'articolo (pannello "Formati"). Ogni formato ha la sua pagina (/formato/guide/ …) e compare come filtro nel Blog. Gli articoli senza formato diventano "Articoli" (la configurazione guidata li sistema in un colpo). Gli articoli delle categorie dei libri (Impostazioni → Categorie dei libri) escono dal Blog e dalla home e vanno nella pagina Libri.

@@ -11,10 +11,11 @@
 <h1 class="wp-block-heading d1">Blog</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"lead mt-m"} -->
-<p class="lead mt-m">Guide, tutorial e libri consigliati su growth, intelligenza artificiale, content design e advertising.</p>
+<p class="lead mt-m">Guide, articoli e riflessioni su growth hacking, intelligenza artificiale, content design e advertising.</p>
 <!-- /wp:paragraph -->
-<!-- wp:group {"className":"mt-l"} -->
-<div class="wp-block-group mt-l"><!-- wp:pattern {"slug":"giannilabbate/filtro-temi"} /-->
+<!-- wp:group {"className":"mt-l filtri"} -->
+<div class="wp-block-group mt-l filtri"><!-- wp:pattern {"slug":"giannilabbate/filtro-formati"} /-->
+<!-- wp:pattern {"slug":"giannilabbate/filtro-temi"} /-->
 </div>
 <!-- /wp:group -->
 </div>
