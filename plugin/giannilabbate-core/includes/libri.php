@@ -557,7 +557,18 @@ function gl_libri_card( $p, $n, $tag = 'h3' ) {
 	$h  = '<div class="book livello-' . esc_attr( $liv ) . '">';
 	$h .= '<div class="cover">' . $cover . '</div>';
 	$h .= '<div class="body">';
-	$h .= '<p class="idx">' . esc_html( str_pad( (string) $n, 2, '0', STR_PAD_LEFT ) ) . '</p>';
+	if ( $n > 0 ) {
+		$h .= '<p class="idx">' . esc_html( str_pad( (string) $n, 2, '0', STR_PAD_LEFT ) ) . '</p>';
+	} else {
+		$temi = get_the_terms( $p, 'gl_tema_libro' );
+		if ( $temi && ! is_wp_error( $temi ) ) {
+			$h .= '<p class="libro-temi">';
+			foreach ( $temi as $t ) {
+				$h .= '<a class="chip" href="' . esc_url( get_term_link( $t ) ) . '">' . esc_html( $t->name ) . '</a> ';
+			}
+			$h .= '</p>';
+		}
+	}
 	$h .= '<' . $tag . ' class="wp-block-heading">' . esc_html( get_the_title( $p ) ) . '</' . $tag . '>';
 	if ( $meta ) {
 		$h .= '<p class="muted">' . esc_html( $meta ) . '</p>';
@@ -633,8 +644,8 @@ function gl_libri_cat_ids() {
  *
  * @return WP_Term[]
  */
-function gl_libri_temi() {
-	$t = get_terms( array( 'taxonomy' => 'gl_tema_libro', 'hide_empty' => true, 'orderby' => 'term_id' ) );
+function gl_libri_temi( $hide_empty = true ) {
+	$t = get_terms( array( 'taxonomy' => 'gl_tema_libro', 'hide_empty' => $hide_empty, 'orderby' => 'term_id' ) );
 	return is_wp_error( $t ) ? array() : $t;
 }
 
@@ -656,7 +667,7 @@ function gl_libri_titolo( $t ) {
  * @return string
  */
 function gl_libri_nav( $current = '' ) {
-	$temi = gl_libri_temi();
+	$temi = gl_libri_temi( false );
 	if ( ! $temi ) {
 		return '';
 	}
@@ -734,31 +745,52 @@ function gl_libri_articoli_html( $posts, $title ) {
  * @return string
  */
 function gl_libri_page_shortcode() {
-	$temi = gl_libri_temi();
+	$temi = gl_libri_temi( false );
 	$h    = '<div class="libri" data-libri>';
+
+	// Tutti i temi creati, con i primi libri in copertina e il numero di titoli.
 	if ( $temi ) {
-		$h .= '<div class="libri-filtri">' . gl_libri_nav() . '</div>';
+		$h .= '<section class="libri-sezione"><h2 class="wp-block-heading d3">' . esc_html__( 'Scegli un tema', 'giannilabbate-core' ) . '</h2><div class="libri-temi">';
 		foreach ( $temi as $t ) {
-			$books = gl_libri_query( array( 'tema' => $t->slug ) );
-			if ( ! $books ) {
-				continue;
+			$books = gl_libri_query( array( 'tema' => $t->slug, 'max' => 3 ) );
+			$n     = (int) $t->count;
+			$h    .= '<article class="libri-tema-card' . ( $n ? '' : ' is-vuoto' ) . '">';
+			$h    .= '<div class="libri-mini-cover" aria-hidden="true">';
+			foreach ( $books as $b ) {
+				$h .= '<span>' . gl_libri_cover_html( $b ) . '</span>';
 			}
-			$link = get_term_link( $t );
-			$h   .= '<section class="libri-tema" id="libri-' . esc_attr( $t->slug ) . '" data-tema="' . esc_attr( $t->slug ) . '">';
-			$h   .= '<div class="libri-tema-head"><p class="eyebrow">' . esc_html( sprintf( _n( '%d libro', '%d libri', count( $books ), 'giannilabbate-core' ), count( $books ) ) ) . '</p>';
-			$h   .= '<h2 class="wp-block-heading d3"><a href="' . esc_url( $link ) . '">' . esc_html( gl_libri_titolo( $t ) ) . '</a></h2>';
+			$h .= '</div>';
+			$h .= '<p class="eyebrow">' . ( $n ? esc_html( sprintf( _n( '%d libro', '%d libri', $n, 'giannilabbate-core' ), $n ) ) : esc_html__( 'In arrivo', 'giannilabbate-core' ) ) . '</p>';
+			$h .= '<h3 class="wp-block-heading"><a href="' . esc_url( get_term_link( $t ) ) . '">' . esc_html( $t->name ) . '</a></h3>';
 			if ( $t->description ) {
-				$h .= '<p class="lead">' . esc_html( wp_trim_words( wp_strip_all_tags( $t->description ), 40 ) ) . '</p>';
+				$h .= '<p class="muted">' . esc_html( wp_trim_words( wp_strip_all_tags( $t->description ), 22 ) ) . '</p>';
 			}
-			$h .= '</div><div class="libri-grid">';
-			foreach ( array_slice( $books, 0, 4 ) as $i => $b ) {
-				$h .= gl_libri_card( $b, $i + 1 );
-			}
-			$h .= '</div><p><a class="libri-tutti" href="' . esc_url( $link ) . '">';
-			/* translators: 1: numero di libri, 2: nome del tema. */
-			$h .= esc_html( sprintf( __( 'Tutti i %1$d libri di %2$s →', 'giannilabbate-core' ), count( $books ), $t->name ) ) . '</a></p></section>';
+			$h .= '<p class="libri-vai">' . esc_html__( 'Vedi i libri →', 'giannilabbate-core' ) . '</p>';
+			$h .= '</article>';
 		}
-	} else {
+		$h .= '</div></section>';
+	}
+
+	// Ultimi libri aggiunti.
+	$ultimi = get_posts(
+		array(
+			'post_type'   => 'gl_libro',
+			'post_status' => 'publish',
+			'numberposts' => 6,
+			'orderby'     => 'date',
+			'order'       => 'DESC',
+		)
+	);
+	if ( $ultimi ) {
+		$h .= '<section class="libri-sezione libri-ultimi"><div class="libri-tema-head"><h2 class="wp-block-heading d3">' . esc_html__( 'Ultimi libri aggiunti', 'giannilabbate-core' ) . '</h2>';
+		$h .= '<p class="lead">' . esc_html__( 'Le letture entrate da poco nelle liste.', 'giannilabbate-core' ) . '</p></div><div class="libri-grid">';
+		foreach ( $ultimi as $b ) {
+			$h .= gl_libri_card( $b, 0 );
+		}
+		$h .= '</div></section>';
+	}
+
+	if ( ! $temi && ! $ultimi ) {
 		$h .= '<p class="muted">' . esc_html__( 'Le liste di libri arrivano presto.', 'giannilabbate-core' ) . '</p>';
 	}
 	$h .= gl_libri_articoli_html( gl_libri_articoli(), __( 'Articoli e liste sui libri', 'giannilabbate-core' ) );
@@ -937,3 +969,22 @@ function gl_libri_render_shortcode_block( $content ) {
 	return do_shortcode( shortcode_unautop( $content ) );
 }
 add_filter( 'render_block_core/shortcode', 'gl_libri_render_shortcode_block', 20 );
+
+
+/**
+ * Le pagine di temi ancora senza libri non vanno indicizzate (sarebbero pagine vuote per Google).
+ *
+ * @param array $robots Direttive.
+ * @return array
+ */
+function gl_libri_robots( $robots ) {
+	if ( is_tax( 'gl_tema_libro' ) ) {
+		$t = get_queried_object();
+		if ( $t instanceof WP_Term && 0 === (int) $t->count ) {
+			$robots['noindex'] = true;
+			$robots['follow']  = true;
+		}
+	}
+	return $robots;
+}
+add_filter( 'wp_robots', 'gl_libri_robots' );

@@ -3,7 +3,7 @@ Theme Name: Gianni L'Abbate
 Theme URI: https://www.giannilabbate.com/
 Author: Gianni L'Abbate
 Description: Tema a blocchi per giannilabbate.com. Growth, intelligenza artificiale e content design: blocchi colore indaco e corallo, bordi spessi, titoli Bricolage Grotesque.
-Version: 1.5.0
+Version: 1.6.0
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -352,6 +352,25 @@ body.admin-bar .wp-site-blocks > header.wp-block-template-part{top:32px}
 .libri-tema-head h2 a{color:inherit;text-decoration:none}
 .libri-tema-head h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .libri-tutti{font-weight:700}
+.libri-sezione{display:flex;flex-direction:column;gap:28px}
+.libri-temi{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.libri-tema-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px;border:2px solid var(--line);border-radius:var(--r-md);background:var(--bg);transition:transform .15s}
+.libri-tema-card:hover{transform:translateY(-3px)}
+.libri-tema-card h3{margin:0;font-size:26px;letter-spacing:-.02em}
+.libri-tema-card h3 a{color:inherit;text-decoration:none}
+.libri-tema-card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.libri-tema-card .muted{margin:0;font-size:15px}
+.libri-tema-card .libri-vai{margin:auto 0 0;font-weight:700}
+.libri-tema-card.is-vuoto{border-style:dashed}
+.libri-tema-card.is-vuoto .libri-mini-cover{display:none}
+.libri-mini-cover{display:flex;height:92px;margin-bottom:6px}
+.libri-mini-cover span{width:62px;height:92px;border-radius:4px;overflow:hidden;background:var(--navy);box-shadow:0 4px 12px rgba(13,13,18,.18);margin-right:-14px;flex:none}
+.libri-mini-cover span:nth-child(2){transform:rotate(4deg) translateY(2px)}
+.libri-mini-cover span:nth-child(3){transform:rotate(8deg) translateY(4px)}
+.libri-mini-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.libri-mini-cover p{display:none}
+.libro-temi{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.libro-temi .chip{background:var(--tint-navy);color:var(--navy-ink);text-decoration:none;position:relative;z-index:1}
 .gl-libri-lista{display:flex;flex-direction:column;gap:20px;margin-block:32px}
 .gl-aff-note{margin-top:24px}
 
