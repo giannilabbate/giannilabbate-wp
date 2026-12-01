@@ -474,6 +474,76 @@ function gl_libri_handle_add() {
 }
 add_action( 'admin_post_gl_libri_add', 'gl_libri_handle_add' );
 
+
+/**
+ * La pagina "Libri" (solo pagine vere: get_page_by_path() può restituire anche un'immagine chiamata "libri").
+ *
+ * @param bool $published_only Solo se pubblicata.
+ * @return WP_Post|null
+ */
+function gl_libri_page( $published_only = true ) {
+	static $cache = array();
+	$k = (int) $published_only;
+	if ( array_key_exists( $k, $cache ) ) {
+		return $cache[ $k ];
+	}
+	$q = get_posts(
+		array(
+			'post_type'   => 'page',
+			'name'        => 'libri',
+			'post_status' => $published_only ? 'publish' : array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'numberposts' => 1,
+		)
+	);
+	$cache[ $k ] = $q ? $q[0] : null;
+	return $cache[ $k ];
+}
+
+/**
+ * Si assicura che esista una pagina pubblicata con indirizzo esattamente /libri/:
+ * pubblica una bozza esistente, libera lo slug se è occupato da un'immagine o da una pagina "libri-2".
+ *
+ * @return string[] Azioni eseguite.
+ */
+function gl_libri_ensure_page() {
+	global $wpdb;
+	$done = array();
+	// Un allegato (es. libri.jpg) con slug "libri" blocca l'indirizzo della pagina: lo rinomino.
+	$att = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type = 'attachment'", 'libri' ) ); // phpcs:ignore
+	foreach ( $att as $id ) {
+		wp_update_post( array( 'ID' => (int) $id, 'post_name' => 'libri-immagine-' . (int) $id ) );
+		$done[] = 'Rinominato l\'indirizzo dell\'immagine "libri" che occupava /libri/';
+	}
+	$page = gl_libri_page( false );
+	if ( ! $page ) {
+		// Pagina "Libri" creata con un altro slug (es. libri-2): la riporto a /libri/.
+		$alt = get_posts(
+			array(
+				'post_type'   => 'page',
+				'title'       => 'Libri',
+				'post_status' => array( 'publish', 'draft', 'pending', 'private' ),
+				'numberposts' => 1,
+			)
+		);
+		if ( $alt ) {
+			wp_update_post( array( 'ID' => $alt[0]->ID, 'post_name' => 'libri' ) );
+			$done[] = 'Indirizzo della pagina Libri riportato a /libri/';
+		} else {
+			wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Libri', 'post_name' => 'libri' ) );
+			$done[] = 'Creata la pagina Libri';
+		}
+	}
+	$page = get_posts( array( 'post_type' => 'page', 'name' => 'libri', 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'numberposts' => 1 ) );
+	if ( $page && 'publish' !== $page[0]->post_status ) {
+		wp_update_post( array( 'ID' => $page[0]->ID, 'post_status' => 'publish' ) );
+		$done[] = 'Pubblicata la pagina Libri (era ' . $page[0]->post_status . ')';
+	}
+	if ( $page && 'libri' !== get_post_field( 'post_name', $page[0]->ID ) ) {
+		wp_update_post( array( 'ID' => $page[0]->ID, 'post_name' => 'libri' ) );
+	}
+	return $done;
+}
+
 /* ---------- Visualizzazione ---------- */
 
 /**
@@ -671,7 +741,7 @@ function gl_libri_nav( $current = '' ) {
 	if ( ! $temi ) {
 		return '';
 	}
-	$libri = get_page_by_path( 'libri' );
+	$libri = gl_libri_page();
 	$h     = '<nav class="pills" aria-label="' . esc_attr__( 'Temi dei libri', 'giannilabbate-core' ) . '"><span class="pills-label">' . esc_html__( 'Tema', 'giannilabbate-core' ) . '</span>';
 	if ( $libri ) {
 		$h .= '<a class="pill" href="' . esc_url( get_permalink( $libri ) ) . '"' . ( '' === $current ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'Tutti', 'giannilabbate-core' ) . '</a>';
@@ -819,7 +889,7 @@ function gl_libri_tema_shortcode() {
 		return '';
 	}
 	$books = gl_libri_query( array( 'tema' => $t->slug ) );
-	$libri = get_page_by_path( 'libri' );
+	$libri = gl_libri_page();
 	$last  = $books ? max( array_map( function ( $b ) { return strtotime( $b->post_modified ); }, $books ) ) : 0;
 
 	$h  = '<div class="libri libri-pagina-tema" data-libri>';
@@ -894,7 +964,7 @@ function gl_libri_breadcrumb( $html, $block ) {
 	if ( empty( $block['attrs']['className'] ) || false === strpos( $block['attrs']['className'], 'breadcrumb' ) || ! is_singular( 'post' ) ) {
 		return $html;
 	}
-	$libri = get_page_by_path( 'libri' );
+	$libri = gl_libri_page();
 	$blog  = (int) get_option( 'page_for_posts' );
 	if ( ! $libri || ! $blog || ! array_intersect( wp_get_post_categories( get_queried_object_id() ), gl_libri_cat_ids() ) ) {
 		return $html;
@@ -1027,11 +1097,11 @@ function gl_libri_request( $qv ) {
 	if ( ! in_array( $slug, gl_libri_cat_slugs(), true ) ) {
 		return $qv;
 	}
-	$page = get_page_by_path( 'libri', OBJECT, 'page' );
-	if ( ! $page || 'publish' !== $page->post_status ) {
+	$page = gl_libri_page();
+	if ( ! $page ) {
 		return $qv;
 	}
-	return array( 'pagename' => 'libri' );
+	return array( 'page_id' => (int) $page->ID );
 }
 add_filter( 'request', 'gl_libri_request', 20 );
 
@@ -1040,7 +1110,8 @@ add_filter( 'request', 'gl_libri_request', 20 );
  * vengono reindirizzati in modo permanente a /libri/.
  */
 function gl_libri_redirect_categories() {
-	if ( ! is_page( 'libri' ) ) {
+	$page = gl_libri_page();
+	if ( ! $page || ! is_page( $page->ID ) ) {
 		return;
 	}
 	$want = wp_parse_url( get_permalink( get_queried_object_id() ), PHP_URL_PATH );
@@ -1061,8 +1132,8 @@ add_action( 'template_redirect', 'gl_libri_redirect_categories', 5 );
  */
 function gl_libri_category_link( $link, $id ) {
 	if ( in_array( (int) $id, gl_libri_cat_ids(), true ) ) {
-		$page = get_page_by_path( 'libri', OBJECT, 'page' );
-		if ( $page && 'publish' === $page->post_status ) {
+		$page = gl_libri_page();
+		if ( $page ) {
 			return get_permalink( $page );
 		}
 	}

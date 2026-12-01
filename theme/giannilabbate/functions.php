@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GIANNILABBATE_VERSION', '1.6.1' );
+define( 'GIANNILABBATE_VERSION', '1.6.2' );
 
 /**
  * Supporti del tema.
@@ -146,8 +146,8 @@ function giannilabbate_missing_plugin_notice() {
  * @return string
  */
 function giannilabbate_page_url( $slug ) {
-	$page = get_page_by_path( $slug );
-	if ( $page ) {
+	$page = get_page_by_path( $slug, OBJECT, 'page' );
+	if ( $page && 'page' === $page->post_type && 'publish' === $page->post_status ) {
 		return esc_url( get_permalink( $page ) );
 	}
 	return esc_url( home_url( '/' . $slug . '/' ) );

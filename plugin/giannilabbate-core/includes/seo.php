@@ -185,7 +185,7 @@ function gl_core_seo_head() {
 			array( 'name' => 'Home', 'item' => home_url( '/' ) ),
 		);
 		$blog  = (int) get_option( 'page_for_posts' );
-		$libri = get_page_by_path( 'libri' );
+		$libri = ( function_exists( 'gl_libri_page' ) ? gl_libri_page() : null );
 		if ( $libri && function_exists( 'gl_libri_is_libri_post' ) && gl_libri_is_libri_post( $post->ID ) ) {
 			$crumbs[] = array( 'name' => get_the_title( $libri ), 'item' => get_permalink( $libri ) );
 		} elseif ( $blog ) {
@@ -239,7 +239,7 @@ function gl_core_seo_head() {
 			'mainEntity'  => array( '@type' => 'ItemList', 'numberOfItems' => count( $items ), 'itemListElement' => $items ),
 		);
 		$crumbs = array( array( 'Home', home_url( '/' ) ) );
-		$libri  = get_page_by_path( 'libri' );
+		$libri  = ( function_exists( 'gl_libri_page' ) ? gl_libri_page() : null );
 		if ( $libri ) {
 			$crumbs[] = array( get_the_title( $libri ), get_permalink( $libri ) );
 		}

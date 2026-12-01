@@ -123,7 +123,7 @@ function gl_core_run_setup() {
 		}
 	}
 
-	$done = array_merge( $done, gl_formati_ensure_terms() );
+	$done = array_merge( $done, gl_libri_ensure_page(), gl_formati_ensure_terms() );
 	$n    = gl_formati_assign_default();
 	if ( $n ) {
 		$done[] = sprintf( 'Formato "Articoli" assegnato a %d articoli che non ne avevano uno', $n );
