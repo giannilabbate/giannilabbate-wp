@@ -998,3 +998,74 @@ function gl_libri_robots( $robots ) {
 	return $robots;
 }
 add_filter( 'wp_robots', 'gl_libri_robots' );
+
+/* ---------- /libri/ è la pagina Libri, anche se la categoria "Libri" ha lo stesso indirizzo ---------- */
+
+/**
+ * Slug delle categorie dei libri.
+ *
+ * @return string[]
+ */
+function gl_libri_cat_slugs() {
+	return array_filter( array_map( 'sanitize_title', array_map( 'trim', explode( ',', gl_core_settings()['libri_cats'] ) ) ) );
+}
+
+/**
+ * Con i plugin SEO che tolgono la base delle categorie (Yoast, Rank Math, "No Category Base"…)
+ * /libri/ diventerebbe l'archivio della categoria Libri e la pagina non si vedrebbe mai.
+ * Le richieste per le categorie dei libri aprono invece la pagina Libri, che ne raccoglie gli articoli.
+ *
+ * @param array $qv Variabili della richiesta.
+ * @return array
+ */
+function gl_libri_request( $qv ) {
+	if ( is_admin() || empty( $qv['category_name'] ) || isset( $qv['feed'] ) ) {
+		return $qv;
+	}
+	$parts = explode( '/', trim( (string) $qv['category_name'], '/' ) );
+	$slug  = end( $parts );
+	if ( ! in_array( $slug, gl_libri_cat_slugs(), true ) ) {
+		return $qv;
+	}
+	$page = get_page_by_path( 'libri', OBJECT, 'page' );
+	if ( ! $page || 'publish' !== $page->post_status ) {
+		return $qv;
+	}
+	return array( 'pagename' => 'libri' );
+}
+add_filter( 'request', 'gl_libri_request', 20 );
+
+/**
+ * Gli altri indirizzi delle categorie dei libri (es. /libri-marketing-comunicazione/, /temi/libri/)
+ * vengono reindirizzati in modo permanente a /libri/.
+ */
+function gl_libri_redirect_categories() {
+	if ( ! is_page( 'libri' ) ) {
+		return;
+	}
+	$want = wp_parse_url( get_permalink( get_queried_object_id() ), PHP_URL_PATH );
+	$path = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ); // phpcs:ignore
+	if ( $want && $path && untrailingslashit( $want ) !== untrailingslashit( $path ) ) {
+		wp_safe_redirect( get_permalink( get_queried_object_id() ), 301, 'Gianni L\'Abbate Core' );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'gl_libri_redirect_categories', 5 );
+
+/**
+ * I link alla categoria Libri (es. nelle pillole degli articoli) portano alla pagina Libri.
+ *
+ * @param string $link Link.
+ * @param int    $id   ID della categoria.
+ * @return string
+ */
+function gl_libri_category_link( $link, $id ) {
+	if ( in_array( (int) $id, gl_libri_cat_ids(), true ) ) {
+		$page = get_page_by_path( 'libri', OBJECT, 'page' );
+		if ( $page && 'publish' === $page->post_status ) {
+			return get_permalink( $page );
+		}
+	}
+	return $link;
+}
+add_filter( 'category_link', 'gl_libri_category_link', 10, 2 );
