@@ -576,6 +576,11 @@ formato_head = G('<!-- wp:query-title {"type":"archive","showPrefix":false,"clas
                  '<!-- wp:term-description {"className":"lead mt-m"} /-->\n'
                  + G(PAT('filtro-formati') + PAT('filtro-temi'), cls='mt-l filtri'), cls='wrap page-head')
 write('templates/taxonomy-gl_formato.html', HEADER + main(formato_head + blog_list + PAT('newsletter')) + FOOTER)
+pattern('pagina-libri-tema', 'Pagina di un tema dei libri', G(
+    '<!-- wp:shortcode -->\n[gl_libri_tema]\n<!-- /wp:shortcode -->\n', cls='wrap page-head')
+    + G(manca, cls='wrap block'), inserter=False,
+    desc='Pagina indicizzabile /libri/<tema>/: titolo, introduzione (descrizione del tema), tutti i libri, articoli correlati.')
+write('templates/taxonomy-gl_tema_libro.html', HEADER + main(PAT('pagina-libri-tema') + PAT('newsletter')) + FOOTER)
 write('templates/page-libri.html', HEADER + main(PAT('pagina-libri') + PAT('newsletter')) + FOOTER)
 
 write('templates/archive.html', HEADER + main(archive_head + G(PAT('filtro-temi'), cls='wrap mt-l') + blog_list + PAT('newsletter')) + FOOTER)

@@ -75,13 +75,19 @@ function gl_libri_register() {
 				'name'          => __( 'Temi dei libri', 'giannilabbate-core' ),
 				'singular_name' => __( 'Tema', 'giannilabbate-core' ),
 				'add_new_item'  => __( 'Aggiungi tema', 'giannilabbate-core' ),
+				'edit_item'     => __( 'Modifica tema', 'giannilabbate-core' ),
 				'menu_name'     => __( 'Temi dei libri', 'giannilabbate-core' ),
+				'view_item'     => __( 'Vedi la pagina del tema', 'giannilabbate-core' ),
 			),
-			'public'            => false,
+			'description'       => __( 'Ogni tema ha una pagina indicizzabile /libri/<tema>/ con la lista dei migliori libri.', 'giannilabbate-core' ),
+			'public'            => true,
+			'publicly_queryable' => true,
 			'show_ui'           => true,
 			'show_admin_column' => true,
+			'show_in_nav_menus' => true,
 			'hierarchical'      => true,
 			'show_in_rest'      => false,
+			'rewrite'           => array( 'slug' => 'libri', 'with_front' => false ),
 		)
 	);
 }
@@ -566,71 +572,252 @@ function gl_libri_cat_ids() {
 }
 
 /**
- * [gl_libri_pagina] — la pagina Libri: filtri per tema e livello, una lista per tema, articoli sui libri.
+ * Temi dei libri che hanno almeno un libro pubblicato.
+ *
+ * @return WP_Term[]
+ */
+function gl_libri_temi() {
+	$t = get_terms( array( 'taxonomy' => 'gl_tema_libro', 'hide_empty' => true, 'orderby' => 'term_id' ) );
+	return is_wp_error( $t ) ? array() : $t;
+}
+
+/**
+ * Titolo della lista di un tema.
+ *
+ * @param WP_Term $t Tema.
+ * @return string
+ */
+function gl_libri_titolo( $t ) {
+	/* translators: %s: nome del tema. */
+	return sprintf( __( 'I migliori libri di %s', 'giannilabbate-core' ), $t->name );
+}
+
+/**
+ * Pillole di navigazione tra i temi (link veri, utili anche a Google).
+ *
+ * @param string $current Slug del tema corrente.
+ * @return string
+ */
+function gl_libri_nav( $current = '' ) {
+	$temi = gl_libri_temi();
+	if ( ! $temi ) {
+		return '';
+	}
+	$libri = get_page_by_path( 'libri' );
+	$h     = '<nav class="pills" aria-label="' . esc_attr__( 'Temi dei libri', 'giannilabbate-core' ) . '"><span class="pills-label">' . esc_html__( 'Tema', 'giannilabbate-core' ) . '</span>';
+	if ( $libri ) {
+		$h .= '<a class="pill" href="' . esc_url( get_permalink( $libri ) ) . '"' . ( '' === $current ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'Tutti', 'giannilabbate-core' ) . '</a>';
+	}
+	foreach ( $temi as $t ) {
+		$h .= '<a class="pill" href="' . esc_url( get_term_link( $t ) ) . '"' . ( $t->slug === $current ? ' aria-current="page"' : '' ) . '>' . esc_html( $t->name ) . '</a>';
+	}
+	return $h . '</nav>';
+}
+
+/**
+ * Filtro per livello (funziona con lo script del tema).
+ *
+ * @return string
+ */
+function gl_libri_filtro_livello() {
+	$h  = '<div class="pills" role="group" aria-label="' . esc_attr__( 'Filtra per livello', 'giannilabbate-core' ) . '"><span class="pills-label">' . esc_html__( 'Livello', 'giannilabbate-core' ) . '</span>';
+	$h .= '<button class="pill" type="button" data-libri-livello="tutti" aria-pressed="true">' . esc_html__( 'Tutti', 'giannilabbate-core' ) . '</button>';
+	foreach ( gl_libri_livelli() as $k => $label ) {
+		$h .= '<button class="pill" type="button" data-libri-livello="' . esc_attr( $k ) . '" aria-pressed="false">' . esc_html( $label ) . '</button>';
+	}
+	return $h . '</div>';
+}
+
+/**
+ * Articoli delle categorie dei libri, opzionalmente solo quelli di una categoria-tema con lo stesso slug.
+ *
+ * @param string $tema_slug Slug del tema (stesso slug della categoria-tema), o '' per tutti.
+ * @param int    $max       Quanti.
+ * @return WP_Post[]
+ */
+function gl_libri_articoli( $tema_slug = '', $max = 6 ) {
+	$cats = gl_libri_cat_ids();
+	if ( ! $cats ) {
+		return array();
+	}
+	$q = array( 'category__in' => $cats, 'numberposts' => $max, 'post_status' => 'publish' );
+	if ( $tema_slug ) {
+		$cat = get_term_by( 'slug', $tema_slug, 'category' );
+		if ( ! $cat ) {
+			return array();
+		}
+		unset( $q['category__in'] );
+		$q['category__and'] = array( (int) $cat->term_id );
+		$q['tax_query']     = array( array( 'taxonomy' => 'category', 'field' => 'term_id', 'terms' => $cats ) ); // phpcs:ignore
+	}
+	return get_posts( $q );
+}
+
+/**
+ * Griglia di schede articolo.
+ *
+ * @param WP_Post[] $posts Articoli.
+ * @param string    $title Titolo della sezione.
+ * @return string
+ */
+function gl_libri_articoli_html( $posts, $title ) {
+	if ( ! $posts ) {
+		return '';
+	}
+	$h = '<section class="libri-articoli"><h2 class="wp-block-heading d3">' . esc_html( $title ) . '</h2><div class="post-grid">';
+	foreach ( $posts as $p ) {
+		$h .= '<div class="wp-block-group post"><h3 class="wp-block-post-title"><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a></h3><div class="wp-block-post-date meta"><time datetime="' . esc_attr( get_the_date( 'c', $p ) ) . '">' . esc_html( get_the_date( '', $p ) ) . '</time></div></div>';
+	}
+	return $h . '</div></section>';
+}
+
+/**
+ * [gl_libri_pagina] — la pagina /libri/: per ogni tema i primi libri e il link alla pagina del tema.
  *
  * @return string
  */
 function gl_libri_page_shortcode() {
-	$temi = get_terms(
-		array(
-			'taxonomy'   => 'gl_tema_libro',
-			'hide_empty' => true,
-			'orderby'    => 'term_id',
-		)
-	);
-	$h = '<div class="libri" data-libri>';
-
-	if ( $temi && ! is_wp_error( $temi ) ) {
-		$h .= '<div class="libri-filtri">';
-		$h .= '<div class="pills" role="group" aria-label="' . esc_attr__( 'Filtra per tema', 'giannilabbate-core' ) . '"><span class="pills-label">' . esc_html__( 'Tema', 'giannilabbate-core' ) . '</span>';
-		$h .= '<button class="pill" type="button" data-libri-tema="tutti" aria-pressed="true">' . esc_html__( 'Tutti', 'giannilabbate-core' ) . '</button>';
-		foreach ( $temi as $t ) {
-			$h .= '<button class="pill" type="button" data-libri-tema="' . esc_attr( $t->slug ) . '" aria-pressed="false">' . esc_html( $t->name ) . '</button>';
-		}
-		$h .= '</div>';
-		$h .= '<div class="pills" role="group" aria-label="' . esc_attr__( 'Filtra per livello', 'giannilabbate-core' ) . '"><span class="pills-label">' . esc_html__( 'Livello', 'giannilabbate-core' ) . '</span>';
-		$h .= '<button class="pill" type="button" data-libri-livello="tutti" aria-pressed="true">' . esc_html__( 'Tutti', 'giannilabbate-core' ) . '</button>';
-		foreach ( gl_libri_livelli() as $k => $label ) {
-			$h .= '<button class="pill" type="button" data-libri-livello="' . esc_attr( $k ) . '" aria-pressed="false">' . esc_html( $label ) . '</button>';
-		}
-		$h .= '</div></div>';
-
+	$temi = gl_libri_temi();
+	$h    = '<div class="libri" data-libri>';
+	if ( $temi ) {
+		$h .= '<div class="libri-filtri">' . gl_libri_nav() . '</div>';
 		foreach ( $temi as $t ) {
 			$books = gl_libri_query( array( 'tema' => $t->slug ) );
 			if ( ! $books ) {
 				continue;
 			}
-			$h .= '<section class="libri-tema" id="libri-' . esc_attr( $t->slug ) . '" data-tema="' . esc_attr( $t->slug ) . '">';
-			$h .= '<div class="libri-tema-head"><p class="eyebrow">' . esc_html( sprintf( _n( '%d libro', '%d libri', count( $books ), 'giannilabbate-core' ), count( $books ) ) ) . '</p>';
-			/* translators: %s: nome del tema. */
-			$h .= '<h2 class="wp-block-heading d3">' . esc_html( sprintf( __( 'I migliori libri di %s', 'giannilabbate-core' ), $t->name ) ) . '</h2>';
+			$link = get_term_link( $t );
+			$h   .= '<section class="libri-tema" id="libri-' . esc_attr( $t->slug ) . '" data-tema="' . esc_attr( $t->slug ) . '">';
+			$h   .= '<div class="libri-tema-head"><p class="eyebrow">' . esc_html( sprintf( _n( '%d libro', '%d libri', count( $books ), 'giannilabbate-core' ), count( $books ) ) ) . '</p>';
+			$h   .= '<h2 class="wp-block-heading d3"><a href="' . esc_url( $link ) . '">' . esc_html( gl_libri_titolo( $t ) ) . '</a></h2>';
 			if ( $t->description ) {
-				$h .= '<p class="lead">' . esc_html( $t->description ) . '</p>';
+				$h .= '<p class="lead">' . esc_html( wp_trim_words( wp_strip_all_tags( $t->description ), 40 ) ) . '</p>';
 			}
 			$h .= '</div><div class="libri-grid">';
-			foreach ( $books as $i => $b ) {
+			foreach ( array_slice( $books, 0, 4 ) as $i => $b ) {
 				$h .= gl_libri_card( $b, $i + 1 );
 			}
-			$h .= '</div><p class="libri-vuoto muted" hidden>' . esc_html__( 'Nessun libro di questo livello, per ora.', 'giannilabbate-core' ) . '</p></section>';
+			$h .= '</div><p><a class="libri-tutti" href="' . esc_url( $link ) . '">';
+			/* translators: 1: numero di libri, 2: nome del tema. */
+			$h .= esc_html( sprintf( __( 'Tutti i %1$d libri di %2$s →', 'giannilabbate-core' ), count( $books ), $t->name ) ) . '</a></p></section>';
 		}
 	} else {
 		$h .= '<p class="muted">' . esc_html__( 'Le liste di libri arrivano presto.', 'giannilabbate-core' ) . '</p>';
 	}
-
-	$cats = gl_libri_cat_ids();
-	if ( $cats ) {
-		$posts = get_posts( array( 'category__in' => $cats, 'numberposts' => 6, 'post_status' => 'publish' ) );
-		if ( $posts ) {
-			$h .= '<section class="libri-articoli"><h2 class="wp-block-heading d3">' . esc_html__( 'Articoli e liste sui libri', 'giannilabbate-core' ) . '</h2><div class="post-grid">';
-			foreach ( $posts as $p ) {
-				$h .= '<div class="wp-block-group post"><h3 class="wp-block-post-title"><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a></h3><div class="wp-block-post-date meta"><time datetime="' . esc_attr( get_the_date( 'c', $p ) ) . '">' . esc_html( get_the_date( '', $p ) ) . '</time></div></div>';
-			}
-			$h .= '</div></section>';
-		}
-	}
+	$h .= gl_libri_articoli_html( gl_libri_articoli(), __( 'Articoli e liste sui libri', 'giannilabbate-core' ) );
 	return $h . gl_libri_disclosure() . '</div>';
 }
 add_shortcode( 'gl_libri_pagina', 'gl_libri_page_shortcode' );
+
+/**
+ * [gl_libri_tema] — la pagina indicizzabile di un tema (/libri/<tema>/): titolo, introduzione, tutti i libri, articoli correlati.
+ *
+ * @return string
+ */
+function gl_libri_tema_shortcode() {
+	$t = get_queried_object();
+	if ( ! $t instanceof WP_Term || 'gl_tema_libro' !== $t->taxonomy ) {
+		return '';
+	}
+	$books = gl_libri_query( array( 'tema' => $t->slug ) );
+	$libri = get_page_by_path( 'libri' );
+	$last  = $books ? max( array_map( function ( $b ) { return strtotime( $b->post_modified ); }, $books ) ) : 0;
+
+	$h  = '<div class="libri libri-pagina-tema" data-libri>';
+	$h .= '<div class="libri-tema-top">';
+	$h .= '<nav class="breadcrumb" aria-label="' . esc_attr__( 'Percorso', 'giannilabbate-core' ) . '"><p><a href="' . esc_url( home_url( '/' ) ) . '">Home</a> /</p>';
+	if ( $libri ) {
+		$h .= '<p><a href="' . esc_url( get_permalink( $libri ) ) . '">' . esc_html( get_the_title( $libri ) ) . '</a> /</p>';
+	}
+	$h .= '<p>' . esc_html( $t->name ) . '</p></nav>';
+	$h .= '<h1 class="wp-block-heading d1">' . esc_html( gl_libri_titolo( $t ) ) . '</h1>';
+	if ( $t->description ) {
+		$h .= '<div class="lead libri-intro">' . wp_kses_post( wpautop( $t->description ) ) . '</div>';
+	}
+	if ( $books ) {
+		/* translators: 1: numero di libri, 2: mese e anno. */
+		$h .= '<p class="muted">' . esc_html( sprintf( __( '%1$d libri scelti da Gianni L\'Abbate · aggiornato a %2$s', 'giannilabbate-core' ), count( $books ), date_i18n( 'F Y', $last ) ) ) . '</p>';
+	}
+	$h .= '</div>';
+	$h .= '<div class="libri-filtri">' . gl_libri_nav( $t->slug ) . ( $books ? gl_libri_filtro_livello() : '' ) . '</div>';
+	if ( $books ) {
+		$h .= '<section class="libri-tema" data-tema="' . esc_attr( $t->slug ) . '"><div class="libri-grid">';
+		foreach ( $books as $i => $b ) {
+			$h .= gl_libri_card( $b, $i + 1, 'h2' );
+		}
+		$h .= '</div><p class="libri-vuoto muted" hidden>' . esc_html__( 'Nessun libro di questo livello, per ora.', 'giannilabbate-core' ) . '</p></section>';
+	} else {
+		$h .= '<p class="muted">' . esc_html__( 'Stiamo scegliendo i libri di questo tema.', 'giannilabbate-core' ) . '</p>';
+	}
+	/* translators: %s: nome del tema. */
+	$h .= gl_libri_articoli_html( gl_libri_articoli( $t->slug ), sprintf( __( 'Articoli sui libri di %s', 'giannilabbate-core' ), $t->name ) );
+	return $h . gl_libri_disclosure() . '</div>';
+}
+add_shortcode( 'gl_libri_tema', 'gl_libri_tema_shortcode' );
+
+/**
+ * Pagine dei temi: la query principale prende i libri del tema (serve a WordPress per non dare 404).
+ *
+ * @param WP_Query $q Query.
+ */
+function gl_libri_tema_query( $q ) {
+	if ( ! is_admin() && $q->is_main_query() && $q->is_tax( 'gl_tema_libro' ) ) {
+		$q->set( 'post_type', 'gl_libro' );
+		$q->set( 'posts_per_page', 50 );
+		$q->set( 'no_found_rows', true );
+	}
+}
+add_action( 'pre_get_posts', 'gl_libri_tema_query' );
+
+/**
+ * Titolo nella scheda del browser e su Google: "I migliori libri di <tema>".
+ *
+ * @param array $parts Parti del titolo.
+ * @return array
+ */
+function gl_libri_document_title( $parts ) {
+	if ( is_tax( 'gl_tema_libro' ) ) {
+		$t              = get_queried_object();
+		$parts['title'] = gl_libri_titolo( $t );
+	}
+	return $parts;
+}
+add_filter( 'document_title_parts', 'gl_libri_document_title' );
+
+/**
+ * Articoli nelle categorie dei libri: il percorso porta a "Libri" invece che a "Blog".
+ *
+ * @param string $html  HTML del blocco.
+ * @param array  $block Blocco.
+ * @return string
+ */
+function gl_libri_breadcrumb( $html, $block ) {
+	if ( empty( $block['attrs']['className'] ) || false === strpos( $block['attrs']['className'], 'breadcrumb' ) || ! is_singular( 'post' ) ) {
+		return $html;
+	}
+	$libri = get_page_by_path( 'libri' );
+	$blog  = (int) get_option( 'page_for_posts' );
+	if ( ! $libri || ! $blog || ! array_intersect( wp_get_post_categories( get_queried_object_id() ), gl_libri_cat_ids() ) ) {
+		return $html;
+	}
+	$from = esc_url( get_permalink( $blog ) );
+	return str_replace(
+		array( 'href="' . $from . '">' . esc_html( get_the_title( $blog ) ) . '<', 'href="' . $from . '">Blog<' ),
+		'href="' . esc_url( get_permalink( $libri ) ) . '">' . esc_html( get_the_title( $libri ) ) . '<',
+		$html
+	);
+}
+add_filter( 'render_block_core/group', 'gl_libri_breadcrumb', 10, 2 );
+
+/**
+ * L'articolo è in una categoria dei libri?
+ *
+ * @param int $post_id Articolo.
+ * @return bool
+ */
+function gl_libri_is_libri_post( $post_id ) {
+	return (bool) array_intersect( wp_get_post_categories( $post_id ), gl_libri_cat_ids() );
+}
 
 /* ---------- Blog senza articoli sui libri ---------- */
 

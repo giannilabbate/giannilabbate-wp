@@ -49,6 +49,11 @@ function gl_core_description() {
 		}
 		return gl_core_clip( $post->post_content );
 	}
+	if ( is_tax( 'gl_tema_libro' ) ) {
+		$t = get_queried_object();
+		$d = term_description();
+		return gl_core_clip( $d ? $d : sprintf( 'I migliori libri di %s scelti da Gianni L\'Abbate, divisi per livello: dai fondamentali per chi inizia ai testi per chi vuole andare a fondo.', $t->name ) );
+	}
 	if ( is_category() || is_tag() || is_tax() ) {
 		$d = term_description();
 		if ( $d ) {
@@ -56,7 +61,7 @@ function gl_core_description() {
 		}
 	}
 	if ( is_home() && ! is_front_page() ) {
-		return 'Guide, tutorial e libri consigliati su growth, intelligenza artificiale, content design e advertising.';
+		return 'Guide, articoli e riflessioni su growth hacking, intelligenza artificiale, content design e advertising.';
 	}
 	return gl_core_clip( get_bloginfo( 'description' ) );
 }
@@ -113,11 +118,15 @@ function gl_core_seo_head() {
 	}
 	$desc  = gl_core_description();
 	$title = wp_get_document_title();
-	$url   = is_singular() ? get_permalink() : ( is_category() ? get_category_link( get_queried_object_id() ) : home_url( add_query_arg( array() ) ) );
+	$url   = is_singular() ? get_permalink() : ( ( is_category() || is_tax() ) ? get_term_link( get_queried_object() ) : home_url( add_query_arg( array() ) ) );
+	$url   = is_wp_error( $url ) ? home_url( '/' ) : $url;
 	$img   = gl_core_og_image();
 	$type  = is_singular( 'post' ) ? 'article' : 'website';
 
 	echo "\n<!-- Gianni L'Abbate Core: SEO -->\n";
+	if ( is_tax( 'gl_tema_libro' ) ) {
+		printf( '<link rel="canonical" href="%s">' . "\n", esc_url( $url ) );
+	}
 	if ( $desc ) {
 		printf( '<meta name="description" content="%s">' . "\n", esc_attr( $desc ) );
 	}
@@ -175,8 +184,11 @@ function gl_core_seo_head() {
 		$crumbs = array(
 			array( 'name' => 'Home', 'item' => home_url( '/' ) ),
 		);
-		$blog = (int) get_option( 'page_for_posts' );
-		if ( $blog ) {
+		$blog  = (int) get_option( 'page_for_posts' );
+		$libri = get_page_by_path( 'libri' );
+		if ( $libri && function_exists( 'gl_libri_is_libri_post' ) && gl_libri_is_libri_post( $post->ID ) ) {
+			$crumbs[] = array( 'name' => get_the_title( $libri ), 'item' => get_permalink( $libri ) );
+		} elseif ( $blog ) {
 			$crumbs[] = array( 'name' => get_the_title( $blog ), 'item' => get_permalink( $blog ) );
 		}
 		$cats = get_the_category( $post->ID );
@@ -187,6 +199,53 @@ function gl_core_seo_head() {
 		$list     = array();
 		foreach ( $crumbs as $i => $c ) {
 			$list[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => wp_strip_all_tags( $c['name'] ), 'item' => $c['item'] );
+		}
+		$graph[] = array( '@type' => 'BreadcrumbList', 'itemListElement' => $list );
+	}
+	if ( is_tax( 'gl_tema_libro' ) && function_exists( 'gl_libri_query' ) ) {
+		$t     = get_queried_object();
+		$items = array();
+		foreach ( gl_libri_query( array( 'tema' => $t->slug ) ) as $i => $b ) {
+			$book = array( '@type' => 'Book', 'name' => get_the_title( $b ) );
+			$aut  = (string) get_post_meta( $b->ID, '_gl_autore', true );
+			$asin = (string) get_post_meta( $b->ID, '_gl_asin', true );
+			if ( $aut ) {
+				$book['author'] = array_map(
+					function ( $n ) {
+						return array( '@type' => 'Person', 'name' => trim( $n ) );
+					},
+					explode( ',', $aut )
+				);
+			}
+			if ( preg_match( '/^\d{9}[\dX]$/', $asin ) ) {
+				$book['isbn'] = $asin;
+			}
+			if ( has_post_thumbnail( $b ) ) {
+				$book['image'] = get_the_post_thumbnail_url( $b, 'medium' );
+			}
+			if ( has_excerpt( $b ) ) {
+				$book['description'] = get_the_excerpt( $b );
+			}
+			$items[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'item' => $book );
+		}
+		$graph[] = array(
+			'@type'       => 'CollectionPage',
+			'name'        => gl_libri_titolo( $t ),
+			'url'         => $url,
+			'inLanguage'  => 'it-IT',
+			'description' => $desc,
+			'author'      => array( '@id' => home_url( '/#gianni' ), '@type' => 'Person', 'name' => 'Gianni L\'Abbate' ),
+			'mainEntity'  => array( '@type' => 'ItemList', 'numberOfItems' => count( $items ), 'itemListElement' => $items ),
+		);
+		$crumbs = array( array( 'Home', home_url( '/' ) ) );
+		$libri  = get_page_by_path( 'libri' );
+		if ( $libri ) {
+			$crumbs[] = array( get_the_title( $libri ), get_permalink( $libri ) );
+		}
+		$crumbs[] = array( $t->name, $url );
+		$list     = array();
+		foreach ( $crumbs as $i => $c ) {
+			$list[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => wp_strip_all_tags( $c[0] ), 'item' => $c[1] );
 		}
 		$graph[] = array( '@type' => 'BreadcrumbList', 'itemListElement' => $list );
 	}
