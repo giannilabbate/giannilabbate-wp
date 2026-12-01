@@ -434,14 +434,7 @@ storia = G(
         'È stato un passaggio importante: ho iniziato a mettere in relazione ciò che avevo imparato costruendo progetti in autonomia con le competenze e i processi del mondo professionale.',
         'Da lì sono arrivate le prime collaborazioni come freelance, i progetti per i clienti, le esperienze come ambassador e influencer e tante nuove occasioni per continuare a sperimentare.',
         'Tra queste, anche le Olimpiadi Invernali di Toritto 2017: un evento nato quasi per gioco, diventato virale su Facebook e finito persino in televisione, con una partecipazione a Propaganda Live su La7.'])
-    + chapter('#amarepolignano · dal 2011', 'Raccontare i luoghi attraverso il digitale', [
-        'Un altro progetto a cui sono particolarmente legato è #amarepolignano.',
-        'Sono nato nel 1991 in provincia di Bari e sono cresciuto a Polignano a Mare, un luogo al quale sono profondamente legato.',
-        'Nel 2011 ho dato vita a un progetto di valorizzazione del territorio attraverso i social network, con l’obiettivo di raccontare la bellezza della città, le sue iniziative e i suoi scorci attraverso i contenuti condivisi dalle persone.',
-        'Nel tempo #amarepolignano ha raccolto oltre 8.000 fotografie pubblicate da migliaia di utenti e costruito una community di quasi 70.000 persone tra Facebook e Instagram.',
-        'Al di là dei numeri, è stata un’esperienza che mi ha permesso di approfondire il rapporto tra contenuti digitali, community, promozione turistica e valorizzazione territoriale.',
-        'Mi ha insegnato quanto possa essere potente una strategia di comunicazione quando riesce a coinvolgere le persone e a renderle parte attiva di una storia.'])
-    + chapter('Oggi', 'Oggi', [
+    + chapter('Oggi', 'E oggi?', [
         'Oggi lavoro come Digital Marketing Strategist in un’agenzia creativa.',
         'Mi occupo di strategie digitali, comunicazione, contenuti e progetti che mettono insieme creatività e obiettivi di business.',
         'Continuo a studiare, sperimentare e osservare un settore che cambia continuamente. E, soprattutto, continuo ad avere quella stessa curiosità che mi portava a trascorrere i pomeriggi davanti al computer per capire come funzionasse un sito web.',
@@ -460,7 +453,7 @@ about = (
       cls='wrap hero')
     + G(G(''.join(G(P(n, 'n') + P(l, 'on-navy-muted')) for n, l in
                   [('2010', 'il primo sito, ai tempi del liceo'), ('50.000', 'visitatori unici al mese sul mio primo blog, a 18 anni'),
-                   ('8.000+', 'foto raccolte con #amarepolignano'), ('70.000', 'persone nella community #amarepolignano')]),
+                   ('19', 'anni, quando ho venduto il blog: la mia prima exit'), ('2017', 'laurea in Comunicazione, Innovazione e Multimedialità a Pavia')]),
           cls='wrap stats'), cls='stats-band', tag='section')
     + storia
     + G(H('In cosa credo', 2, 'd2')
@@ -479,7 +472,7 @@ about = (
     + G(G(G(H('Press kit', 2, 'd3')
             + HTML('<div class="pills" role="tablist" aria-label="Lunghezza bio"><button class="pill" type="button" role="tab" id="tab-bio-b" aria-controls="bio-breve" aria-selected="true">Bio breve</button><button class="pill" type="button" role="tab" id="tab-bio-e" aria-controls="bio-estesa" aria-selected="false">Bio estesa</button></div>')
             + G(P('Gianni L’Abbate è Digital Marketing Strategist in un’agenzia creativa. Si occupa di strategie digitali, comunicazione e contenuti, e su giannilabbate.com condivide esperienze, strumenti e riflessioni sul marketing digitale.'), cls='bio-box tab-panel', anchor='bio-breve')
-            + G(P('Gianni L’Abbate, classe 1991, è cresciuto a Polignano a Mare e lavora nel digitale dal 2010. A diciotto anni ha fondato un blog di calcio e calciomercato arrivato a quasi 50.000 visitatori unici al mese, venduto l’anno dopo. Laureato in Comunicazione, Innovazione e Multimedialità all’Università di Pavia, ha lavorato in agenzia su progetti per brand come Adidas, L’Oréal, Sky e Brancamenta. Dal 2011 cura #amarepolignano, community di quasi 70.000 persone dedicata alla valorizzazione del territorio. Oggi è Digital Marketing Strategist in un’agenzia creativa e su giannilabbate.com condivide guide, strumenti e riflessioni sul marketing digitale.'), cls='bio-box tab-panel', anchor='bio-estesa')
+            + G(P('Gianni L’Abbate, classe 1991, è cresciuto a Polignano a Mare e lavora nel digitale dal 2010. A diciotto anni ha fondato un blog di calcio e calciomercato arrivato a quasi 50.000 visitatori unici al mese, venduto l’anno dopo. Laureato in Comunicazione, Innovazione e Multimedialità all’Università di Pavia, ha lavorato in agenzia su progetti per brand come Adidas, L’Oréal, Sky e Brancamenta. Oggi è Digital Marketing Strategist in un’agenzia creativa e su giannilabbate.com condivide guide, strumenti e riflessioni sul marketing digitale.'), cls='bio-box tab-panel', anchor='bio-estesa')
             + HTML('<div class="copy-row"><button class="pill" type="button" data-copy-bio>Copia la bio</button></div>'),
             cls='flex-2 band-col')
           + G(P('Materiali', 'eyebrow') + ''.join(P(f'{m} <span class="muted">su richiesta</span>', 'material') for m in ['Foto in alta risoluzione', 'Logo (SVG e PNG)', 'Scheda tecnica per eventi']), cls='flex-1 band-col'),

@@ -160,19 +160,19 @@
 <!-- /wp:group -->
 <!-- wp:group -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"n"} -->
-<p class="n">8.000+</p>
+<p class="n">19</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"on-navy-muted"} -->
-<p class="on-navy-muted">foto raccolte con #amarepolignano</p>
+<p class="on-navy-muted">anni, quando ho venduto il blog: la mia prima exit</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"n"} -->
-<p class="n">70.000</p>
+<p class="n">2017</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"on-navy-muted"} -->
-<p class="on-navy-muted">persone nella community #amarepolignano</p>
+<p class="on-navy-muted">laurea in Comunicazione, Innovazione e Multimedialità a Pavia</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -277,43 +277,10 @@
 <!-- wp:group {"tagName":"section","className":"capitolo"} -->
 <section class="wp-block-group capitolo"><!-- wp:group {"className":"cap-head"} -->
 <div class="wp-block-group cap-head"><!-- wp:paragraph {"className":"eyebrow hl-coral"} -->
-<p class="eyebrow hl-coral">#amarepolignano · dal 2011</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"className":"d3"} -->
-<h2 class="wp-block-heading d3">Raccontare i luoghi attraverso il digitale</h2>
-<!-- /wp:heading -->
-</div>
-<!-- /wp:group -->
-<!-- wp:group {"className":"cap-body prose"} -->
-<div class="wp-block-group cap-body prose"><!-- wp:paragraph -->
-<p>Un altro progetto a cui sono particolarmente legato è #amarepolignano.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>Sono nato nel 1991 in provincia di Bari e sono cresciuto a Polignano a Mare, un luogo al quale sono profondamente legato.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>Nel 2011 ho dato vita a un progetto di valorizzazione del territorio attraverso i social network, con l’obiettivo di raccontare la bellezza della città, le sue iniziative e i suoi scorci attraverso i contenuti condivisi dalle persone.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>Nel tempo #amarepolignano ha raccolto oltre 8.000 fotografie pubblicate da migliaia di utenti e costruito una community di quasi 70.000 persone tra Facebook e Instagram.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>Al di là dei numeri, è stata un’esperienza che mi ha permesso di approfondire il rapporto tra contenuti digitali, community, promozione turistica e valorizzazione territoriale.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>Mi ha insegnato quanto possa essere potente una strategia di comunicazione quando riesce a coinvolgere le persone e a renderle parte attiva di una storia.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-</section>
-<!-- /wp:group -->
-<!-- wp:group {"tagName":"section","className":"capitolo"} -->
-<section class="wp-block-group capitolo"><!-- wp:group {"className":"cap-head"} -->
-<div class="wp-block-group cap-head"><!-- wp:paragraph {"className":"eyebrow hl-coral"} -->
 <p class="eyebrow hl-coral">Oggi</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"className":"d3"} -->
-<h2 class="wp-block-heading d3">Oggi</h2>
+<h2 class="wp-block-heading d3">E oggi?</h2>
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
@@ -473,7 +440,7 @@
 <!-- /wp:group -->
 <!-- wp:group {"anchor":"bio-estesa","className":"bio-box tab-panel"} -->
 <div id="bio-estesa" class="wp-block-group bio-box tab-panel"><!-- wp:paragraph -->
-<p>Gianni L’Abbate, classe 1991, è cresciuto a Polignano a Mare e lavora nel digitale dal 2010. A diciotto anni ha fondato un blog di calcio e calciomercato arrivato a quasi 50.000 visitatori unici al mese, venduto l’anno dopo. Laureato in Comunicazione, Innovazione e Multimedialità all’Università di Pavia, ha lavorato in agenzia su progetti per brand come Adidas, L’Oréal, Sky e Brancamenta. Dal 2011 cura #amarepolignano, community di quasi 70.000 persone dedicata alla valorizzazione del territorio. Oggi è Digital Marketing Strategist in un’agenzia creativa e su giannilabbate.com condivide guide, strumenti e riflessioni sul marketing digitale.</p>
+<p>Gianni L’Abbate, classe 1991, è cresciuto a Polignano a Mare e lavora nel digitale dal 2010. A diciotto anni ha fondato un blog di calcio e calciomercato arrivato a quasi 50.000 visitatori unici al mese, venduto l’anno dopo. Laureato in Comunicazione, Innovazione e Multimedialità all’Università di Pavia, ha lavorato in agenzia su progetti per brand come Adidas, L’Oréal, Sky e Brancamenta. Oggi è Digital Marketing Strategist in un’agenzia creativa e su giannilabbate.com condivide guide, strumenti e riflessioni sul marketing digitale.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
