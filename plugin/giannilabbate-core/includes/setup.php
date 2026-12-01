@@ -173,3 +173,25 @@ function gl_core_handle_setup() {
 	exit;
 }
 add_action( 'admin_post_gl_core_setup', 'gl_core_handle_setup' );
+
+/**
+ * Le pagine gestite dal tema (Chi sono, Stack, Lavora con me, Libri, Blog, Home) usano sempre i modelli del tema.
+ * Se una pagina ha ancora un modello del vecchio tema o di un page builder (es. Elementor "Canvas" o
+ * "Header e footer"), quel modello toglie header e footer e mostra il vecchio contenuto: qui viene ignorato.
+ *
+ * @param mixed  $value    Valore (null = nessun intervento).
+ * @param int    $post_id  ID.
+ * @param string $meta_key Chiave.
+ * @return mixed
+ */
+function gl_core_force_theme_templates( $value, $post_id, $meta_key ) {
+	if ( '_wp_page_template' !== $meta_key || is_admin() ) {
+		return $value;
+	}
+	$post = get_post( $post_id );
+	if ( ! $post || 'page' !== $post->post_type || ! array_key_exists( $post->post_name, gl_core_pages() ) ) {
+		return $value;
+	}
+	return array( 'default' );
+}
+add_filter( 'get_post_metadata', 'gl_core_force_theme_templates', 10, 3 );

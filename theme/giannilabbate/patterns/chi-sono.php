@@ -8,13 +8,13 @@
 <!-- wp:group {"className":"wrap hero"} -->
 <div class="wp-block-group wrap hero"><!-- wp:group {"className":"hero-main"} -->
 <div class="wp-block-group hero-main"><!-- wp:heading {"level":1,"className":"d1"} -->
-<h1 class="wp-block-heading d1">Ciao, sono <span class="hl-navy">Gianni.</span></h1>
+<h1 class="wp-block-heading d1">Piacere, sono <span class="hl-navy">Gianni.</span></h1>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"className":"h4 mt-l"} -->
-<p class="h4 mt-l">Digital marketing strategist. Aiuto aziende e team a crescere con growth hacking, intelligenza artificiale e content design.</p>
+<!-- wp:paragraph {"className":"h4 mt-m"} -->
+<p class="h4 mt-m">E questa è la mia storia.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"lead mt-m"} -->
-<p class="lead mt-m">Lavoro nel digitale dal 2010. Pugliese, laureato in Comunicazione, Innovazione e Multimedialità a Pavia. Oggi affianco aziende come consulente, formo team di marketing e racconto quello che imparo su questo sito e nella newsletter.</p>
+<p class="lead mt-m">Mi occupo di Digital Marketing, strategia e comunicazione digitale. Ma, prima ancora di diventare un lavoro, per me tutto questo è stato una passione nata davanti a uno schermo, quando internet era ancora un posto da esplorare e passavo i pomeriggi a capire come funzionavano i siti web.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -142,43 +142,211 @@
 <section class="wp-block-group stats-band"><!-- wp:group {"className":"wrap stats"} -->
 <div class="wp-block-group wrap stats"><!-- wp:group -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"n"} -->
-<p class="n">15+</p>
+<p class="n">2010</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"on-navy-muted"} -->
-<p class="on-navy-muted">anni nel digitale</p>
+<p class="on-navy-muted">il primo sito, ai tempi del liceo</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"n"} -->
-<p class="n"><mark class="ph">[N]</mark></p>
+<p class="n">50.000</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"on-navy-muted"} -->
-<p class="on-navy-muted">aziende affiancate</p>
+<p class="on-navy-muted">visitatori unici al mese sul mio primo blog, a 18 anni</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"n"} -->
-<p class="n"><mark class="ph">[N]</mark></p>
+<p class="n">8.000+</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"on-navy-muted"} -->
-<p class="on-navy-muted">persone formate</p>
+<p class="on-navy-muted">foto raccolte con #amarepolignano</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"n"} -->
-<p class="n"><mark class="ph">[N]</mark></p>
+<p class="n">70.000</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"on-navy-muted"} -->
-<p class="on-navy-muted">lettori della newsletter</p>
+<p class="on-navy-muted">persone nella community #amarepolignano</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 </section>
+<!-- /wp:group -->
+<!-- wp:group {"className":"wrap block storia"} -->
+<div class="wp-block-group wrap block storia"><!-- wp:group {"tagName":"section","className":"capitolo"} -->
+<section class="wp-block-group capitolo"><!-- wp:group {"className":"cap-head"} -->
+<div class="wp-block-group cap-head"><!-- wp:paragraph {"className":"eyebrow hl-coral"} -->
+<p class="eyebrow hl-coral">Gli inizi · 2010</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"cap-body prose"} -->
+<div class="wp-block-group cap-body prose"><!-- wp:paragraph -->
+<p>La mia storia nel digitale comincia intorno al 2010. Frequentavo il liceo scientifico e, mentre i miei compagni pensavano ai compiti del giorno dopo, io trascorrevo buona parte del tempo libero a smanettare con HTML, forum e piattaforme per la creazione di siti web.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>MSN, ForumFree, WordPress e Joomla sono stati alcuni dei miei primi strumenti. Non avevo un progetto preciso in mente, ma una curiosità piuttosto forte: capire come funzionava il web e, soprattutto, come utilizzarlo per costruire qualcosa.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Ben presto quella curiosità si è trasformata in qualcosa di più.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","className":"capitolo"} -->
+<section class="wp-block-group capitolo"><!-- wp:group {"className":"cap-head"} -->
+<div class="wp-block-group cap-head"><!-- wp:paragraph {"className":"eyebrow hl-coral"} -->
+<p class="eyebrow hl-coral">La prima exit</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"className":"d3"} -->
+<h2 class="wp-block-heading d3">Dalla passione ai primi progetti</h2>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"cap-body prose"} -->
+<div class="wp-block-group cap-body prose"><!-- wp:paragraph -->
+<p>All’epoca avevo un’altra grande passione: il giornalismo sportivo. Seguivo il calcio, divoravo notizie di mercato e amavo scrivere. Così, quasi naturalmente, ho deciso di mettere insieme queste passioni e creare un blog dedicato alle notizie sportive e al calciomercato.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Quello che era nato come un piccolo esperimento ha iniziato a crescere rapidamente. Ho costruito una community su Facebook, coinvolto i primi collaboratori e trasformato il progetto in una vera e propria attività editoriale.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>In pochi mesi il sito aveva raggiunto numeri importanti: quasi 50.000 visitatori unici al mese e milioni di visite nell’arco dell’anno.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Avevo appena diciotto anni e mi ritrovavo a gestire un progetto decisamente più grande di quanto avessi immaginato.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>A diciannove anni ho preso una decisione che, probabilmente, ha influenzato tutto quello che è venuto dopo: ho venduto il sito.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"quote"} -->
+<p class="quote">È stata la mia prima exit, ma soprattutto la prima volta in cui ho capito concretamente che una passione, se accompagnata da idee, competenze e capacità di esecuzione, può diventare un vero business.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Da quel momento ho continuato a sperimentare, studiare e costruire nuovi progetti.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","className":"capitolo"} -->
+<section class="wp-block-group capitolo"><!-- wp:group {"className":"cap-head"} -->
+<div class="wp-block-group cap-head"><!-- wp:paragraph {"className":"eyebrow hl-coral"} -->
+<p class="eyebrow hl-coral">2013 – 2017</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"className":"d3"} -->
+<h2 class="wp-block-heading d3">Studio, sperimentazione e nuove opportunità</h2>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"cap-body prose"} -->
+<div class="wp-block-group cap-body prose"><!-- wp:paragraph -->
+<p>Nel 2013 ho iniziato un nuovo percorso nell’affiliate marketing, mettendo a frutto le competenze che avevo maturato nei primi anni di attività online.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Parallelamente mi sono trasferito a Pavia, dove ho frequentato il corso di laurea in Comunicazione, Innovazione e Multimedialità. Un’esperienza importante, non soltanto dal punto di vista accademico, che si è conclusa nel febbraio 2017 con una laurea e una tesi dedicata alla comunicazione pubblica, alla digitalizzazione e ai social media nella Pubblica Amministrazione.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Durante quegli anni ho avuto anche l’opportunità di entrare nel mondo delle agenzie creative, grazie a un tirocinio che si è trasformato nella mia prima vera esperienza professionale nel settore.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Ho lavorato su progetti per brand come Adidas, L’Oréal, Sky e Brancamenta, entrando in contatto con dinamiche, strategie e approcci alla comunicazione che fino a quel momento avevo conosciuto soprattutto attraverso i miei esperimenti personali.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>È stato un passaggio importante: ho iniziato a mettere in relazione ciò che avevo imparato costruendo progetti in autonomia con le competenze e i processi del mondo professionale.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Da lì sono arrivate le prime collaborazioni come freelance, i progetti per i clienti, le esperienze come ambassador e influencer e tante nuove occasioni per continuare a sperimentare.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Tra queste, anche le Olimpiadi Invernali di Toritto 2017: un evento nato quasi per gioco, diventato virale su Facebook e finito persino in televisione, con una partecipazione a Propaganda Live su La7.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","className":"capitolo"} -->
+<section class="wp-block-group capitolo"><!-- wp:group {"className":"cap-head"} -->
+<div class="wp-block-group cap-head"><!-- wp:paragraph {"className":"eyebrow hl-coral"} -->
+<p class="eyebrow hl-coral">#amarepolignano · dal 2011</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"className":"d3"} -->
+<h2 class="wp-block-heading d3">Raccontare i luoghi attraverso il digitale</h2>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"cap-body prose"} -->
+<div class="wp-block-group cap-body prose"><!-- wp:paragraph -->
+<p>Un altro progetto a cui sono particolarmente legato è #amarepolignano.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Sono nato nel 1991 in provincia di Bari e sono cresciuto a Polignano a Mare, un luogo al quale sono profondamente legato.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Nel 2011 ho dato vita a un progetto di valorizzazione del territorio attraverso i social network, con l’obiettivo di raccontare la bellezza della città, le sue iniziative e i suoi scorci attraverso i contenuti condivisi dalle persone.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Nel tempo #amarepolignano ha raccolto oltre 8.000 fotografie pubblicate da migliaia di utenti e costruito una community di quasi 70.000 persone tra Facebook e Instagram.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Al di là dei numeri, è stata un’esperienza che mi ha permesso di approfondire il rapporto tra contenuti digitali, community, promozione turistica e valorizzazione territoriale.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Mi ha insegnato quanto possa essere potente una strategia di comunicazione quando riesce a coinvolgere le persone e a renderle parte attiva di una storia.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","className":"capitolo"} -->
+<section class="wp-block-group capitolo"><!-- wp:group {"className":"cap-head"} -->
+<div class="wp-block-group cap-head"><!-- wp:paragraph {"className":"eyebrow hl-coral"} -->
+<p class="eyebrow hl-coral">Oggi</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"className":"d3"} -->
+<h2 class="wp-block-heading d3">Oggi</h2>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"cap-body prose"} -->
+<div class="wp-block-group cap-body prose"><!-- wp:paragraph -->
+<p>Oggi lavoro come Digital Marketing Strategist in un’agenzia creativa.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Mi occupo di strategie digitali, comunicazione, contenuti e progetti che mettono insieme creatività e obiettivi di business.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Continuo a studiare, sperimentare e osservare un settore che cambia continuamente. E, soprattutto, continuo ad avere quella stessa curiosità che mi portava a trascorrere i pomeriggi davanti al computer per capire come funzionasse un sito web.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Questo spazio nasce proprio da qui.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Un luogo in cui condividere esperienze, idee, riflessioni e competenze maturate negli anni: dal Digital Marketing alla Content Creation, dalla strategia alla sperimentazione, passando per strumenti, piattaforme e tutto ciò che può aiutare a comprendere meglio il mondo digitale.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Non ho la pretesa di avere tutte le risposte. Mi piace piuttosto studiare, mettere in pratica, testare e condividere quello che imparo.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","className":"capitolo capitolo-fine"} -->
+<section class="wp-block-group capitolo capitolo-fine"><!-- wp:paragraph {"className":"storia-fine"} -->
+<p class="storia-fine">Perché, in fondo, è così che è iniziato tutto.</p>
+<!-- /wp:paragraph -->
+</section>
+<!-- /wp:group -->
+</div>
 <!-- /wp:group -->
 <!-- wp:group {"tagName":"section","className":"wrap block"} -->
 <section class="wp-block-group wrap block"><!-- wp:heading {"className":"d2"} -->
@@ -299,13 +467,13 @@
 <!-- /wp:html -->
 <!-- wp:group {"anchor":"bio-breve","className":"bio-box tab-panel"} -->
 <div id="bio-breve" class="wp-block-group bio-box tab-panel"><!-- wp:paragraph -->
-<p>Gianni L’Abbate è digital marketing strategist. Aiuta aziende e team a crescere con growth hacking, intelligenza artificiale e content design, e ne scrive su giannilabbate.com.</p>
+<p>Gianni L’Abbate è Digital Marketing Strategist in un’agenzia creativa. Si occupa di strategie digitali, comunicazione e contenuti, e su giannilabbate.com condivide esperienze, strumenti e riflessioni sul marketing digitale.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"anchor":"bio-estesa","className":"bio-box tab-panel"} -->
 <div id="bio-estesa" class="wp-block-group bio-box tab-panel"><!-- wp:paragraph -->
-<p>Gianni L’Abbate è digital marketing strategist e lavora nel digitale dal 2010. Laureato in Comunicazione, Innovazione e Multimedialità all’Università di Pavia, affianca aziende come consulente su growth, advertising e uso dell’intelligenza artificiale nel marketing. Tiene workshop per team aziendali e interviene a eventi e corsi di formazione. Su giannilabbate.com e nella newsletter <mark class="ph">[nome]</mark> pubblica guide, strumenti e letture per chi lavora nel marketing digitale.</p>
+<p>Gianni L’Abbate, classe 1991, è cresciuto a Polignano a Mare e lavora nel digitale dal 2010. A diciotto anni ha fondato un blog di calcio e calciomercato arrivato a quasi 50.000 visitatori unici al mese, venduto l’anno dopo. Laureato in Comunicazione, Innovazione e Multimedialità all’Università di Pavia, ha lavorato in agenzia su progetti per brand come Adidas, L’Oréal, Sky e Brancamenta. Dal 2011 cura #amarepolignano, community di quasi 70.000 persone dedicata alla valorizzazione del territorio. Oggi è Digital Marketing Strategist in un’agenzia creativa e su giannilabbate.com condivide guide, strumenti e riflessioni sul marketing digitale.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

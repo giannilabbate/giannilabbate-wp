@@ -407,16 +407,62 @@ stack = (
 pattern('stack', 'Pagina Stack', stack)
 
 # ---------------------------------------------------------------- chi sono
+def chapter(label, title, paras, quote=None):
+    body = ''.join(P(x, 'quote' if x == quote else None) for x in paras)
+    head = P(label, 'eyebrow hl-coral') + (H(title, 2, 'd3') if title else '')
+    return G(G(head, cls='cap-head') + G(body, cls='cap-body prose'), cls='capitolo', tag='section')
+
+storia = G(
+    chapter('Gli inizi · 2010', '', [
+        'La mia storia nel digitale comincia intorno al 2010. Frequentavo il liceo scientifico e, mentre i miei compagni pensavano ai compiti del giorno dopo, io trascorrevo buona parte del tempo libero a smanettare con HTML, forum e piattaforme per la creazione di siti web.',
+        'MSN, ForumFree, WordPress e Joomla sono stati alcuni dei miei primi strumenti. Non avevo un progetto preciso in mente, ma una curiosità piuttosto forte: capire come funzionava il web e, soprattutto, come utilizzarlo per costruire qualcosa.',
+        'Ben presto quella curiosità si è trasformata in qualcosa di più.'])
+    + chapter('La prima exit', 'Dalla passione ai primi progetti', [
+        'All’epoca avevo un’altra grande passione: il giornalismo sportivo. Seguivo il calcio, divoravo notizie di mercato e amavo scrivere. Così, quasi naturalmente, ho deciso di mettere insieme queste passioni e creare un blog dedicato alle notizie sportive e al calciomercato.',
+        'Quello che era nato come un piccolo esperimento ha iniziato a crescere rapidamente. Ho costruito una community su Facebook, coinvolto i primi collaboratori e trasformato il progetto in una vera e propria attività editoriale.',
+        'In pochi mesi il sito aveva raggiunto numeri importanti: quasi 50.000 visitatori unici al mese e milioni di visite nell’arco dell’anno.',
+        'Avevo appena diciotto anni e mi ritrovavo a gestire un progetto decisamente più grande di quanto avessi immaginato.',
+        'A diciannove anni ho preso una decisione che, probabilmente, ha influenzato tutto quello che è venuto dopo: ho venduto il sito.',
+        'È stata la mia prima exit, ma soprattutto la prima volta in cui ho capito concretamente che una passione, se accompagnata da idee, competenze e capacità di esecuzione, può diventare un vero business.',
+        'Da quel momento ho continuato a sperimentare, studiare e costruire nuovi progetti.'],
+        quote='È stata la mia prima exit, ma soprattutto la prima volta in cui ho capito concretamente che una passione, se accompagnata da idee, competenze e capacità di esecuzione, può diventare un vero business.')
+    + chapter('2013 – 2017', 'Studio, sperimentazione e nuove opportunità', [
+        'Nel 2013 ho iniziato un nuovo percorso nell’affiliate marketing, mettendo a frutto le competenze che avevo maturato nei primi anni di attività online.',
+        'Parallelamente mi sono trasferito a Pavia, dove ho frequentato il corso di laurea in Comunicazione, Innovazione e Multimedialità. Un’esperienza importante, non soltanto dal punto di vista accademico, che si è conclusa nel febbraio 2017 con una laurea e una tesi dedicata alla comunicazione pubblica, alla digitalizzazione e ai social media nella Pubblica Amministrazione.',
+        'Durante quegli anni ho avuto anche l’opportunità di entrare nel mondo delle agenzie creative, grazie a un tirocinio che si è trasformato nella mia prima vera esperienza professionale nel settore.',
+        'Ho lavorato su progetti per brand come Adidas, L’Oréal, Sky e Brancamenta, entrando in contatto con dinamiche, strategie e approcci alla comunicazione che fino a quel momento avevo conosciuto soprattutto attraverso i miei esperimenti personali.',
+        'È stato un passaggio importante: ho iniziato a mettere in relazione ciò che avevo imparato costruendo progetti in autonomia con le competenze e i processi del mondo professionale.',
+        'Da lì sono arrivate le prime collaborazioni come freelance, i progetti per i clienti, le esperienze come ambassador e influencer e tante nuove occasioni per continuare a sperimentare.',
+        'Tra queste, anche le Olimpiadi Invernali di Toritto 2017: un evento nato quasi per gioco, diventato virale su Facebook e finito persino in televisione, con una partecipazione a Propaganda Live su La7.'])
+    + chapter('#amarepolignano · dal 2011', 'Raccontare i luoghi attraverso il digitale', [
+        'Un altro progetto a cui sono particolarmente legato è #amarepolignano.',
+        'Sono nato nel 1991 in provincia di Bari e sono cresciuto a Polignano a Mare, un luogo al quale sono profondamente legato.',
+        'Nel 2011 ho dato vita a un progetto di valorizzazione del territorio attraverso i social network, con l’obiettivo di raccontare la bellezza della città, le sue iniziative e i suoi scorci attraverso i contenuti condivisi dalle persone.',
+        'Nel tempo #amarepolignano ha raccolto oltre 8.000 fotografie pubblicate da migliaia di utenti e costruito una community di quasi 70.000 persone tra Facebook e Instagram.',
+        'Al di là dei numeri, è stata un’esperienza che mi ha permesso di approfondire il rapporto tra contenuti digitali, community, promozione turistica e valorizzazione territoriale.',
+        'Mi ha insegnato quanto possa essere potente una strategia di comunicazione quando riesce a coinvolgere le persone e a renderle parte attiva di una storia.'])
+    + chapter('Oggi', 'Oggi', [
+        'Oggi lavoro come Digital Marketing Strategist in un’agenzia creativa.',
+        'Mi occupo di strategie digitali, comunicazione, contenuti e progetti che mettono insieme creatività e obiettivi di business.',
+        'Continuo a studiare, sperimentare e osservare un settore che cambia continuamente. E, soprattutto, continuo ad avere quella stessa curiosità che mi portava a trascorrere i pomeriggi davanti al computer per capire come funzionasse un sito web.',
+        'Questo spazio nasce proprio da qui.',
+        'Un luogo in cui condividere esperienze, idee, riflessioni e competenze maturate negli anni: dal Digital Marketing alla Content Creation, dalla strategia alla sperimentazione, passando per strumenti, piattaforme e tutto ciò che può aiutare a comprendere meglio il mondo digitale.',
+        'Non ho la pretesa di avere tutte le risposte. Mi piace piuttosto studiare, mettere in pratica, testare e condividere quello che imparo.'])
+    + G(P('Perché, in fondo, è così che è iniziato tutto.', 'storia-fine'), cls='capitolo capitolo-fine', tag='section'),
+    cls='wrap block storia')
+
 about = (
-    G(G(H('Ciao, sono <span class="hl-navy">Gianni.</span>', 1, 'd1')
-        + P('Digital marketing strategist. Aiuto aziende e team a crescere con growth hacking, intelligenza artificiale e content design.', 'h4 mt-l')
-        + P('Lavoro nel digitale dal 2010. Pugliese, laureato in Comunicazione, Innovazione e Multimedialità a Pavia. Oggi affianco aziende come consulente, formo team di marketing e racconto quello che imparo su questo sito e nella newsletter.', 'lead mt-m'),
+    G(G(H('Piacere, sono <span class="hl-navy">Gianni.</span>', 1, 'd1')
+        + P('E questa è la mia storia.', 'h4 mt-m')
+        + P('Mi occupo di Digital Marketing, strategia e comunicazione digitale. Ma, prima ancora di diventare un lavoro, per me tutto questo è stato una passione nata davanti a uno schermo, quando internet era ancora un posto da esplorare e passavo i pomeriggi a capire come funzionavano i siti web.', 'lead mt-m'),
         cls='hero-main')
       + G(G(HTML(AVATAR), cls='photo has-avatar'), cls='hero-side'),
       cls='wrap hero')
     + G(G(''.join(G(P(n, 'n') + P(l, 'on-navy-muted')) for n, l in
-                  [('15+', 'anni nel digitale'), (ph('[N]'), 'aziende affiancate'), (ph('[N]'), 'persone formate'), (ph('[N]'), 'lettori della newsletter')]),
+                  [('2010', 'il primo sito, ai tempi del liceo'), ('50.000', 'visitatori unici al mese sul mio primo blog, a 18 anni'),
+                   ('8.000+', 'foto raccolte con #amarepolignano'), ('70.000', 'persone nella community #amarepolignano')]),
           cls='wrap stats'), cls='stats-band', tag='section')
+    + storia
     + G(H('In cosa credo', 2, 'd2')
         + G(''.join(G(P(t, 'h4') + P(x, 'muted'), cls='card') for t, x in
                     [('Prima la domanda, poi il tool', 'Gli strumenti si sostituiscono. Un buon problema di marketing no.'),
@@ -432,8 +478,8 @@ about = (
         cls='wrap block', tag='section')
     + G(G(G(H('Press kit', 2, 'd3')
             + HTML('<div class="pills" role="tablist" aria-label="Lunghezza bio"><button class="pill" type="button" role="tab" id="tab-bio-b" aria-controls="bio-breve" aria-selected="true">Bio breve</button><button class="pill" type="button" role="tab" id="tab-bio-e" aria-controls="bio-estesa" aria-selected="false">Bio estesa</button></div>')
-            + G(P('Gianni L’Abbate è digital marketing strategist. Aiuta aziende e team a crescere con growth hacking, intelligenza artificiale e content design, e ne scrive su giannilabbate.com.'), cls='bio-box tab-panel', anchor='bio-breve')
-            + G(P('Gianni L’Abbate è digital marketing strategist e lavora nel digitale dal 2010. Laureato in Comunicazione, Innovazione e Multimedialità all’Università di Pavia, affianca aziende come consulente su growth, advertising e uso dell’intelligenza artificiale nel marketing. Tiene workshop per team aziendali e interviene a eventi e corsi di formazione. Su giannilabbate.com e nella newsletter ' + ph('[nome]') + ' pubblica guide, strumenti e letture per chi lavora nel marketing digitale.'), cls='bio-box tab-panel', anchor='bio-estesa')
+            + G(P('Gianni L’Abbate è Digital Marketing Strategist in un’agenzia creativa. Si occupa di strategie digitali, comunicazione e contenuti, e su giannilabbate.com condivide esperienze, strumenti e riflessioni sul marketing digitale.'), cls='bio-box tab-panel', anchor='bio-breve')
+            + G(P('Gianni L’Abbate, classe 1991, è cresciuto a Polignano a Mare e lavora nel digitale dal 2010. A diciotto anni ha fondato un blog di calcio e calciomercato arrivato a quasi 50.000 visitatori unici al mese, venduto l’anno dopo. Laureato in Comunicazione, Innovazione e Multimedialità all’Università di Pavia, ha lavorato in agenzia su progetti per brand come Adidas, L’Oréal, Sky e Brancamenta. Dal 2011 cura #amarepolignano, community di quasi 70.000 persone dedicata alla valorizzazione del territorio. Oggi è Digital Marketing Strategist in un’agenzia creativa e su giannilabbate.com condivide guide, strumenti e riflessioni sul marketing digitale.'), cls='bio-box tab-panel', anchor='bio-estesa')
             + HTML('<div class="copy-row"><button class="pill" type="button" data-copy-bio>Copia la bio</button></div>'),
             cls='flex-2 band-col')
           + G(P('Materiali', 'eyebrow') + ''.join(P(f'{m} <span class="muted">su richiesta</span>', 'material') for m in ['Foto in alta risoluzione', 'Logo (SVG e PNG)', 'Scheda tecnica per eventi']), cls='flex-1 band-col'),
