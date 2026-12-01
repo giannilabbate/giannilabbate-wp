@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GIANNILABBATE_VERSION', '1.6.0' );
+define( 'GIANNILABBATE_VERSION', '1.6.1' );
 
 /**
  * Supporti del tema.
@@ -121,11 +121,23 @@ function giannilabbate_term_url( $taxonomy, $slug, $base ) {
 function giannilabbate_fallback_shortcodes() {
 	foreach ( array( 'gl_libri', 'gl_libri_pagina', 'gl_libri_tema' ) as $tag ) {
 		if ( ! shortcode_exists( $tag ) ) {
-			add_shortcode( $tag, '__return_empty_string' );
+			add_shortcode( $tag, 'giannilabbate_missing_plugin_notice' );
 		}
 	}
 }
 add_action( 'init', 'giannilabbate_fallback_shortcodes', 99 );
+
+/**
+ * Avviso (solo per chi amministra) quando manca il plugin che genera le liste di libri.
+ *
+ * @return string
+ */
+function giannilabbate_missing_plugin_notice() {
+	if ( ! current_user_can( 'activate_plugins' ) ) {
+		return '';
+	}
+	return '<div class="card"><p><strong>Le liste di libri non compaiono perché il plugin "Gianni L\'Abbate Core" non è attivo.</strong> Vai in Plugin e premi Attiva. (Questo avviso lo vedi solo tu.)</p></div>';
+}
 
 /**
  * URL di una pagina dato lo slug, con ripiego su /<slug>/.
@@ -190,3 +202,18 @@ function giannilabbate_affiliate_rel( $content ) {
 	);
 }
 add_filter( 'the_content', 'giannilabbate_affiliate_rel', 20 );
+
+/**
+ * Gli shortcode dei libri dentro i pattern dei template: li esegue il blocco Shortcode
+ * (serve anche senza plugin, per mostrare l'avviso al posto del testo grezzo).
+ *
+ * @param string $content HTML del blocco.
+ * @return string
+ */
+function giannilabbate_render_libri_shortcode( $content ) {
+	if ( false === strpos( $content, '[gl_libri' ) ) {
+		return $content;
+	}
+	return do_shortcode( shortcode_unautop( $content ) );
+}
+add_filter( 'render_block_core/shortcode', 'giannilabbate_render_libri_shortcode', 25 );

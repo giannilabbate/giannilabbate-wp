@@ -793,6 +793,16 @@ function gl_libri_page_shortcode() {
 	if ( ! $temi && ! $ultimi ) {
 		$h .= '<p class="muted">' . esc_html__( 'Le liste di libri arrivano presto.', 'giannilabbate-core' ) . '</p>';
 	}
+	if ( current_user_can( 'edit_posts' ) ) {
+		$c      = wp_count_posts( 'gl_libro' );
+		$h     .= '<div class="libri-admin card"><p class="eyebrow">' . esc_html__( 'Visibile solo a te', 'giannilabbate-core' ) . '</p><p>';
+		$h     .= esc_html( sprintf( __( 'Temi: %1$d · Libri pubblicati: %2$d · In bozza: %3$d', 'giannilabbate-core' ), count( $temi ), (int) $c->publish, (int) $c->draft ) );
+		$h     .= '</p><p><a href="' . esc_url( admin_url( 'edit.php?post_type=gl_libro&page=gl-libri-aggiungi' ) ) . '">' . esc_html__( 'Aggiungi libri da Amazon →', 'giannilabbate-core' ) . '</a>';
+		if ( (int) $c->draft ) {
+			$h .= ' · <a href="' . esc_url( admin_url( 'edit.php?post_type=gl_libro&post_status=draft' ) ) . '">' . esc_html__( 'Completa e pubblica le bozze →', 'giannilabbate-core' ) . '</a>';
+		}
+		$h .= '</p></div>';
+	}
 	$h .= gl_libri_articoli_html( gl_libri_articoli(), __( 'Articoli e liste sui libri', 'giannilabbate-core' ) );
 	return $h . gl_libri_disclosure() . '</div>';
 }
