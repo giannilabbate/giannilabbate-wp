@@ -612,13 +612,13 @@ function gl_libri_cover_html( $p ) {
  * @param string  $tag Tag del titolo.
  * @return string
  */
-function gl_libri_card( $p, $n, $tag = 'h3' ) {
-	$liv    = (string) get_post_meta( $p->ID, '_gl_livello', true );
+function gl_libri_card( $p, $n, $tag = 'h3', $over = array() ) {
+	$liv    = ! empty( $over['livello'] ) ? (string) $over['livello'] : (string) get_post_meta( $p->ID, '_gl_livello', true );
 	$liv    = $liv ? $liv : 'base';
 	$asin   = (string) get_post_meta( $p->ID, '_gl_asin', true );
 	$autore = (string) get_post_meta( $p->ID, '_gl_autore', true );
 	$anno   = (string) get_post_meta( $p->ID, '_gl_anno', true );
-	$per    = (string) get_post_meta( $p->ID, '_gl_per', true );
+	$per    = ! empty( $over['per'] ) ? (string) $over['per'] : (string) get_post_meta( $p->ID, '_gl_per', true );
 	$link   = $asin ? gl_amazon_link( $asin ) : (string) get_post_meta( $p->ID, '_gl_amazon_url', true );
 	$cover  = gl_libri_cover_html( $p );
 	$meta   = implode( ' · ', array_filter( array( $autore, $anno ) ) );
@@ -643,7 +643,9 @@ function gl_libri_card( $p, $n, $tag = 'h3' ) {
 	if ( $meta ) {
 		$h .= '<p class="muted">' . esc_html( $meta ) . '</p>';
 	}
-	if ( has_excerpt( $p ) ) {
+	if ( ! empty( $over['txt'] ) ) {
+		$h .= '<div class="txt">' . wp_kses_post( wpautop( $over['txt'] ) ) . '</div>';
+	} elseif ( has_excerpt( $p ) ) {
 		$h .= '<p class="txt">' . esc_html( get_the_excerpt( $p ) ) . '</p>';
 	}
 	$h .= '<p class="tags"><span class="tag-navy">' . esc_html( sprintf( __( 'Livello: %s', 'giannilabbate-core' ), strtolower( $labels[ $liv ] ?? $liv ) ) ) . '</span>';
@@ -1030,6 +1032,10 @@ function gl_libri_exclude_blocks( $query, $block ) {
 	$ids = gl_libri_cat_ids();
 	if ( $ids ) {
 		$query['category__not_in'] = array_merge( (array) ( $query['category__not_in'] ?? array() ), $ids );
+	}
+	// In un articolo, "Continua a leggere" non ripropone l'articolo stesso.
+	if ( is_singular( 'post' ) ) {
+		$query['post__not_in'] = array_merge( (array) ( $query['post__not_in'] ?? array() ), array( (int) get_queried_object_id() ) );
 	}
 	return $query;
 }

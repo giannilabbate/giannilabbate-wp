@@ -634,24 +634,71 @@ for t in THEMES:
         + G(H('Tutti gli articoli del tema', 2, 'd3') + G(QUERY(12, True, 3, pagination=True), cls='mt-l'), cls='wrap block', tag='section')
         + PAT('newsletter')) + FOOTER)
 
+# ---------- Articoli: due layout classici ----------
+pattern('breadcrumb-libri', 'Percorso articolo sui libri', G(
+    P(f'<a href="{HOME}">Home</a> /') + P(f'<a href="{page("libri")}">Libri</a> /') + '<!-- wp:post-terms {"term":"category"} /-->\n', cls='breadcrumb'), inserter=False)
+
+pattern('condividi', 'Condividi articolo', HTML(
+    '<div class="share" data-share><p class="eyebrow">Condividi</p><div class="share-row">'
+    '<a class="pill" data-share-net="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>'
+    '<a class="pill" data-share-net="x" href="#" target="_blank" rel="noopener">X</a>'
+    '<a class="pill" data-share-net="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>'
+    '<a class="pill" data-share-net="email" href="#">Email</a>'
+    '<button class="pill" type="button" data-share-copy>Copia link</button></div></div>'), inserter=False)
+
+pattern('box-autore', 'Box autore', G(
+    G('<!-- wp:avatar {"size":72} /-->\n', cls='author-pic')
+    + G(P('Scritto da', 'eyebrow') + P(f'<a href="{page("chi-sono")}">Gianni L’Abbate</a>', 'author-name')
+        + P('Digital Marketing Strategist in un’agenzia creativa. Nel digitale dal 2010: qui condivido guide, strumenti e riflessioni su growth hacking, intelligenza artificiale, content design e advertising.', 'muted')
+        + P(f'<a href="{page("chi-sono")}">La mia storia →</a>', 'author-more'), cls='author-txt'),
+    cls='author-box'), inserter=False)
+
+def art_head(crumb):
+    return G(PAT(crumb)
+             + G('<!-- wp:post-terms {"term":"gl_formato","className":"formato"} /-->\n'
+                 '<!-- wp:post-terms {"term":"category"} /-->\n', cls='post-tax mt-m')
+             + '<!-- wp:post-title {"level":1,"className":"art-title"} /-->\n'
+             + '<!-- wp:post-excerpt {"className":"lead art-lead"} /-->\n'
+             + G('<!-- wp:avatar {"size":44} /-->\n'
+                 + G('<!-- wp:post-author-name {"isLink":true} /-->\n<!-- wp:post-date {"className":"muted byline-date"} /-->\n', cls='byline-meta'),
+                 cls='byline'),
+             cls='wrap art-head art-classic')
+
+art_after = ('<!-- wp:post-terms {"term":"post_tag","prefix":"Tag: ","className":"art-tags"} /-->\n'
+             + PAT('condividi') + PAT('box-autore'))
+
+def toc(label):
+    return HTML(f'<nav class="card toc" aria-label="{label}"><p class="eyebrow">{label}</p><ol></ol></nav>')
+
 single = (HEADER + HTML('<div class="progress" aria-hidden="true"><i></i></div>')
           + main(
-              G(PAT('breadcrumb')
-                + '<!-- wp:post-title {"level":1,"className":"mt-m"} /-->\n'
-                + G('<!-- wp:post-excerpt {"className":"lead"} /-->\n'
-                    + G('<!-- wp:avatar {"size":48} /-->\n'
-                        + G('<!-- wp:post-author-name {"isLink":true} /-->\n<!-- wp:post-date {"className":"muted"} /-->\n', cls='byline-meta'),
-                        cls='byline'),
-                    cls='sec-head mt-l'),
-                cls='wrap art-head')
-              + G(G('<!-- wp:post-featured-image {"className":"mt-m"} /-->\n'
-                    '<!-- wp:post-content {"className":"entry-content","layout":{"type":"default"}} /-->\n', cls='art-main')
-                  + G(HTML('<nav class="card toc" aria-label="Indice"><p class="eyebrow">Indice</p><ol></ol></nav>') + PAT('newsletter-sidebar'),
-                      cls='art-side', tag='aside'),
-                  cls='wrap art-wrap')
+              art_head('breadcrumb')
+              + G(G('<!-- wp:post-featured-image {"className":"art-cover"} /-->\n'
+                    '<!-- wp:post-content {"className":"entry-content","layout":{"type":"default"}} /-->\n'
+                    + art_after, cls='art-main')
+                  + G(G(toc('Indice') + PAT('newsletter-sidebar'), cls='art-side-in'), cls='art-side', tag='aside'),
+                  cls='wrap art-wrap art-classic-wrap')
               + G(H('Continua a leggere', 2, 'd3') + G(QUERY(3, False, 4), cls='mt-l'), cls='wrap block', tag='section'))
           + FOOTER)
 write('templates/single.html', single)
+
+pattern('articolo-libri-filtro', 'Filtro livelli (articolo libri)',
+        '<!-- wp:shortcode -->\n[gl_libri_filtro]\n<!-- /wp:shortcode -->\n', inserter=False)
+pattern('articolo-libri-correlati', 'Altri articoli sui libri',
+        G('<!-- wp:shortcode -->\n[gl_libri_correlati]\n<!-- /wp:shortcode -->\n', cls='wrap block', tag='section'), inserter=False)
+
+single_libri = (HEADER + HTML('<div class="progress" aria-hidden="true"><i></i></div>')
+          + main(
+              art_head('breadcrumb-libri')
+              + G(G(PAT('articolo-libri-filtro')
+                    + '<!-- wp:post-featured-image {"className":"art-cover"} /-->\n'
+                    '<!-- wp:post-content {"className":"entry-content entry-libri","layout":{"type":"default"}} /-->\n'
+                    + G(PAT('manca-un-libro'), cls='mt-l') + art_after, cls='art-main')
+                  + G(G(toc('I libri') + PAT('newsletter-sidebar'), cls='art-side-in'), cls='art-side', tag='aside'),
+                  cls='wrap art-wrap art-classic-wrap')
+              + PAT('articolo-libri-correlati'))
+          + FOOTER)
+write('templates/articolo-libri.html', single_libri)
 
 write('templates/page.html', HEADER + main(
     G('<!-- wp:post-title {"level":1,"className":"d2"} /-->\n', cls='wrap page-head')

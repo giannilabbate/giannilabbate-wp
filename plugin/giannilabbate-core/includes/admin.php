@@ -66,6 +66,7 @@ function gl_core_sanitize_settings( $in ) {
 		'amazon_domain'      => in_array( $in['amazon_domain'] ?? '', gl_core_amazon_domains(), true ) ? $in['amazon_domain'] : 'amazon.it',
 		'amazon_rewrite'     => empty( $in['amazon_rewrite'] ) ? 0 : 1,
 		'amazon_disclosure'  => sanitize_text_field( $in['amazon_disclosure'] ?? '' ),
+		'classic_editor'     => empty( $in['classic_editor'] ) ? 0 : 1,
 		'amazon_api_id'      => sanitize_text_field( $in['amazon_api_id'] ?? '' ),
 		'amazon_api_secret'  => isset( $in['amazon_api_secret'] ) && '' !== trim( $in['amazon_api_secret'] ) ? sanitize_text_field( $in['amazon_api_secret'] ) : ( empty( $in['amazon_api_secret_clear'] ) ? $prev['amazon_api_secret'] : '' ),
 		'libri_cats'         => implode( ', ', array_filter( array_map( 'sanitize_title', explode( ',', (string) ( $in['libri_cats'] ?? '' ) ) ) ) ),
@@ -161,6 +162,15 @@ function gl_core_render_settings() {
 			<tr>
 				<th scope="row"><label for="gl-brevo-redir"><?php esc_html_e( 'Pagina dopo la conferma', 'giannilabbate-core' ); ?></label></th>
 				<td><input id="gl-brevo-redir" type="url" class="regular-text" name="gl_core[brevo_doi_redirect]" value="<?php echo esc_attr( $s['brevo_doi_redirect'] ); ?>" placeholder="<?php echo esc_attr( home_url( '/' ) ); ?>"></td>
+			</tr>
+		</table>
+
+		<h2><?php esc_html_e( 'Articoli', 'giannilabbate-core' ); ?></h2>
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Editor', 'giannilabbate-core' ); ?></th>
+				<td><label><input type="checkbox" name="gl_core[classic_editor]" value="1" <?php checked( $s['classic_editor'] ); ?>> <?php esc_html_e( 'Scrivi gli articoli con l\'editor classico (con il pulsante "Aggiungi libro")', 'giannilabbate-core' ); ?></label>
+				<p class="description"><?php esc_html_e( 'Gli articoli delle categorie dei libri usano in automatico il layout "Articolo sui libri"; tutti gli altri il layout guida/articolo.', 'giannilabbate-core' ); ?></p></td>
 			</tr>
 		</table>
 

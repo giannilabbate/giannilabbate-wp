@@ -21,7 +21,9 @@
   /* Indice automatico dai titoli H2 dell'articolo */
   var toc = $('.toc ol');
   if (toc) {
-    $$('.entry-content > h2, .entry-content .book h2').forEach(function (h, i) {
+    var heads = $$('.entry-libri .book h2');
+    if (!heads.length) heads = $$('.entry-content > h2, .entry-content .book h2');
+    heads.forEach(function (h, i) {
       if (!h.id) h.id = 'sezione-' + (i + 1);
       var li = document.createElement('li');
       var a = document.createElement('a');
@@ -126,6 +128,26 @@
     var h = location.hash.replace('#libri-', '');
     var pre = h && $('[data-libri-tema="' + h + '"]', root);
     if (pre) pre.click();
+  });
+
+  /* Condividi: link dei social e "Copia link" */
+  $$('[data-share]').forEach(function (box) {
+    var url = encodeURIComponent(location.href.split('#')[0]);
+    var title = encodeURIComponent(document.title);
+    var nets = {
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+      x: 'https://x.com/intent/post?url=' + url + '&text=' + title,
+      whatsapp: 'https://wa.me/?text=' + title + '%20' + url,
+      email: 'mailto:?subject=' + title + '&body=' + url
+    };
+    $$('[data-share-net]', box).forEach(function (a) { a.href = nets[a.getAttribute('data-share-net')] || '#'; });
+    var copy = $('[data-share-copy]', box);
+    if (copy) copy.addEventListener('click', function () {
+      var label = copy.textContent;
+      var done = function (ok) { copy.textContent = ok ? 'Link copiato' : 'Copia dalla barra'; setTimeout(function () { copy.textContent = label; }, 2200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(decodeURIComponent(url)).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
   });
 
   /* Pulsanti servizio → modulo contatti */

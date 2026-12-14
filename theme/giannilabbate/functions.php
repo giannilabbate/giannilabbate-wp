@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GIANNILABBATE_VERSION', '1.6.2' );
+define( 'GIANNILABBATE_VERSION', '1.7.0' );
 
 /**
  * Supporti del tema.
@@ -217,3 +217,58 @@ function giannilabbate_render_libri_shortcode( $content ) {
 	return do_shortcode( shortcode_unautop( $content ) );
 }
 add_filter( 'render_block_core/shortcode', 'giannilabbate_render_libri_shortcode', 25 );
+
+/**
+ * Avatar di Gianni (lo stesso disegno della home) al posto di Gravatar per chi amministra il sito:
+ * compare nella firma degli articoli, nel box autore e nei commenti.
+ *
+ * @param array $args        Dati dell'avatar.
+ * @param mixed $id_or_email Utente, ID, email, post o commento.
+ * @return array
+ */
+function giannilabbate_avatar_data( $args, $id_or_email ) {
+	$user = false;
+	if ( $id_or_email instanceof WP_User ) {
+		$user = $id_or_email;
+	} elseif ( $id_or_email instanceof WP_Post ) {
+		$user = get_userdata( (int) $id_or_email->post_author );
+	} elseif ( $id_or_email instanceof WP_Comment ) {
+		$user = $id_or_email->user_id ? get_userdata( (int) $id_or_email->user_id ) : false;
+	} elseif ( is_numeric( $id_or_email ) ) {
+		$user = get_userdata( (int) $id_or_email );
+	} elseif ( is_string( $id_or_email ) && is_email( $id_or_email ) ) {
+		$user = get_user_by( 'email', $id_or_email );
+	}
+	if ( $user && user_can( $user, 'manage_options' ) ) {
+		$args['url']          = get_theme_file_uri( 'assets/brand/avatar-gianni.svg' );
+		$args['found_avatar'] = true;
+	}
+	return $args;
+}
+add_filter( 'pre_get_avatar_data', 'giannilabbate_avatar_data', 10, 2 );
+
+/**
+ * Firma dell'articolo: data, eventuale "aggiornato il" e tempo di lettura.
+ *
+ * @param string $html  HTML del blocco Data.
+ * @param array  $block Blocco.
+ * @return string
+ */
+function giannilabbate_byline_date( $html, $block ) {
+	if ( empty( $block['attrs']['className'] ) || false === strpos( $block['attrs']['className'], 'byline-date' ) || ! is_singular( 'post' ) ) {
+		return $html;
+	}
+	$post  = get_post( get_queried_object_id() );
+	$text  = wp_strip_all_tags( preg_replace( '/\[\/?[a-z_]+[^\]]*\]/', ' ', $post->post_content ) );
+	$words = count( preg_split( '/\s+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY ) );
+	$min   = max( 1, (int) round( $words / 200 ) );
+	$extra = array();
+	if ( strtotime( $post->post_modified ) - strtotime( $post->post_date ) > 7 * DAY_IN_SECONDS ) {
+		/* translators: %s: data. */
+		$extra[] = sprintf( __( 'aggiornato il %s', 'giannilabbate' ), get_the_modified_date( '', $post ) );
+	}
+	/* translators: %d: minuti. */
+	$extra[] = sprintf( _n( '%d minuto di lettura', '%d minuti di lettura', $min, 'giannilabbate' ), $min );
+	return preg_replace( '#</div>\s*$#', ' <span class="byline-extra">· ' . esc_html( implode( ' · ', $extra ) ) . '</span></div>', $html, 1 );
+}
+add_filter( 'render_block_core/post-date', 'giannilabbate_byline_date', 10, 2 );

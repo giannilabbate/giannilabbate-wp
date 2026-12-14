@@ -60,3 +60,20 @@ La Creators API è l'API ufficiale di Amazon Associates (dal 2026 sostituisce la
 Regole rispettate in automatico: l'immagine resta sui server di Amazon (non viene copiata nella libreria media) e i dati vengono aggiornati ogni giorno. Se Amazon smette di fornire un prodotto, il libro torna alla copertina salvata.
 
 Requisito di Amazon: l'account deve essere abilitato alla Creators API (di solito servono vendite qualificate recenti). Se non lo è, il pulsante di prova lo dice e il plugin continua a usare Google Books / Open Library.
+
+## Articoli: editor classico e due layout (dalla 1.4.0)
+
+Gli articoli si scrivono con l'**editor classico** (si può tornare a Gutenberg da Impostazioni → Articoli).
+
+- **Guide e articoli** (layout classico): percorso, pillole formato e categoria, titolo, riassunto come sottotitolo, firma con avatar, data, "aggiornato il" e minuti di lettura, immagine in evidenza, testo con indice laterale automatico (dai titoli H2), tag, pulsanti di condivisione, box autore e "Continua a leggere".
+- **Articoli sui libri**: si attiva da solo per gli articoli nelle categorie dei libri (Impostazioni → Categorie dei libri). Stesso layout, con filtro per livello in alto, indice "I libri", box "Manca un libro?", altre liste di libri.
+
+### Aggiungere un libro in un articolo
+
+Nell'editor, accanto ad "Aggiungi media", c'è **Aggiungi libro**: incolla il link Amazon (o scegli un libro già presente), livello, per chi è, perché lo consigli → **Inserisci la scheda**. Nel testo compare:
+
+```
+[libro link="https://amzn.eu/d/…" livello="base" per="chi parte da zero"]Perché lo consiglio.[/libro]
+```
+
+Sul sito diventa la scheda numerata con copertina, autore, livello e pulsante Amazon con il tuo ID. Quando salvi l'articolo, i libri nuovi entrano anche nella sezione Libri (tema preso dalle categorie dell'articolo, altrimenti Digital Marketing).
