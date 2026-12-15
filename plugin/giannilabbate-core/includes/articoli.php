@@ -115,6 +115,8 @@ function gl_libro_shortcode( $atts, $content = '' ) {
 		'livello' => isset( gl_libri_livelli()[ sanitize_key( $a['livello'] ) ] ) ? sanitize_key( $a['livello'] ) : '',
 		'per'     => sanitize_text_field( $a['per'] ),
 		'txt'     => $txt,
+		'titolo'  => sanitize_text_field( $a['titolo'] ),
+		'autore'  => sanitize_text_field( $a['autore'] ),
 	);
 	if ( $book ) {
 		return gl_libri_card( $book, $n, 'h2', $over );
@@ -192,7 +194,18 @@ function gl_libro_sync_on_save( $post_id, $post ) {
 		if ( $link ) {
 			$map[ md5( $link ) ] = $asin;
 		}
-		if ( gl_libro_find( array( 'asin' => $asin ) ) ) {
+		$existing = gl_libro_find( array( 'asin' => $asin ) );
+		if ( $existing ) {
+			// Nome e autore scritti nell'articolo completano un libro rimasto senza dati.
+			if ( ! empty( $a['titolo'] ) && ( '' === trim( $existing->post_title ) || 'Libro ' . $asin === $existing->post_title ) ) {
+				wp_update_post( array( 'ID' => $existing->ID, 'post_title' => sanitize_text_field( $a['titolo'] ) ) );
+				if ( 'draft' === $existing->post_status ) {
+					wp_update_post( array( 'ID' => $existing->ID, 'post_status' => 'publish' ) );
+				}
+			}
+			if ( ! empty( $a['autore'] ) && ! get_post_meta( $existing->ID, '_gl_autore', true ) ) {
+				update_post_meta( $existing->ID, '_gl_autore', sanitize_text_field( $a['autore'] ) );
+			}
 			continue;
 		}
 		$id = wp_insert_post(
@@ -305,7 +318,7 @@ function gl_libro_dialog() {
 	<dialog id="gl-libro-dialog" style="max-width:560px;width:94vw;border:0;border-radius:8px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.3)">
 		<form method="dialog" style="padding:20px 24px;display:flex;flex-direction:column;gap:14px">
 			<h2 style="margin:0"><?php esc_html_e( 'Aggiungi un libro all\'articolo', 'giannilabbate-core' ); ?></h2>
-			<p style="margin:0;color:#50575e"><?php esc_html_e( 'Scorciatoia: puoi anche incollare il link Amazon direttamente nel testo, da solo su una riga, e diventa la scheda. Qui puoi in più scegliere livello, per chi è e il tuo commento.', 'giannilabbate-core' ); ?></p>
+			<p style="margin:0;color:#50575e"><?php esc_html_e( 'Scorciatoia: puoi anche incollare il link Amazon direttamente nel testo, da solo su una riga, e diventa la scheda. Qui puoi in più scrivere titolo e autore, scegliere livello, per chi è e il tuo commento.', 'giannilabbate-core' ); ?></p>
 			<label><strong><?php esc_html_e( 'Link Amazon', 'giannilabbate-core' ); ?></strong><br><input type="url" id="gl-l-link" class="widefat" placeholder="https://www.amazon.it/dp/… o https://amzn.eu/d/…"></label>
 			<?php if ( $books ) : ?>
 				<label><strong><?php esc_html_e( 'oppure scegli un libro già presente', 'giannilabbate-core' ); ?></strong><br>
@@ -315,6 +328,10 @@ function gl_libro_dialog() {
 						<?php endforeach; ?>
 					</select></label>
 			<?php endif; ?>
+			<div style="display:flex;gap:12px;flex-wrap:wrap">
+				<label style="flex:3 1 260px"><strong><?php esc_html_e( 'Titolo del libro', 'giannilabbate-core' ); ?></strong><br><input type="text" id="gl-l-tit" class="widefat" placeholder="<?php esc_attr_e( 'facoltativo: se vuoto lo cerco io', 'giannilabbate-core' ); ?>"></label>
+				<label style="flex:2 1 180px"><strong><?php esc_html_e( 'Autore', 'giannilabbate-core' ); ?></strong><br><input type="text" id="gl-l-aut" class="widefat" placeholder="<?php esc_attr_e( 'facoltativo', 'giannilabbate-core' ); ?>"></label>
+			</div>
 			<div style="display:flex;gap:12px;flex-wrap:wrap">
 				<label style="flex:1 1 140px"><strong><?php esc_html_e( 'Livello', 'giannilabbate-core' ); ?></strong><br><select id="gl-l-liv" class="widefat">
 					<?php foreach ( gl_libri_livelli() as $k => $label ) : ?>
@@ -338,7 +355,7 @@ function gl_libro_dialog() {
 		var $ = function ( id ) { return document.getElementById( id ); };
 		var q = function ( v ) { return String( v || '' ).replace( /"/g, '”' ).replace( /\]/g, ')' ).trim(); };
 		open.addEventListener( 'click', function () {
-			[ 'gl-l-link', 'gl-l-per', 'gl-l-txt' ].forEach( function ( id ) { $( id ).value = ''; } );
+			[ 'gl-l-link', 'gl-l-tit', 'gl-l-aut', 'gl-l-per', 'gl-l-txt' ].forEach( function ( id ) { $( id ).value = ''; } );
 			if ( $( 'gl-l-id' ) ) { $( 'gl-l-id' ).value = ''; }
 			$( 'gl-l-err' ).hidden = true;
 			d.showModal();
@@ -347,11 +364,13 @@ function gl_libro_dialog() {
 			var link = q( $( 'gl-l-link' ).value ), id = $( 'gl-l-id' ) ? $( 'gl-l-id' ).value : '';
 			if ( ! link && ! id ) { e.preventDefault(); $( 'gl-l-err' ).hidden = false; return; }
 			// Solo il link, livello base e niente note: basta il link su una riga (diventa la scheda da solo).
-			if ( link && ! id && 'base' === $( 'gl-l-liv' ).value && ! $( 'gl-l-per' ).value.trim() && ! $( 'gl-l-txt' ).value.trim() ) {
+			if ( link && ! id && 'base' === $( 'gl-l-liv' ).value && ! $( 'gl-l-tit' ).value.trim() && ! $( 'gl-l-aut' ).value.trim() && ! $( 'gl-l-per' ).value.trim() && ! $( 'gl-l-txt' ).value.trim() ) {
 				window.send_to_editor( '\n\n' + link + '\n\n' );
 				return;
 			}
 			var sc = '[libro ' + ( id ? 'id="' + id + '"' : 'link="' + link + '"' ) + ' livello="' + $( 'gl-l-liv' ).value + '"';
+			if ( $( 'gl-l-tit' ).value.trim() ) { sc += ' titolo="' + q( $( 'gl-l-tit' ).value ) + '"'; }
+			if ( $( 'gl-l-aut' ).value.trim() ) { sc += ' autore="' + q( $( 'gl-l-aut' ).value ) + '"'; }
 			if ( $( 'gl-l-per' ).value.trim() ) { sc += ' per="' + q( $( 'gl-l-per' ).value ) + '"'; }
 			sc += ']' + $( 'gl-l-txt' ).value.replace( /\[/g, '(' ).replace( /\]/g, ')' ).trim() + '[/libro]';
 			window.send_to_editor( '\n' + sc + '\n' );

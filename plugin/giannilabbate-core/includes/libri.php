@@ -616,7 +616,8 @@ function gl_libri_card( $p, $n, $tag = 'h3', $over = array() ) {
 	$liv    = ! empty( $over['livello'] ) ? (string) $over['livello'] : (string) get_post_meta( $p->ID, '_gl_livello', true );
 	$liv    = $liv ? $liv : 'base';
 	$asin   = (string) get_post_meta( $p->ID, '_gl_asin', true );
-	$autore = (string) get_post_meta( $p->ID, '_gl_autore', true );
+	$autore = ! empty( $over['autore'] ) ? (string) $over['autore'] : (string) get_post_meta( $p->ID, '_gl_autore', true );
+	$titolo = ! empty( $over['titolo'] ) ? (string) $over['titolo'] : get_the_title( $p );
 	$anno   = (string) get_post_meta( $p->ID, '_gl_anno', true );
 	$per    = ! empty( $over['per'] ) ? (string) $over['per'] : (string) get_post_meta( $p->ID, '_gl_per', true );
 	$link   = $asin ? gl_amazon_link( $asin ) : (string) get_post_meta( $p->ID, '_gl_amazon_url', true );
@@ -639,7 +640,7 @@ function gl_libri_card( $p, $n, $tag = 'h3', $over = array() ) {
 			$h .= '</p>';
 		}
 	}
-	$h .= '<' . $tag . ' class="wp-block-heading">' . esc_html( get_the_title( $p ) ) . '</' . $tag . '>';
+	$h .= '<' . $tag . ' class="wp-block-heading">' . esc_html( $titolo ) . '</' . $tag . '>';
 	if ( $meta ) {
 		$h .= '<p class="muted">' . esc_html( $meta ) . '</p>';
 	}
