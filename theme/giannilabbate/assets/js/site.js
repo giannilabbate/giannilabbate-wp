@@ -131,6 +131,11 @@
   });
 
   /* Copertine che non si caricano: al loro posto il titolo del libro */
+  $$('.libri-mini-cover img').forEach(function (img) {
+    function hide() { img.remove(); }
+    if (img.complete && !img.naturalWidth) hide();
+    else img.addEventListener('error', hide, { once: true });
+  });
   $$('.book .cover img').forEach(function (img) {
     function fallback() {
       var p = document.createElement('p');

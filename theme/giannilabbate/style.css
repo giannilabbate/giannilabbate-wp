@@ -3,7 +3,7 @@ Theme Name: Gianni L'Abbate
 Theme URI: https://www.giannilabbate.com/
 Author: Gianni L'Abbate
 Description: Tema a blocchi per giannilabbate.com. Growth, intelligenza artificiale e content design: blocchi colore indaco e corallo, bordi spessi, titoli Bricolage Grotesque.
-Version: 1.8.0
+Version: 1.9.0
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -358,6 +358,13 @@ body.admin-bar .wp-site-blocks > header.wp-block-template-part{top:32px}
 .libri-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
 .libri-grid .book{height:100%}
 .libri-articoli{display:flex;flex-direction:column;gap:28px}
+.libri-art-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.libri-art-grid .post{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 24px;border:2px solid var(--line);border-radius:var(--r-sm);background:var(--bg);min-height:0}
+.libri-art-grid .post h3{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.libri-art-grid .post h3 a{color:inherit;text-decoration:none}
+.libri-art-grid .post h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.libri-art-grid .post:hover{transform:translateY(-2px)}
+.libri-art-grid .meta{margin-top:auto;font-size:14px;color:var(--muted)}
 .libri-tema-top{display:flex;flex-direction:column;gap:20px;max-width:900px}
 .libri-tema-top .breadcrumb{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--muted)}
 .libri-tema-top .breadcrumb p{margin:0}

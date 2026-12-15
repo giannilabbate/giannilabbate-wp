@@ -93,11 +93,11 @@ function gl_libro_find( $a, $post_id = 0 ) {
 }
 
 /**
- * [libro link="https://amzn.eu/…" livello="base" per="chi inizia"]Perché lo consiglio.[/libro]
- * Mostra la scheda del libro (copertina, titolo, autore, livello, pulsante Amazon con il tuo ID).
+ * [libro link="https://amzn.eu/…" titolo="…" autore="…" per="chi inizia"]Perché lo consiglio.[/libro]
+ * Mostra la scheda del libro (copertina, titolo, autore, pulsante Amazon con il tuo ID).
  * Il libro viene aggiunto da solo alla sezione Libri quando salvi l'articolo.
  *
- * @param array  $atts    Attributi: link | asin | id, livello, per, titolo, autore.
+ * @param array  $atts    Attributi: link | asin | id, per, titolo, autore.
  * @param string $content Testo tra i tag.
  * @return string
  */
@@ -112,7 +112,6 @@ function gl_libro_shortcode( $atts, $content = '' ) {
 	$txt  = trim( (string) $content );
 	$book = gl_libro_find( $a, (int) get_the_ID() );
 	$over = array(
-		'livello' => isset( gl_libri_livelli()[ sanitize_key( $a['livello'] ) ] ) ? sanitize_key( $a['livello'] ) : '',
 		'per'     => sanitize_text_field( $a['per'] ),
 		'txt'     => $txt,
 		'titolo'  => sanitize_text_field( $a['titolo'] ),
@@ -125,8 +124,7 @@ function gl_libro_shortcode( $atts, $content = '' ) {
 	// Libro non ancora nella sezione Libri (es. salvataggio non riuscito): scheda semplice con il link affiliato.
 	$link  = $a['link'] ? gl_amazon_tag_url( esc_url_raw( $a['link'] ) ) : ( $a['asin'] ? gl_amazon_link( strtoupper( $a['asin'] ) ) : '' );
 	$title = $a['titolo'] ? $a['titolo'] : __( 'Libro consigliato', 'giannilabbate-core' );
-	$liv   = $over['livello'] ? $over['livello'] : 'base';
-	$h     = '<div class="book livello-' . esc_attr( $liv ) . '"><div class="cover"><p>' . esc_html( $title ) . '</p></div><div class="body">';
+	$h     = '<div class="book"><div class="cover"><p>' . esc_html( $title ) . '</p></div><div class="body">';
 	$h    .= '<p class="idx">' . esc_html( str_pad( (string) $n, 2, '0', STR_PAD_LEFT ) ) . '</p><h2 class="wp-block-heading">' . esc_html( $title ) . '</h2>';
 	if ( $a['autore'] ) {
 		$h .= '<p class="muted">' . esc_html( $a['autore'] ) . '</p>';
@@ -221,8 +219,6 @@ function gl_libro_sync_on_save( $post_id, $post ) {
 		}
 		update_post_meta( $id, '_gl_amazon_url', esc_url_raw( $link ? $link : gl_amazon_link( $asin ) ) );
 		update_post_meta( $id, '_gl_asin', $asin );
-		$liv = sanitize_key( $a['livello'] ?? 'base' );
-		update_post_meta( $id, '_gl_livello', isset( gl_libri_livelli()[ $liv ] ) ? $liv : 'base' );
 		if ( ! empty( $a['per'] ) ) {
 			update_post_meta( $id, '_gl_per', sanitize_text_field( $a['per'] ) );
 		}
@@ -244,21 +240,12 @@ add_action( 'save_post_post', 'gl_libro_sync_on_save', 20, 2 );
 /* ---------- Filtro per livello e articoli correlati (modello "Articolo sui libri") ---------- */
 
 /**
- * [gl_libri_filtro] — pillole "Livello" sopra l'articolo, se contiene almeno due libri.
+ * [gl_libri_filtro] — non mostra più nulla (livelli tolti).
  *
  * @return string
  */
 function gl_libri_filtro_shortcode() {
-	$post = get_post( get_queried_object_id() );
-	if ( ! $post || substr_count( $post->post_content, '[libro' ) < 2 ) {
-		return '';
-	}
-	$h  = '<div class="pills libri-filtro-art" data-filtro-livello role="group" aria-label="' . esc_attr__( 'Filtra i libri per livello', 'giannilabbate-core' ) . '"><span class="pills-label">' . esc_html__( 'Livello', 'giannilabbate-core' ) . '</span>';
-	$h .= '<button class="pill" type="button" data-livello="tutti" aria-pressed="true">' . esc_html__( 'Tutti', 'giannilabbate-core' ) . '</button>';
-	foreach ( gl_libri_livelli() as $k => $label ) {
-		$h .= '<button class="pill" type="button" data-livello="' . esc_attr( $k ) . '" aria-pressed="false">' . esc_html( $label ) . '</button>';
-	}
-	return $h . '</div>';
+	return ''; // I livelli di lettura sono stati tolti: lo shortcode resta per compatibilità.
 }
 add_shortcode( 'gl_libri_filtro', 'gl_libri_filtro_shortcode' );
 
@@ -318,7 +305,7 @@ function gl_libro_dialog() {
 	<dialog id="gl-libro-dialog" style="max-width:560px;width:94vw;border:0;border-radius:8px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.3)">
 		<form method="dialog" style="padding:20px 24px;display:flex;flex-direction:column;gap:14px">
 			<h2 style="margin:0"><?php esc_html_e( 'Aggiungi un libro all\'articolo', 'giannilabbate-core' ); ?></h2>
-			<p style="margin:0;color:#50575e"><?php esc_html_e( 'Scorciatoia: puoi anche incollare il link Amazon direttamente nel testo, da solo su una riga, e diventa la scheda. Qui puoi in più scrivere titolo e autore, scegliere livello, per chi è e il tuo commento.', 'giannilabbate-core' ); ?></p>
+			<p style="margin:0;color:#50575e"><?php esc_html_e( 'Scorciatoia: puoi anche incollare il link Amazon direttamente nel testo, da solo su una riga, e diventa la scheda. Qui puoi in più scrivere titolo, autore, per chi è e il tuo commento.', 'giannilabbate-core' ); ?></p>
 			<label><strong><?php esc_html_e( 'Link Amazon', 'giannilabbate-core' ); ?></strong><br><input type="url" id="gl-l-link" class="widefat" placeholder="https://www.amazon.it/dp/… o https://amzn.eu/d/…"></label>
 			<?php if ( $books ) : ?>
 				<label><strong><?php esc_html_e( 'oppure scegli un libro già presente', 'giannilabbate-core' ); ?></strong><br>
@@ -333,11 +320,6 @@ function gl_libro_dialog() {
 				<label style="flex:2 1 180px"><strong><?php esc_html_e( 'Autore', 'giannilabbate-core' ); ?></strong><br><input type="text" id="gl-l-aut" class="widefat" placeholder="<?php esc_attr_e( 'facoltativo', 'giannilabbate-core' ); ?>"></label>
 			</div>
 			<div style="display:flex;gap:12px;flex-wrap:wrap">
-				<label style="flex:1 1 140px"><strong><?php esc_html_e( 'Livello', 'giannilabbate-core' ); ?></strong><br><select id="gl-l-liv" class="widefat">
-					<?php foreach ( gl_libri_livelli() as $k => $label ) : ?>
-						<option value="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $label ); ?></option>
-					<?php endforeach; ?>
-				</select></label>
 				<label style="flex:2 1 220px"><strong><?php esc_html_e( 'Per chi è', 'giannilabbate-core' ); ?></strong><br><input type="text" id="gl-l-per" class="widefat" placeholder="<?php esc_attr_e( 'es. chi inizia con le ads', 'giannilabbate-core' ); ?>"></label>
 			</div>
 			<label><strong><?php esc_html_e( 'Perché lo consiglio', 'giannilabbate-core' ); ?></strong><br><textarea id="gl-l-txt" rows="4" class="widefat"></textarea></label>
@@ -363,12 +345,12 @@ function gl_libro_dialog() {
 		$( 'gl-l-ok' ).addEventListener( 'click', function ( e ) {
 			var link = q( $( 'gl-l-link' ).value ), id = $( 'gl-l-id' ) ? $( 'gl-l-id' ).value : '';
 			if ( ! link && ! id ) { e.preventDefault(); $( 'gl-l-err' ).hidden = false; return; }
-			// Solo il link, livello base e niente note: basta il link su una riga (diventa la scheda da solo).
-			if ( link && ! id && 'base' === $( 'gl-l-liv' ).value && ! $( 'gl-l-tit' ).value.trim() && ! $( 'gl-l-aut' ).value.trim() && ! $( 'gl-l-per' ).value.trim() && ! $( 'gl-l-txt' ).value.trim() ) {
+			// Solo il link e niente note: basta il link su una riga (diventa la scheda da solo).
+			if ( link && ! id && ! $( 'gl-l-tit' ).value.trim() && ! $( 'gl-l-aut' ).value.trim() && ! $( 'gl-l-per' ).value.trim() && ! $( 'gl-l-txt' ).value.trim() ) {
 				window.send_to_editor( '\n\n' + link + '\n\n' );
 				return;
 			}
-			var sc = '[libro ' + ( id ? 'id="' + id + '"' : 'link="' + link + '"' ) + ' livello="' + $( 'gl-l-liv' ).value + '"';
+			var sc = '[libro ' + ( id ? 'id="' + id + '"' : 'link="' + link + '"' ) + '';
 			if ( $( 'gl-l-tit' ).value.trim() ) { sc += ' titolo="' + q( $( 'gl-l-tit' ).value ) + '"'; }
 			if ( $( 'gl-l-aut' ).value.trim() ) { sc += ' autore="' + q( $( 'gl-l-aut' ).value ) + '"'; }
 			if ( $( 'gl-l-per' ).value.trim() ) { sc += ' per="' + q( $( 'gl-l-per' ).value ) + '"'; }

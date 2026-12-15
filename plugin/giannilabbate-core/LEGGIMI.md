@@ -33,14 +33,14 @@ Le richieste e gli iscritti sono contenuti privati, visibili solo agli amministr
 
 ## Libri e link di affiliazione Amazon (dalla 1.1.0)
 
-- **Aggiungere libri**: Bacheca → **Libri → Aggiungi da Amazon**. Incolla uno o più link (uno per riga, vanno bene anche amzn.eu / amzn.to), scegli tema e livello, premi "Aggiungi libri". Per ogni link il plugin ricava il codice ASIN, crea il link di affiliazione e compila titolo, autore, anno e copertina da Google Books / Open Library (gratuiti, senza chiave). Poi apri il libro e scrivi due righe in "Perché lo consiglio".
+- **Aggiungere libri**: Bacheca → **Libri → Aggiungi da Amazon**. Incolla uno o più link (uno per riga, vanno bene anche amzn.eu / amzn.to), scegli il tema, premi "Aggiungi libri". Per ogni link il plugin ricava il codice ASIN, crea il link di affiliazione e compila titolo, autore, anno e copertina da Google Books / Open Library (gratuiti, senza chiave). Poi apri il libro e scrivi due righe in "Perché lo consiglio".
 - **eBook Kindle** (codice che inizia con B0…): non hanno ISBN, quindi i dati vanno inseriti a mano; il libro resta in bozza finché non lo completi. Meglio usare il link dell'edizione cartacea.
 - **Link di affiliazione**: `https://www.amazon.it/dp/ASIN/?tag=ID`. L'ID di monitoraggio (lbbgnn491-21) è in Gianni L'Abbate → Impostazioni → Affiliazione Amazon. Con "Aggiungi il mio ID a tutti i link Amazon negli articoli" il tag viene aggiunto anche ai link già presenti nei post; i link brevi amzn.to restano come sono. Se tieni attivo un altro plugin di affiliazione che riscrive i link, spegni una delle due funzioni.
 - **Informativa Amazon**: compare in automatico sotto le liste e in fondo agli articoli che contengono link Amazon.
 - **Pagina Libri** (/libri/): per ogni tema i primi 4 libri e il link alla pagina del tema, più gli articoli delle categorie dei libri.
-- **Pagine dei temi** (/libri/growth-hacking/ …): pagine indicizzabili, una per tema, con titolo "I migliori libri di <tema>", introduzione, tutti i libri (filtrabili per livello), articoli collegati, dati strutturati (ItemList di Book, breadcrumb) e presenza nella sitemap. L'introduzione è la **descrizione del tema** (Libri → Temi dei libri → modifica): scrivila bene, è il testo che Google legge per primo e la meta description.
+- **Pagine dei temi** (/libri/growth-hacking/ …): pagine indicizzabili, una per tema, con titolo "I migliori libri di <tema>", introduzione, tutti i libri, articoli collegati, dati strutturati (ItemList di Book, breadcrumb) e presenza nella sitemap. L'introduzione è la **descrizione del tema** (Libri → Temi dei libri → modifica): scrivila bene, è il testo che Google legge per primo e la meta description.
 - **Articoli della categoria Libri**: mantengono il loro indirizzo, escono dal Blog, compaiono nella pagina Libri e hanno il percorso Home / Libri. Se gli assegni anche la categoria-tema (es. Growth Hacking), compaiono pure in /libri/growth-hacking/ sotto "Articoli sui libri di …".
-- **Lista in un articolo**: blocco Shortcode con `[gl_libri tema="growth-hacking" livello="base" max="5"]` (livello e max facoltativi).
+- **Lista in un articolo**: blocco Shortcode con `[gl_libri tema="growth-hacking" max="5"]` (max facoltativo).
 - **Ordine**: nel libro, Attributi → Ordine (0 = primo); a parità, i più recenti prima.
 - **Temi dei libri**: Libri → Temi dei libri (aggiungi, rinomina, scrivi una descrizione che appare sotto il titolo della lista).
 
@@ -66,20 +66,24 @@ Requisito di Amazon: l'account deve essere abilitato alla Creators API (di solit
 Gli articoli si scrivono con l'**editor classico** (si può tornare a Gutenberg da Impostazioni → Articoli).
 
 - **Guide e articoli** (layout classico): percorso, pillole formato e categoria, titolo, riassunto come sottotitolo, firma con avatar, data, "aggiornato il" e minuti di lettura, immagine in evidenza, testo con indice laterale automatico (dai titoli H2), tag, pulsanti di condivisione, box autore e "Continua a leggere".
-- **Articoli sui libri**: si attiva da solo per gli articoli nelle categorie dei libri (Impostazioni → Categorie dei libri). Stesso layout, con filtro per livello in alto, indice "I libri", box "Manca un libro?", altre liste di libri.
+- **Articoli sui libri**: si attiva da solo per gli articoli nelle categorie dei libri (Impostazioni → Categorie dei libri). Stesso layout, con indice "I libri", box "Manca un libro?", altre liste di libri.
 
 ### Aggiungere un libro in un articolo
 
-Nell'editor, accanto ad "Aggiungi media", c'è **Aggiungi libro**: incolla il link Amazon (o scegli un libro già presente), livello, per chi è, perché lo consigli → **Inserisci la scheda**. Nel testo compare:
+Nell'editor, accanto ad "Aggiungi media", c'è **Aggiungi libro**: incolla il link Amazon (o scegli un libro già presente), titolo e autore se vuoi, per chi è, perché lo consigli → **Inserisci la scheda**. Nel testo compare:
 
 ```
-[libro link="https://amzn.eu/d/…" livello="base" per="chi parte da zero"]Perché lo consiglio.[/libro]
+[libro link="https://amzn.eu/d/…" per="chi parte da zero"]Perché lo consiglio.[/libro]
 ```
 
 Sul sito diventa la scheda numerata con copertina, autore, livello e pulsante Amazon con il tuo ID. Quando salvi l'articolo, i libri nuovi entrano anche nella sezione Libri (tema preso dalle categorie dell'articolo, altrimenti Digital Marketing).
 
 ### Il modo più semplice (dalla 1.5.0)
 
-Incolla il link Amazon del libro **da solo su una riga** dell'articolo (come si fa con un video di YouTube): sul sito, e anche nell'anteprima dell'editor in modalità Visuale, diventa la scheda numerata. Il commento lo scrivi come un normale paragrafo sotto. Livello e "per chi è" si prendono dalla scheda del libro in Libri; se vuoi cambiarli solo per quell'articolo usa il pulsante "Aggiungi libro".
+Incolla il link Amazon del libro **da solo su una riga** dell'articolo (come si fa con un video di YouTube): sul sito, e anche nell'anteprima dell'editor in modalità Visuale, diventa la scheda numerata. Il commento lo scrivi come un normale paragrafo sotto. "Per chi è" si prende dalla scheda del libro in Libri; per scriverlo solo in quell'articolo, o per inserire titolo e autore a mano, usa il pulsante "Aggiungi libro".
 
 Box autore di altri plugin (es. "Member since… / Edit my profile") vengono tolti dagli articoli: resta solo quello del tema. Si può disattivare in Impostazioni → Articoli.
+
+## Dalla 1.6.0
+
+Tolti i livelli di lettura (Base / Intermedio / Avanzato) da schede, filtri, finestra "Aggiungi libro" e pagine. Gli shortcode vecchi con `livello="…"` continuano a funzionare: il livello viene semplicemente ignorato.

@@ -9,11 +9,8 @@
 <!-- wp:paragraph -->
 <p>Il digital marketing cambia in fretta: ogni piattaforma nuova sposta le regole. Questa lista unisce manuali operativi e libri che aiutano a pensare, perché lo strumento cambia ma il metodo resta.</p>
 <!-- /wp:paragraph -->
-<!-- wp:html -->
-<div class="pills" data-filtro-livello role="group" aria-label="Filtra per livello"><span style="font-weight:600;align-self:center;margin-right:6px">Livello</span><button class="pill" type="button" data-livello="tutti" aria-pressed="true">Tutti</button><button class="pill" type="button" data-livello="base" aria-pressed="false">Base</button><button class="pill" type="button" data-livello="intermedio" aria-pressed="false">Intermedio</button><button class="pill" type="button" data-livello="avanzato" aria-pressed="false">Avanzato</button></div>
-<!-- /wp:html -->
-<!-- wp:group {"className":"book livello-intermedio"} -->
-<div class="wp-block-group book livello-intermedio"><!-- wp:group {"className":"cover"} -->
+<!-- wp:group {"className":"book"} -->
+<div class="wp-block-group book"><!-- wp:group {"className":"cover"} -->
 <div class="wp-block-group cover"><!-- wp:paragraph -->
 <p>[Copertina]</p>
 <!-- /wp:paragraph -->
@@ -33,11 +30,11 @@
 <p class="txt">Come integrare online e offline partendo dai dati: SEO, lead generation, chatbot, email, CRM e neuromarketing.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"tags"} -->
-<p class="tags"><span class="tag-navy">Livello: intermedio</span> <span class="tag-coral">Per: chi vuole un manuale</span></p>
+<p class="tags"><span class="tag-coral">Per: chi vuole un manuale</span></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-ink"} -->
-<div class="wp-block-button is-style-ink"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2KuwpvD">Vedi su Amazon</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-coral"} -->
+<div class="wp-block-button is-style-coral"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2KuwpvD">Vedi su Amazon</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -48,8 +45,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"book livello-base"} -->
-<div class="wp-block-group book livello-base"><!-- wp:group {"className":"cover"} -->
+<!-- wp:group {"className":"book"} -->
+<div class="wp-block-group book"><!-- wp:group {"className":"cover"} -->
 <div class="wp-block-group cover"><!-- wp:paragraph -->
 <p>[Copertina]</p>
 <!-- /wp:paragraph -->
@@ -69,11 +66,11 @@
 <p class="txt">La storia di un business online nato in provincia: più ispirazione che tecnica, e si legge in un fiato.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"tags"} -->
-<p class="tags"><span class="tag-navy">Livello: base</span> <span class="tag-coral">Per: aspiranti imprenditori</span></p>
+<p class="tags"><span class="tag-coral">Per: aspiranti imprenditori</span></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-ink"} -->
-<div class="wp-block-button is-style-ink"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/35EYGvy">Vedi su Amazon</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-coral"} -->
+<div class="wp-block-button is-style-coral"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/35EYGvy">Vedi su Amazon</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -84,8 +81,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"book livello-intermedio"} -->
-<div class="wp-block-group book livello-intermedio"><!-- wp:group {"className":"cover"} -->
+<!-- wp:group {"className":"book"} -->
+<div class="wp-block-group book"><!-- wp:group {"className":"cover"} -->
 <div class="wp-block-group cover"><!-- wp:paragraph -->
 <p>[Copertina]</p>
 <!-- /wp:paragraph -->
@@ -105,11 +102,11 @@
 <p class="txt">Dal brief al preventivo: un metodo per organizzare la consulenza.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"tags"} -->
-<p class="tags"><span class="tag-navy">Livello: intermedio</span> <span class="tag-coral">Per: freelance</span></p>
+<p class="tags"><span class="tag-coral">Per: freelance</span></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-ink"} -->
-<div class="wp-block-button is-style-ink"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/38P7n8A">Vedi su Amazon</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-coral"} -->
+<div class="wp-block-button is-style-coral"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/38P7n8A">Vedi su Amazon</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -120,8 +117,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"book livello-intermedio"} -->
-<div class="wp-block-group book livello-intermedio"><!-- wp:group {"className":"cover"} -->
+<!-- wp:group {"className":"book"} -->
+<div class="wp-block-group book"><!-- wp:group {"className":"cover"} -->
 <div class="wp-block-group cover"><!-- wp:paragraph -->
 <p>[Copertina]</p>
 <!-- /wp:paragraph -->
@@ -141,11 +138,11 @@
 <p class="txt">Budget, risorse e scelte per costruire una strategia e-commerce che regga.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"tags"} -->
-<p class="tags"><span class="tag-navy">Livello: intermedio</span> <span class="tag-coral">Per: chi gestisce uno shop</span></p>
+<p class="tags"><span class="tag-coral">Per: chi gestisce uno shop</span></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-ink"} -->
-<div class="wp-block-button is-style-ink"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2BYO4Zx">Vedi su Amazon</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-coral"} -->
+<div class="wp-block-button is-style-coral"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2BYO4Zx">Vedi su Amazon</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -156,8 +153,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"book livello-base"} -->
-<div class="wp-block-group book livello-base"><!-- wp:group {"className":"cover"} -->
+<!-- wp:group {"className":"book"} -->
+<div class="wp-block-group book"><!-- wp:group {"className":"cover"} -->
 <div class="wp-block-group cover"><!-- wp:paragraph -->
 <p>[Copertina]</p>
 <!-- /wp:paragraph -->
@@ -177,11 +174,11 @@
 <p class="txt">Dodici esercizi per allenare pensiero e scrittura prima ancora di scrivere.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"tags"} -->
-<p class="tags"><span class="tag-navy">Livello: base</span> <span class="tag-coral">Per: chi scrive</span></p>
+<p class="tags"><span class="tag-coral">Per: chi scrive</span></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-ink"} -->
-<div class="wp-block-button is-style-ink"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2Ce0z3x">Vedi su Amazon</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-coral"} -->
+<div class="wp-block-button is-style-coral"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2Ce0z3x">Vedi su Amazon</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -192,8 +189,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"book livello-intermedio"} -->
-<div class="wp-block-group book livello-intermedio"><!-- wp:group {"className":"cover"} -->
+<!-- wp:group {"className":"book"} -->
+<div class="wp-block-group book"><!-- wp:group {"className":"cover"} -->
 <div class="wp-block-group cover"><!-- wp:paragraph -->
 <p>[Copertina]</p>
 <!-- /wp:paragraph -->
@@ -213,11 +210,11 @@
 <p class="txt">Mindset e strumenti per una crescita basata su test e dati.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"tags"} -->
-<p class="tags"><span class="tag-navy">Livello: intermedio</span> <span class="tag-coral">Per: startup e marketer</span></p>
+<p class="tags"><span class="tag-coral">Per: startup e marketer</span></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-ink"} -->
-<div class="wp-block-button is-style-ink"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2Ce0RaD">Vedi su Amazon</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-coral"} -->
+<div class="wp-block-button is-style-coral"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2Ce0RaD">Vedi su Amazon</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -228,8 +225,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"book livello-avanzato"} -->
-<div class="wp-block-group book livello-avanzato"><!-- wp:group {"className":"cover"} -->
+<!-- wp:group {"className":"book"} -->
+<div class="wp-block-group book"><!-- wp:group {"className":"cover"} -->
 <div class="wp-block-group cover"><!-- wp:paragraph -->
 <p>[Copertina]</p>
 <!-- /wp:paragraph -->
@@ -249,11 +246,11 @@
 <p class="txt">Dieci regole per un retail che deve offrire esperienze, non solo prodotti.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"tags"} -->
-<p class="tags"><span class="tag-navy">Livello: avanzato</span> <span class="tag-coral">Per: retail e brand</span></p>
+<p class="tags"><span class="tag-coral">Per: retail e brand</span></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-ink"} -->
-<div class="wp-block-button is-style-ink"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2LhRNEH">Vedi su Amazon</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-coral"} -->
+<div class="wp-block-button is-style-coral"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2LhRNEH">Vedi su Amazon</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -264,8 +261,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"book livello-base"} -->
-<div class="wp-block-group book livello-base"><!-- wp:group {"className":"cover"} -->
+<!-- wp:group {"className":"book"} -->
+<div class="wp-block-group book"><!-- wp:group {"className":"cover"} -->
 <div class="wp-block-group cover"><!-- wp:paragraph -->
 <p>[Copertina]</p>
 <!-- /wp:paragraph -->
@@ -285,11 +282,11 @@
 <p class="txt">Strategie e regole dell’influencer marketing sul social più visivo.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"tags"} -->
-<p class="tags"><span class="tag-navy">Livello: base</span> <span class="tag-coral">Per: social media manager</span></p>
+<p class="tags"><span class="tag-coral">Per: social media manager</span></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-ink"} -->
-<div class="wp-block-button is-style-ink"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2A1FnMH">Vedi su Amazon</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-coral"} -->
+<div class="wp-block-button is-style-coral"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2A1FnMH">Vedi su Amazon</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -300,8 +297,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"book livello-base"} -->
-<div class="wp-block-group book livello-base"><!-- wp:group {"className":"cover"} -->
+<!-- wp:group {"className":"book"} -->
+<div class="wp-block-group book"><!-- wp:group {"className":"cover"} -->
 <div class="wp-block-group cover"><!-- wp:paragraph -->
 <p>[Copertina]</p>
 <!-- /wp:paragraph -->
@@ -321,11 +318,11 @@
 <p class="txt">Le basi su cui poggia tutto il resto, con casi concreti.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"tags"} -->
-<p class="tags"><span class="tag-navy">Livello: base</span> <span class="tag-coral">Per: chi parte da zero</span></p>
+<p class="tags"><span class="tag-coral">Per: chi parte da zero</span></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-ink"} -->
-<div class="wp-block-button is-style-ink"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2Qt6J8G">Vedi su Amazon</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-coral"} -->
+<div class="wp-block-button is-style-coral"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2Qt6J8G">Vedi su Amazon</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -336,8 +333,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"book livello-base"} -->
-<div class="wp-block-group book livello-base"><!-- wp:group {"className":"cover"} -->
+<!-- wp:group {"className":"book"} -->
+<div class="wp-block-group book"><!-- wp:group {"className":"cover"} -->
 <div class="wp-block-group cover"><!-- wp:paragraph -->
 <p>[Copertina]</p>
 <!-- /wp:paragraph -->
@@ -357,11 +354,11 @@
 <p class="txt">Il classico su come farsi notare: essere straordinari, non solo bravi.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"tags"} -->
-<p class="tags"><span class="tag-navy">Livello: base</span> <span class="tag-coral">Per: tutti</span></p>
+<p class="tags"><span class="tag-coral">Per: tutti</span></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-ink"} -->
-<div class="wp-block-button is-style-ink"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2CdaGWh">Vedi su Amazon</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-coral"} -->
+<div class="wp-block-button is-style-coral"><a class="wp-block-button__link wp-element-button" href="https://amzn.to/2CdaGWh">Vedi su Amazon</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

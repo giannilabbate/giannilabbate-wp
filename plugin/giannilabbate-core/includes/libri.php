@@ -150,14 +150,6 @@ function gl_libri_render_box( $post ) {
 			<td><input id="gl-anno" type="text" inputmode="numeric" maxlength="4" class="small-text" name="gl_anno" value="<?php echo esc_attr( $v( '_gl_anno' ) ); ?>"></td>
 		</tr>
 		<tr>
-			<th scope="row"><label for="gl-livello"><?php esc_html_e( 'Livello', 'giannilabbate-core' ); ?></label></th>
-			<td><select id="gl-livello" name="gl_livello">
-				<?php foreach ( gl_libri_livelli() as $k => $label ) : ?>
-					<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $v( '_gl_livello' ) ? $v( '_gl_livello' ) : 'base', $k ); ?>><?php echo esc_html( $label ); ?></option>
-				<?php endforeach; ?>
-			</select></td>
-		</tr>
-		<tr>
 			<th scope="row"><label for="gl-per"><?php esc_html_e( 'Per chi è', 'giannilabbate-core' ); ?></label></th>
 			<td><input id="gl-per" type="text" class="regular-text" name="gl_per" value="<?php echo esc_attr( $v( '_gl_per' ) ); ?>" placeholder="<?php esc_attr_e( 'es. chi inizia con le campagne Meta', 'giannilabbate-core' ); ?>"></td>
 		</tr>
@@ -278,8 +270,6 @@ function gl_libri_save( $post_id, $post ) {
 
 	update_post_meta( $post_id, '_gl_autore', sanitize_text_field( wp_unslash( $_POST['gl_autore'] ?? '' ) ) );
 	update_post_meta( $post_id, '_gl_anno', preg_replace( '/\D/', '', (string) wp_unslash( $_POST['gl_anno'] ?? '' ) ) );
-	$liv = sanitize_key( $_POST['gl_livello'] ?? 'base' );
-	update_post_meta( $post_id, '_gl_livello', isset( gl_libri_livelli()[ $liv ] ) ? $liv : 'base' );
 	update_post_meta( $post_id, '_gl_per', sanitize_text_field( wp_unslash( $_POST['gl_per'] ?? '' ) ) );
 
 	if ( $url && ! $asin ) {
@@ -322,7 +312,6 @@ function gl_libri_columns( $cols ) {
 		$new[ $k ] = $label;
 		if ( 'title' === $k ) {
 			$new['gl_autore']  = __( 'Autore', 'giannilabbate-core' );
-			$new['gl_livello'] = __( 'Livello', 'giannilabbate-core' );
 			$new['gl_ordine']  = __( 'Ordine', 'giannilabbate-core' );
 		}
 	}
@@ -342,10 +331,6 @@ function gl_libri_column( $col, $post_id ) {
 		echo $amz ? '<img src="' . esc_url( $amz ) . '" alt="" style="width:40px;height:auto;border-radius:3px">' : get_the_post_thumbnail( $post_id, array( 40, 60 ), array( 'style' => 'width:40px;height:auto;border-radius:3px' ) ); // phpcs:ignore
 	} elseif ( 'gl_autore' === $col ) {
 		echo esc_html( get_post_meta( $post_id, '_gl_autore', true ) );
-	} elseif ( 'gl_livello' === $col ) {
-		$l = gl_libri_livelli();
-		$k = (string) get_post_meta( $post_id, '_gl_livello', true );
-		echo esc_html( $l[ $k ] ?? '' );
 	} elseif ( 'gl_ordine' === $col ) {
 		echo (int) get_post_field( 'menu_order', $post_id );
 	}
@@ -402,14 +387,6 @@ function gl_libri_render_add() {
 					<p class="description"><a href="<?php echo esc_url( admin_url( 'edit-tags.php?taxonomy=gl_tema_libro&post_type=gl_libro' ) ); ?>"><?php esc_html_e( 'Aggiungi o rinomina i temi', 'giannilabbate-core' ); ?></a></p></td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="gl-liv"><?php esc_html_e( 'Livello', 'giannilabbate-core' ); ?></label></th>
-					<td><select id="gl-liv" name="livello">
-						<?php foreach ( gl_libri_livelli() as $k => $label ) : ?>
-							<option value="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $label ); ?></option>
-						<?php endforeach; ?>
-					</select></td>
-				</tr>
-				<tr>
 					<th scope="row"><?php esc_html_e( 'Pubblicazione', 'giannilabbate-core' ); ?></th>
 					<td><label><input type="checkbox" name="publish" value="1" checked> <?php esc_html_e( 'Pubblica subito (altrimenti restano in bozza)', 'giannilabbate-core' ); ?></label></td>
 				</tr>
@@ -430,7 +407,6 @@ function gl_libri_handle_add() {
 	check_admin_referer( 'gl_libri_add' );
 	$links   = preg_split( '/\s+/', (string) wp_unslash( $_POST['links'] ?? '' ) );
 	$tema    = absint( $_POST['tema'] ?? 0 );
-	$livello = sanitize_key( $_POST['livello'] ?? 'base' );
 	$status  = empty( $_POST['publish'] ) ? 'draft' : 'publish';
 	$out     = array();
 	foreach ( array_slice( array_filter( array_map( 'trim', $links ) ), 0, 20 ) as $link ) {
@@ -457,7 +433,6 @@ function gl_libri_handle_add() {
 		}
 		update_post_meta( $id, '_gl_amazon_url', $link );
 		update_post_meta( $id, '_gl_asin', $asin );
-		update_post_meta( $id, '_gl_livello', isset( gl_libri_livelli()[ $livello ] ) ? $livello : 'base' );
 		if ( $tema ) {
 			wp_set_object_terms( $id, array( $tema ), 'gl_tema_libro' );
 		}
@@ -549,7 +524,7 @@ function gl_libri_ensure_page() {
 /**
  * Libri di un tema, in ordine.
  *
- * @param array $args tema (slug), livello, max.
+ * @param array $args tema (slug), max.
  * @return WP_Post[]
  */
 function gl_libri_query( $args ) {
@@ -562,9 +537,6 @@ function gl_libri_query( $args ) {
 	);
 	if ( ! empty( $args['tema'] ) ) {
 		$q['tax_query'] = array( array( 'taxonomy' => 'gl_tema_libro', 'field' => 'slug', 'terms' => array_map( 'trim', explode( ',', $args['tema'] ) ) ) ); // phpcs:ignore
-	}
-	if ( ! empty( $args['livello'] ) ) {
-		$q['meta_query'] = array( array( 'key' => '_gl_livello', 'value' => sanitize_key( $args['livello'] ) ) ); // phpcs:ignore
 	}
 	return get_posts( $q );
 }
@@ -613,8 +585,7 @@ function gl_libri_cover_html( $p ) {
  * @return string
  */
 function gl_libri_card( $p, $n, $tag = 'h3', $over = array() ) {
-	$liv    = ! empty( $over['livello'] ) ? (string) $over['livello'] : (string) get_post_meta( $p->ID, '_gl_livello', true );
-	$liv    = $liv ? $liv : 'base';
+
 	$asin   = (string) get_post_meta( $p->ID, '_gl_asin', true );
 	$autore = ! empty( $over['autore'] ) ? (string) $over['autore'] : (string) get_post_meta( $p->ID, '_gl_autore', true );
 	$titolo = ! empty( $over['titolo'] ) ? (string) $over['titolo'] : get_the_title( $p );
@@ -623,9 +594,8 @@ function gl_libri_card( $p, $n, $tag = 'h3', $over = array() ) {
 	$link   = $asin ? gl_amazon_link( $asin ) : (string) get_post_meta( $p->ID, '_gl_amazon_url', true );
 	$cover  = gl_libri_cover_html( $p );
 	$meta   = implode( ' · ', array_filter( array( $autore, $anno ) ) );
-	$labels = gl_libri_livelli();
 
-	$h  = '<div class="book livello-' . esc_attr( $liv ) . '">';
+	$h  = '<div class="book">';
 	$h .= '<div class="cover">' . $cover . '</div>';
 	$h .= '<div class="body">';
 	if ( $n > 0 ) {
@@ -649,11 +619,9 @@ function gl_libri_card( $p, $n, $tag = 'h3', $over = array() ) {
 	} elseif ( has_excerpt( $p ) ) {
 		$h .= '<p class="txt">' . esc_html( get_the_excerpt( $p ) ) . '</p>';
 	}
-	$h .= '<p class="tags"><span class="tag-navy">' . esc_html( sprintf( __( 'Livello: %s', 'giannilabbate-core' ), strtolower( $labels[ $liv ] ?? $liv ) ) ) . '</span>';
 	if ( $per ) {
-		$h .= ' <span class="tag-coral">' . esc_html( sprintf( __( 'Per: %s', 'giannilabbate-core' ), $per ) ) . '</span>';
+		$h .= '<p class="tags"><span class="tag-coral">' . esc_html( sprintf( __( 'Per: %s', 'giannilabbate-core' ), $per ) ) . '</span></p>';
 	}
-	$h .= '</p>';
 	if ( $link ) {
 		$h .= '<div class="wp-block-buttons"><div class="wp-block-button is-style-ink"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $link ) . '" rel="sponsored nofollow noopener" target="_blank">' . esc_html__( 'Vedi su Amazon', 'giannilabbate-core' ) . '</a></div></div>';
 		$h .= '<p class="aff">' . esc_html__( 'Link affiliato', 'giannilabbate-core' ) . '</p>';
@@ -673,13 +641,13 @@ function gl_libri_disclosure() {
 }
 
 /**
- * [gl_libri tema="growth-hacking" livello="base" max="5"] — lista dei migliori libri di un tema, da usare negli articoli.
+ * [gl_libri tema="growth-hacking" max="5"] — lista dei migliori libri di un tema, da usare negli articoli.
  *
  * @param array $atts Attributi.
  * @return string
  */
 function gl_libri_shortcode( $atts ) {
-	$a     = shortcode_atts( array( 'tema' => '', 'livello' => '', 'max' => 10 ), $atts, 'gl_libri' );
+	$a     = shortcode_atts( array( 'tema' => '', 'max' => 10 ), $atts, 'gl_libri' );
 	$books = gl_libri_query( $a );
 	if ( ! $books ) {
 		return '';
@@ -755,19 +723,6 @@ function gl_libri_nav( $current = '' ) {
 	return $h . '</nav>';
 }
 
-/**
- * Filtro per livello (funziona con lo script del tema).
- *
- * @return string
- */
-function gl_libri_filtro_livello() {
-	$h  = '<div class="pills" role="group" aria-label="' . esc_attr__( 'Filtra per livello', 'giannilabbate-core' ) . '"><span class="pills-label">' . esc_html__( 'Livello', 'giannilabbate-core' ) . '</span>';
-	$h .= '<button class="pill" type="button" data-libri-livello="tutti" aria-pressed="true">' . esc_html__( 'Tutti', 'giannilabbate-core' ) . '</button>';
-	foreach ( gl_libri_livelli() as $k => $label ) {
-		$h .= '<button class="pill" type="button" data-libri-livello="' . esc_attr( $k ) . '" aria-pressed="false">' . esc_html( $label ) . '</button>';
-	}
-	return $h . '</div>';
-}
 
 /**
  * Articoli delle categorie dei libri, opzionalmente solo quelli di una categoria-tema con lo stesso slug.
@@ -805,7 +760,7 @@ function gl_libri_articoli_html( $posts, $title ) {
 	if ( ! $posts ) {
 		return '';
 	}
-	$h = '<section class="libri-articoli"><h2 class="wp-block-heading d3">' . esc_html( $title ) . '</h2><div class="post-grid">';
+	$h = '<section class="libri-articoli"><h2 class="wp-block-heading d3">' . esc_html( $title ) . '</h2><div class="libri-art-grid">';
 	foreach ( $posts as $p ) {
 		$h .= '<div class="wp-block-group post"><h3 class="wp-block-post-title"><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a></h3><div class="wp-block-post-date meta"><time datetime="' . esc_attr( get_the_date( 'c', $p ) ) . '">' . esc_html( get_the_date( '', $p ) ) . '</time></div></div>';
 	}
@@ -911,13 +866,13 @@ function gl_libri_tema_shortcode() {
 		$h .= '<p class="muted">' . esc_html( sprintf( __( '%1$d libri scelti da Gianni L\'Abbate · aggiornato a %2$s', 'giannilabbate-core' ), count( $books ), date_i18n( 'F Y', $last ) ) ) . '</p>';
 	}
 	$h .= '</div>';
-	$h .= '<div class="libri-filtri">' . gl_libri_nav( $t->slug ) . ( $books ? gl_libri_filtro_livello() : '' ) . '</div>';
+	$h .= '<div class="libri-filtri">' . gl_libri_nav( $t->slug ) .  '</div>';
 	if ( $books ) {
 		$h .= '<section class="libri-tema" data-tema="' . esc_attr( $t->slug ) . '"><div class="libri-grid">';
 		foreach ( $books as $i => $b ) {
 			$h .= gl_libri_card( $b, $i + 1, 'h2' );
 		}
-		$h .= '</div><p class="libri-vuoto muted" hidden>' . esc_html__( 'Nessun libro di questo livello, per ora.', 'giannilabbate-core' ) . '</p></section>';
+		$h .= '</div></section>';
 	} else {
 		$h .= '<p class="muted">' . esc_html__( 'Stiamo scegliendo i libri di questo tema.', 'giannilabbate-core' ) . '</p>';
 	}

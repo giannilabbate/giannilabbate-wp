@@ -3,7 +3,7 @@
  * Title: Pagina Libri
  * Slug: giannilabbate/pagina-libri
  * Categories: giannilabbate
- * Description: Liste automatiche dei libri (Libri → Aggiungi da Amazon), divise per tema, con filtri per tema e livello.
+ * Description: Tutti i temi dei libri e gli ultimi libri aggiunti (Libri → Aggiungi da Amazon).
  * Inserter: no
  */
 ?>
@@ -12,7 +12,7 @@
 <h1 class="wp-block-heading d1">Libri</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"lead mt-m"} -->
-<p class="lead mt-m">I libri che consiglio su digital marketing, growth hacking, intelligenza artificiale, content design e advertising. Divisi per tema e per livello, da chi inizia a chi vuole andare a fondo.</p>
+<p class="lead mt-m">I libri che consiglio su digital marketing, growth hacking, intelligenza artificiale, content design e advertising. Scegli un tema e trovi la lista completa, con il perché di ogni libro.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

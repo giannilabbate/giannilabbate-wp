@@ -550,10 +550,10 @@ def book(i, t, a, l, f, c, x, url):
     return G(
         G(P('[Copertina]'), cls='cover')
         + G(P(f'{i:02d}', 'idx') + H(t, 2) + P(a, 'muted') + P(x, 'txt')
-            + P(f'<span class="tag-navy">Livello: {l}</span> <span class="tag-coral">Per: {f}</span>', 'tags')
-            + BTNS(('Vedi su Amazon', url, 'ink')) + P('Link affiliato', 'aff'),
+            + P(f'<span class="tag-coral">Per: {f}</span>', 'tags')
+            + BTNS(('Vedi su Amazon', url, 'coral')) + P('Link affiliato', 'aff'),
             cls='body'),
-        cls=f'book livello-{l}')
+        cls='book')
 
 filtro = HTML('<div class="pills" data-filtro-livello role="group" aria-label="Filtra per livello"><span style="font-weight:600;align-self:center;margin-right:6px">Livello</span>'
               '<button class="pill" type="button" data-livello="tutti" aria-pressed="true">Tutti</button>'
@@ -564,12 +564,11 @@ manca = G(G(P('Manca un libro?', 'h4') + P('Suggeriscimelo: se lo leggo e merita
           + BTNS(('Scrivimi', page('lavora-con-me') + '#contatto', 'ink')), cls='band band-coral')
 
 pattern('scheda-libro', 'Scheda libro', book(1, 'Titolo del libro', 'Autore · Anno', 'base', 'chi è il lettore ideale', '#2C3587', 'Perché lo consiglio, in due righe.', 'https://amzn.to/'),
-        desc='Copertina, titolo, autore, livello e link Amazon. Cambia la classe livello-base / livello-intermedio / livello-avanzato per il filtro.')
-pattern('filtro-libri', 'Filtro libri per livello', filtro)
+        desc='Copertina, titolo, autore e link Amazon. Negli articoli è più semplice incollare il link Amazon su una riga.')
 pattern('manca-un-libro', 'Box "Manca un libro?"', manca)
 pattern('libri-digital-marketing', 'Articolo: 10 libri di Digital Marketing',
         P('Il digital marketing cambia in fretta: ogni piattaforma nuova sposta le regole. Questa lista unisce manuali operativi e libri che aiutano a pensare, perché lo strumento cambia ma il metodo resta.')
-        + filtro + ''.join(book(i + 1, *b) for i, b in enumerate(BOOKS)) + manca,
+        + ''.join(book(i + 1, *b) for i, b in enumerate(BOOKS)) + manca,
         desc='Contenuto completo dell’articolo sui libri, da incollare nel post esistente.')
 
 # ---------------------------------------------------------------- 404 e breadcrumb
@@ -589,11 +588,11 @@ pattern('pagina-blog-testa', 'Testata del blog', G(
     + G(PAT('filtro-formati') + PAT('filtro-temi'), cls='mt-l filtri'), cls='wrap page-head'), inserter=False)
 
 pattern('pagina-libri', 'Pagina Libri', G(
-    H('Libri', 1, 'd1') + P('I libri che consiglio su digital marketing, growth hacking, intelligenza artificiale, content design e advertising. Divisi per tema e per livello, da chi inizia a chi vuole andare a fondo.', 'lead mt-m'),
+    H('Libri', 1, 'd1') + P('I libri che consiglio su digital marketing, growth hacking, intelligenza artificiale, content design e advertising. Scegli un tema e trovi la lista completa, con il perché di ogni libro.', 'lead mt-m'),
     cls='wrap page-head')
     + G('<!-- wp:shortcode -->\n[gl_libri_pagina]\n<!-- /wp:shortcode -->\n', cls='wrap block')
     + G(manca, cls='wrap block'), inserter=False,
-    desc='Liste automatiche dei libri (Libri → Aggiungi da Amazon), divise per tema, con filtri per tema e livello.')
+    desc='Tutti i temi dei libri e gli ultimi libri aggiunti (Libri → Aggiungi da Amazon).')
 
 # ---------------------------------------------------------------- templates
 HEADER = '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->\n'
@@ -682,16 +681,13 @@ single = (HEADER + HTML('<div class="progress" aria-hidden="true"><i></i></div>'
           + FOOTER)
 write('templates/single.html', single)
 
-pattern('articolo-libri-filtro', 'Filtro livelli (articolo libri)',
-        '<!-- wp:shortcode -->\n[gl_libri_filtro]\n<!-- /wp:shortcode -->\n', inserter=False)
 pattern('articolo-libri-correlati', 'Altri articoli sui libri',
         G('<!-- wp:shortcode -->\n[gl_libri_correlati]\n<!-- /wp:shortcode -->\n', cls='wrap block', tag='section'), inserter=False)
 
 single_libri = (HEADER + HTML('<div class="progress" aria-hidden="true"><i></i></div>')
           + main(
               art_head('breadcrumb-libri')
-              + G(G(PAT('articolo-libri-filtro')
-                    + '<!-- wp:post-featured-image {"className":"art-cover"} /-->\n'
+              + G(G('<!-- wp:post-featured-image {"className":"art-cover"} /-->\n'
                     '<!-- wp:post-content {"className":"entry-content entry-libri","layout":{"type":"default"}} /-->\n'
                     + G(PAT('manca-un-libro'), cls='mt-l') + art_after, cls='art-main')
                   + G(G(toc('I libri') + PAT('newsletter-sidebar'), cls='art-side-in'), cls='art-side', tag='aside'),

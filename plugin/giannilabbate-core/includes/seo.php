@@ -52,7 +52,7 @@ function gl_core_description() {
 	if ( is_tax( 'gl_tema_libro' ) ) {
 		$t = get_queried_object();
 		$d = term_description();
-		return gl_core_clip( $d ? $d : sprintf( 'I migliori libri di %s scelti da Gianni L\'Abbate, divisi per livello: dai fondamentali per chi inizia ai testi per chi vuole andare a fondo.', $t->name ) );
+		return gl_core_clip( $d ? $d : sprintf( 'I migliori libri di %s scelti da Gianni L\'Abbate, con il perché di ogni lettura.', $t->name ) );
 	}
 	if ( is_category() || is_tag() || is_tax() ) {
 		$d = term_description();
