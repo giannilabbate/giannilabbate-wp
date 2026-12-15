@@ -3,7 +3,7 @@ Theme Name: Gianni L'Abbate
 Theme URI: https://www.giannilabbate.com/
 Author: Gianni L'Abbate
 Description: Tema a blocchi per giannilabbate.com. Growth, intelligenza artificiale e content design: blocchi colore indaco e corallo, bordi spessi, titoli Bricolage Grotesque.
-Version: 1.7.0
+Version: 1.8.0
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -272,15 +272,29 @@ body.admin-bar .wp-site-blocks > header.wp-block-template-part{top:32px}
 .toc:not(:has(li)){display:none}
 
 /* Scheda libro (pattern) */
-.book{border:2px solid var(--line);border-radius:var(--r-md);padding:28px;display:flex;flex-wrap:wrap;gap:28px;font-size:16px;line-height:1.55}
+.book{border:2px solid var(--line);border-radius:var(--r-md);padding:28px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px;font-size:16px;line-height:1.55}
 .book[hidden]{display:none!important}
-.book .cover{flex:0 0 112px;aspect-ratio:2/3;border-radius:6px;display:flex;align-items:flex-end;padding:10px;font-size:11px;color:#FFFFFF;background:var(--navy);margin:0;overflow:hidden}
-.book .cover img{width:100%;height:100%;object-fit:cover}
-.book .cover:has(img){padding:0}
-.book .body{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px}
-.book .idx{font-family:var(--display);font-size:40px;font-weight:800;line-height:1;color:var(--navy-ink)}
-.book h2,.book h3{font-size:30px!important;margin:0!important;letter-spacing:-.02em}
+/* Copertina: proporzioni di un libro (2:3), con ombra e dorso */
+.book .cover{position:relative;flex:0 0 140px;width:140px;height:auto;aspect-ratio:2/3;align-self:flex-start;border-radius:4px 8px 8px 4px;overflow:hidden;margin:0;padding:0;background:linear-gradient(160deg,var(--navy),#1B2160);color:#FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 24px rgba(13,13,18,.28),0 2px 6px rgba(13,13,18,.18)}
+.book .cover::after{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.12) 60%,transparent)}
+.book .cover img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.book .cover p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 12px 14px 18px;margin:0!important;font-family:var(--display);font-weight:700;font-size:14px;line-height:1.2;letter-spacing:-.01em;overflow:hidden}
+.book .body{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.book .body > p,.book .body > div{margin:0!important}
+.book .idx{font-family:var(--display);font-size:32px;font-weight:800;line-height:1;color:var(--navy-ink)}
+.book h2,.book h3{font-size:30px!important;line-height:1.15;margin:0!important;letter-spacing:-.02em}
+.book .muted{font-size:15px}
 .book .txt{font-size:17px;line-height:1.6;max-width:62ch}
+.book .txt p{margin:0 0 .6em}
+.book .txt p:last-child{margin-bottom:0}
+.book .tags{display:flex;flex-wrap:wrap;gap:6px}
+.book .wp-block-buttons{margin-top:6px}
+/* Pulsante Amazon colorato */
+.book .wp-block-button .wp-block-button__link{background:var(--coral);color:#111111;border:2px solid var(--coral);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.book .wp-block-button .wp-block-button__link::after{content:"\2197";font-size:1.05em;line-height:1}
+.book .wp-block-button .wp-block-button__link:hover{background:#FF6A71;border-color:#FF6A71}
+.book .aff{font-size:12px;color:var(--muted);margin-top:-4px!important}
+@media (max-width:560px){.book{padding:20px;gap:18px}.book .cover{flex-basis:110px;width:110px}.book h2,.book h3{font-size:24px!important}}
 .tags{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:600}
 .tag-navy{padding:6px 12px;border-radius:999px;background:var(--tint-navy);color:var(--navy-ink)}
 .tag-coral{padding:6px 12px;border-radius:999px;background:var(--tint-coral);color:var(--tint-coral-ink)}
@@ -445,7 +459,7 @@ body.admin-bar .wp-site-blocks > header.wp-block-template-part{top:32px}
 /* Articoli sui libri */
 .libri-filtro-art{margin-bottom:28px}
 .entry-libri .book{margin:28px 0}
-.entry-libri .book h2{font-size:clamp(24px,2.4vw,30px);margin:4px 0 6px!important}
+.entry-libri .book h2{font-size:clamp(24px,2.4vw,30px)!important}
 .libri-correlati{display:flex;flex-direction:column;gap:24px}
 
 /* ---------- Chi sono: la storia ---------- */

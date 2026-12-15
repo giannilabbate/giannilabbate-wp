@@ -67,6 +67,7 @@ function gl_core_sanitize_settings( $in ) {
 		'amazon_rewrite'     => empty( $in['amazon_rewrite'] ) ? 0 : 1,
 		'amazon_disclosure'  => sanitize_text_field( $in['amazon_disclosure'] ?? '' ),
 		'classic_editor'     => empty( $in['classic_editor'] ) ? 0 : 1,
+		'hide_author_boxes'  => empty( $in['hide_author_boxes'] ) ? 0 : 1,
 		'amazon_api_id'      => sanitize_text_field( $in['amazon_api_id'] ?? '' ),
 		'amazon_api_secret'  => isset( $in['amazon_api_secret'] ) && '' !== trim( $in['amazon_api_secret'] ) ? sanitize_text_field( $in['amazon_api_secret'] ) : ( empty( $in['amazon_api_secret_clear'] ) ? $prev['amazon_api_secret'] : '' ),
 		'libri_cats'         => implode( ', ', array_filter( array_map( 'sanitize_title', explode( ',', (string) ( $in['libri_cats'] ?? '' ) ) ) ) ),
@@ -170,6 +171,7 @@ function gl_core_render_settings() {
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Editor', 'giannilabbate-core' ); ?></th>
 				<td><label><input type="checkbox" name="gl_core[classic_editor]" value="1" <?php checked( $s['classic_editor'] ); ?>> <?php esc_html_e( 'Scrivi gli articoli con l\'editor classico (con il pulsante "Aggiungi libro")', 'giannilabbate-core' ); ?></label>
+				<p><label><input type="checkbox" name="gl_core[hide_author_boxes]" value="1" <?php checked( $s['hide_author_boxes'] ); ?>> <?php esc_html_e( 'Togli dagli articoli i box autore aggiunti da altri plugin', 'giannilabbate-core' ); ?></label></p>
 				<p class="description"><?php esc_html_e( 'Gli articoli delle categorie dei libri usano in automatico il layout "Articolo sui libri"; tutti gli altri il layout guida/articolo.', 'giannilabbate-core' ); ?></p></td>
 			</tr>
 		</table>

@@ -77,3 +77,9 @@ Nell'editor, accanto ad "Aggiungi media", c'è **Aggiungi libro**: incolla il li
 ```
 
 Sul sito diventa la scheda numerata con copertina, autore, livello e pulsante Amazon con il tuo ID. Quando salvi l'articolo, i libri nuovi entrano anche nella sezione Libri (tema preso dalle categorie dell'articolo, altrimenti Digital Marketing).
+
+### Il modo più semplice (dalla 1.5.0)
+
+Incolla il link Amazon del libro **da solo su una riga** dell'articolo (come si fa con un video di YouTube): sul sito, e anche nell'anteprima dell'editor in modalità Visuale, diventa la scheda numerata. Il commento lo scrivi come un normale paragrafo sotto. Livello e "per chi è" si prendono dalla scheda del libro in Libri; se vuoi cambiarli solo per quell'articolo usa il pulsante "Aggiungi libro".
+
+Box autore di altri plugin (es. "Member since… / Edit my profile") vengono tolti dagli articoli: resta solo quello del tema. Si può disattivare in Impostazioni → Articoli.

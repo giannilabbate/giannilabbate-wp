@@ -57,7 +57,7 @@ function gl_libro_reset_counter( $content ) {
 	$GLOBALS['gl_libro_n'] = 0;
 	return $content;
 }
-add_filter( 'the_content', 'gl_libro_reset_counter', 9 );
+add_filter( 'the_content', 'gl_libro_reset_counter', 1 );
 
 /**
  * Trova il libro della sezione Libri a cui si riferisce uno shortcode.
@@ -150,10 +150,15 @@ function gl_libro_sync_on_save( $post_id, $post ) {
 	if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) || 'trash' === $post->post_status ) {
 		return;
 	}
-	if ( false === strpos( $post->post_content, '[libro' ) ) {
-		return;
+	$m = array();
+	if ( false !== strpos( $post->post_content, '[libro' ) ) {
+		preg_match_all( '/' . get_shortcode_regex( array( 'libro' ) ) . '/s', $post->post_content, $m, PREG_SET_ORDER );
 	}
-	if ( ! preg_match_all( '/' . get_shortcode_regex( array( 'libro' ) ) . '/s', $post->post_content, $m, PREG_SET_ORDER ) ) {
+	// Link Amazon incollati da soli su una riga: diventano schede libro.
+	foreach ( gl_libro_standalone_links( $post->post_content ) as $url ) {
+		$m[] = array( '', '', 'libro', ' link="' . str_replace( '"', '', $url ) . '"', '', '' );
+	}
+	if ( ! $m ) {
 		return;
 	}
 	$map = (array) get_post_meta( $post_id, '_gl_libro_asins', true );
@@ -300,7 +305,7 @@ function gl_libro_dialog() {
 	<dialog id="gl-libro-dialog" style="max-width:560px;width:94vw;border:0;border-radius:8px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.3)">
 		<form method="dialog" style="padding:20px 24px;display:flex;flex-direction:column;gap:14px">
 			<h2 style="margin:0"><?php esc_html_e( 'Aggiungi un libro all\'articolo', 'giannilabbate-core' ); ?></h2>
-			<p style="margin:0;color:#50575e"><?php esc_html_e( 'Incolla il link Amazon: nell\'articolo compare la scheda con copertina, autore e pulsante con il tuo link di affiliazione. Il libro entra anche nella sezione Libri.', 'giannilabbate-core' ); ?></p>
+			<p style="margin:0;color:#50575e"><?php esc_html_e( 'Scorciatoia: puoi anche incollare il link Amazon direttamente nel testo, da solo su una riga, e diventa la scheda. Qui puoi in più scegliere livello, per chi è e il tuo commento.', 'giannilabbate-core' ); ?></p>
 			<label><strong><?php esc_html_e( 'Link Amazon', 'giannilabbate-core' ); ?></strong><br><input type="url" id="gl-l-link" class="widefat" placeholder="https://www.amazon.it/dp/… o https://amzn.eu/d/…"></label>
 			<?php if ( $books ) : ?>
 				<label><strong><?php esc_html_e( 'oppure scegli un libro già presente', 'giannilabbate-core' ); ?></strong><br>
@@ -341,6 +346,11 @@ function gl_libro_dialog() {
 		$( 'gl-l-ok' ).addEventListener( 'click', function ( e ) {
 			var link = q( $( 'gl-l-link' ).value ), id = $( 'gl-l-id' ) ? $( 'gl-l-id' ).value : '';
 			if ( ! link && ! id ) { e.preventDefault(); $( 'gl-l-err' ).hidden = false; return; }
+			// Solo il link, livello base e niente note: basta il link su una riga (diventa la scheda da solo).
+			if ( link && ! id && 'base' === $( 'gl-l-liv' ).value && ! $( 'gl-l-per' ).value.trim() && ! $( 'gl-l-txt' ).value.trim() ) {
+				window.send_to_editor( '\n\n' + link + '\n\n' );
+				return;
+			}
 			var sc = '[libro ' + ( id ? 'id="' + id + '"' : 'link="' + link + '"' ) + ' livello="' + $( 'gl-l-liv' ).value + '"';
 			if ( $( 'gl-l-per' ).value.trim() ) { sc += ' per="' + q( $( 'gl-l-per' ).value ) + '"'; }
 			sc += ']' + $( 'gl-l-txt' ).value.replace( /\[/g, '(' ).replace( /\]/g, ')' ).trim() + '[/libro]';
@@ -352,3 +362,147 @@ function gl_libro_dialog() {
 }
 add_action( 'admin_footer-post.php', 'gl_libro_dialog' );
 add_action( 'admin_footer-post-new.php', 'gl_libro_dialog' );
+
+
+/* ---------- Il modo più semplice: incolla il link Amazon su una riga da solo ---------- */
+
+/**
+ * Link Amazon scritti da soli su una riga (come per incorporare un video di YouTube).
+ *
+ * @param string $content Contenuto.
+ * @return string[]
+ */
+function gl_libro_standalone_links( $content ) {
+	$out = array();
+	if ( preg_match_all( '#^\s*(?:<p>)?\s*(https?://[^\s<>"]+)\s*(?:</p>)?\s*$#mi', (string) $content, $mm ) ) {
+		foreach ( $mm[1] as $url ) {
+			$host = wp_parse_url( $url, PHP_URL_HOST );
+			if ( $host && gl_amazon_is_host( $host ) ) {
+				$out[] = $url;
+			}
+		}
+	}
+	return array_values( array_unique( $out ) );
+}
+
+/**
+ * Incorporamento: un link Amazon da solo su una riga diventa la scheda del libro.
+ * Funziona anche nell'anteprima dell'editor classico (modalità Visuale).
+ *
+ * @param array  $matches Corrispondenze.
+ * @param array  $attr    Attributi.
+ * @param string $url     Link.
+ * @return string
+ */
+function gl_libro_embed( $matches, $attr, $url ) {
+	$post_id = (int) get_the_ID();
+	if ( ! $post_id && isset( $_POST['post_ID'] ) ) { // phpcs:ignore -- anteprima nell'editor.
+		$post_id = absint( $_POST['post_ID'] ); // phpcs:ignore
+	}
+	$GLOBALS['gl_libro_n'] = (int) ( $GLOBALS['gl_libro_n'] ?? 0 ) + 1;
+	$book = gl_libro_find( array( 'link' => $url ), $post_id );
+	if ( ! $book && is_admin() ) {
+		$asin = gl_amazon_asin( $url );
+		$book = $asin ? gl_libro_find( array( 'asin' => $asin ) ) : null;
+	}
+	if ( $book ) {
+		return gl_libri_card( $book, (int) $GLOBALS['gl_libro_n'], 'h2' );
+	}
+	$GLOBALS['gl_libro_n']--;
+	return gl_libro_shortcode( array( 'link' => $url ) );
+}
+
+/**
+ * Registra l'incorporamento dei link Amazon.
+ */
+function gl_libro_register_embed() {
+	wp_embed_register_handler(
+		'gl_amazon_libro',
+		'#^https?://(?:www\.)?(?:amazon\.[a-z.]{2,6}(?:/\S*)?/(?:dp|gp/product)/[A-Z0-9]{10}\S*|amzn\.(?:eu|to)/\S+|a\.co/\S+)$#i',
+		'gl_libro_embed'
+	);
+}
+add_action( 'init', 'gl_libro_register_embed' );
+
+/* ---------- Box autore di altri plugin: tolto dagli articoli (c'è già quello del tema) ---------- */
+
+/**
+ * Toglie dal testo degli articoli i box autore aggiunti da altri plugin
+ * (riconosciuti da avatar + classi "author/bio/about" o dalla scritta "Member since").
+ *
+ * @param string $content Contenuto.
+ * @return string
+ */
+function gl_articoli_remove_foreign_author_box( $content ) {
+	if ( ! is_singular( 'post' ) || ! gl_core_settings()['hide_author_boxes'] ) {
+		return $content;
+	}
+	$has_avatar = false !== stripos( $content, 'avatar' );
+	$has_member = false !== stripos( $content, 'Member since' ) || false !== stripos( $content, 'Membro dal' ) || false !== stripos( $content, 'Edit my profile' );
+	if ( ! $has_avatar && ! $has_member ) {
+		return $content;
+	}
+	if ( ! class_exists( 'DOMDocument' ) ) {
+		return $content;
+	}
+	$doc  = new DOMDocument();
+	$prev = libxml_use_internal_errors( true );
+	$ok   = $doc->loadHTML( '<?xml encoding="utf-8"?><div id="gl-root">' . $content . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+	libxml_clear_errors();
+	libxml_use_internal_errors( $prev );
+	if ( ! $ok ) {
+		return $content;
+	}
+	$xp      = new DOMXPath( $doc );
+	$removed = false;
+	foreach ( $xp->query( '//*[@id="gl-root"]//*[self::div or self::section or self::aside or self::figure]' ) as $el ) {
+		// Salta i nodi già tolti insieme a un box più esterno.
+		$attached = false;
+		for ( $up = $el->parentNode; $up; $up = $up->parentNode ) {
+			if ( $up instanceof DOMElement && 'gl-root' === $up->getAttribute( 'id' ) ) {
+				$attached = true;
+				break;
+			}
+		}
+		if ( ! $attached ) {
+			continue;
+		}
+		$cls  = strtolower( (string) $el->getAttribute( 'class' ) . ' ' . $el->getAttribute( 'id' ) );
+		$text = $el->textContent;
+		if ( false !== strpos( $cls, 'book' ) ) {
+			continue; // Le schede libro restano.
+		}
+		$authorish = (bool) preg_match( '/author|autore|bio|about|profile|saboxplugin|ppma|abh_|molongui|m-a-box|wp-about|starbox|ppress/', $cls );
+		$avatar    = $xp->query( './/img[contains(@class,"avatar")]', $el )->length > 0;
+		$member    = (bool) preg_match( '/Member since|Membro dal|Edit my profile|Modifica il mio profilo/i', $text );
+		if ( ( $authorish && ( $avatar || $member ) ) || ( $avatar && $member ) ) {
+			// Risale al contenitore più esterno che contiene solo il box.
+			$node = $el;
+			while ( $node->parentNode instanceof DOMElement && 'gl-root' !== $node->parentNode->getAttribute( 'id' ) && 1 === $node->parentNode->childNodes->length ) {
+				$node = $node->parentNode;
+			}
+			$node->parentNode->removeChild( $node );
+			$removed = true;
+		}
+	}
+	if ( ! $removed ) {
+		return $content;
+	}
+	$root = $doc->getElementById( 'gl-root' );
+	$html = '';
+	foreach ( $root->childNodes as $child ) {
+		$html .= $doc->saveHTML( $child );
+	}
+	return $html;
+}
+add_filter(
+	'the_content',
+	function ( $content ) {
+		try {
+			return gl_articoli_remove_foreign_author_box( $content );
+		} catch ( Throwable $e ) {
+			return $content; // In caso di dubbio il contenuto resta com'è.
+		}
+	},
+	14
+);

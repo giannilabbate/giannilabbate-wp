@@ -130,6 +130,17 @@
     if (pre) pre.click();
   });
 
+  /* Copertine che non si caricano: al loro posto il titolo del libro */
+  $$('.book .cover img').forEach(function (img) {
+    function fallback() {
+      var p = document.createElement('p');
+      p.textContent = (img.getAttribute('alt') || '').replace(/^Copertina di /, '');
+      img.replaceWith(p);
+    }
+    if (img.complete && !img.naturalWidth) fallback();
+    else img.addEventListener('error', fallback, { once: true });
+  });
+
   /* Condividi: link dei social e "Copia link" */
   $$('[data-share]').forEach(function (box) {
     var url = encodeURIComponent(location.href.split('#')[0]);
