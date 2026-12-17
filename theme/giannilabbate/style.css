@@ -3,7 +3,7 @@ Theme Name: Gianni L'Abbate
 Theme URI: https://www.giannilabbate.com/
 Author: Gianni L'Abbate
 Description: Tema a blocchi per giannilabbate.com. Growth, intelligenza artificiale e content design: blocchi colore indaco e corallo, bordi spessi, titoli Bricolage Grotesque.
-Version: 1.9.0
+Version: 2.0.0
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -468,6 +468,34 @@ body.admin-bar .wp-site-blocks > header.wp-block-template-part{top:32px}
 .entry-libri .book{margin:28px 0}
 .entry-libri .book h2{font-size:clamp(24px,2.4vw,30px)!important}
 .libri-correlati{display:flex;flex-direction:column;gap:24px}
+
+/* ---------- Progetti web (pagina nascosta) ---------- */
+.progetti{display:flex;flex-direction:column;gap:64px}
+.progetti-sez{display:flex;flex-direction:column;gap:24px;scroll-margin-top:96px}
+.progetti-sez[hidden]{display:none!important}
+.progetti-head{display:flex;flex-direction:column;gap:8px;max-width:760px}
+.progetti-head .lead{margin:0}
+.progetti-grid{display:grid;gap:40px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.progetto{display:flex;flex-direction:column;gap:18px;min-width:0}
+.progetto-txt{display:flex;flex-direction:column;gap:6px}
+.progetto-txt h3{margin:0;font-size:22px;letter-spacing:-.015em;overflow-wrap:anywhere}
+.progetto-txt p{margin:0}
+.progetto-link{font-weight:700}
+/* Mockup: finestra del browser con telefono in primo piano */
+.mockup{position:relative;display:block;padding:0 28px 28px 0;text-decoration:none;color:inherit}
+.mk-browser{display:block;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 18px 40px rgba(13,13,18,.16);transition:transform .25s ease}
+.mk-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:var(--surface);border-bottom:2px solid var(--line)}
+.mk-bar i{width:9px;height:9px;border-radius:50%;background:var(--hair);flex:none}
+.mk-bar i:first-child{background:var(--coral)}
+.mk-bar b{flex:1;min-width:0;margin-left:8px;font:500 12px/1 var(--body,Inter,system-ui,sans-serif);color:var(--muted);background:var(--bg);border-radius:999px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-browser .mk-screen{display:block;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,var(--tint-navy),var(--surface))}
+.mk-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.mk-phone{position:absolute;right:0;bottom:0;width:27%;min-width:84px;max-width:128px;padding:5px;border-radius:20px;background:#111111;box-shadow:0 14px 30px rgba(13,13,18,.3);transition:transform .25s ease}
+.mk-phone .mk-screen{display:block;aspect-ratio:390/844;border-radius:15px;overflow:hidden;background:linear-gradient(160deg,var(--navy),#1B2160)}
+.mockup:hover .mk-browser{transform:translateY(-4px)}
+.mockup:hover .mk-phone{transform:translateY(-8px) rotate(-1.5deg)}
+.mockup:focus-visible{outline:3px solid var(--coral);outline-offset:6px;border-radius:14px}
+@media (prefers-reduced-motion:reduce){.mk-browser,.mk-phone{transition:none}}
 
 /* ---------- Chi sono: la storia ---------- */
 .storia{display:flex;flex-direction:column}

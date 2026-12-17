@@ -1005,7 +1005,7 @@ add_filter( 'query_loop_block_query_vars', 'gl_libri_exclude_blocks', 10, 2 );
  * @return string
  */
 function gl_libri_render_shortcode_block( $content ) {
-	if ( false === strpos( $content, '[gl_libri' ) ) {
+	if ( false === strpos( $content, '[gl_' ) ) {
 		return $content;
 	}
 	return do_shortcode( shortcode_unautop( $content ) );

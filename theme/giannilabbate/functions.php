@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GIANNILABBATE_VERSION', '1.9.0' );
+define( 'GIANNILABBATE_VERSION', '2.0.0' );
 
 /**
  * Supporti del tema.
@@ -119,7 +119,7 @@ function giannilabbate_term_url( $taxonomy, $slug, $base ) {
  * Senza il plugin "Gianni L'Abbate Core" gli shortcode dei libri non mostrano testo grezzo.
  */
 function giannilabbate_fallback_shortcodes() {
-	foreach ( array( 'gl_libri', 'gl_libri_pagina', 'gl_libri_tema' ) as $tag ) {
+	foreach ( array( 'gl_libri', 'gl_libri_pagina', 'gl_libri_tema', 'gl_progetti' ) as $tag ) {
 		if ( ! shortcode_exists( $tag ) ) {
 			add_shortcode( $tag, 'giannilabbate_missing_plugin_notice' );
 		}
@@ -211,7 +211,7 @@ add_filter( 'the_content', 'giannilabbate_affiliate_rel', 20 );
  * @return string
  */
 function giannilabbate_render_libri_shortcode( $content ) {
-	if ( false === strpos( $content, '[gl_libri' ) ) {
+	if ( false === strpos( $content, '[gl_' ) ) {
 		return $content;
 	}
 	return do_shortcode( shortcode_unautop( $content ) );

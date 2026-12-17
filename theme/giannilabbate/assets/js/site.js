@@ -146,6 +146,18 @@
     else img.addEventListener('error', fallback, { once: true });
   });
 
+  /* Progetti web: filtro per categoria */
+  $$('[data-progetti]').forEach(function (root) {
+    var btns = $$('button[data-cat]', root);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-cat');
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        $$('.progetti-sez', root).forEach(function (s) { s.hidden = !(v === 'tutti' || s.getAttribute('data-cat') === v); });
+      });
+    });
+  });
+
   /* Condividi: link dei social e "Copia link" */
   $$('[data-share]').forEach(function (box) {
     var url = encodeURIComponent(location.href.split('#')[0]);

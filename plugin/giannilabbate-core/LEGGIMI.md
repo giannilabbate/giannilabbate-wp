@@ -87,3 +87,10 @@ Box autore di altri plugin (es. "Member since… / Edit my profile") vengono tol
 ## Dalla 1.6.0
 
 Tolti i livelli di lettura (Base / Intermedio / Avanzato) da schede, filtri, finestra "Aggiungi libro" e pagine. Gli shortcode vecchi con `livello="…"` continuano a funzionare: il livello viene semplicemente ignorato.
+
+## Progetti web: pagina nascosta (dalla 1.7.0)
+
+- Pagina **/progetti/**: non compare nei menu, nelle sitemap (WordPress, Yoast, Rank Math) e nella ricerca, ed è `noindex, nofollow`. La vede solo chi ha il link.
+- Bacheca → **Progetti web**: un progetto per sito, con indirizzo, "cosa ho fatto", anno, breve descrizione (riassunto) e categoria. Ordine con Attributi → Ordine.
+- **Screenshot automatici**: desktop (1440×900) e telefono (390×844), generati dal servizio mShots di WordPress.com e salvati nella libreria media. La prima volta servono alcuni minuti; finché non sono pronti la pagina li carica direttamente da mShots. Per rifarli: apri il progetto → "Rifai gli screenshot". Per usare un'immagine tua: immagine in evidenza.
+- I 15 siti iniziali sono già caricati in 5 categorie (Ospitalità, Ristorazione e locali, Salute benessere e cura, Personal brand, Associazioni e non profit): le categorie si cambiano da Progetti web → Categorie.
