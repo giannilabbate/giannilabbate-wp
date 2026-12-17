@@ -3,7 +3,7 @@ Theme Name: Gianni L'Abbate
 Theme URI: https://www.giannilabbate.com/
 Author: Gianni L'Abbate
 Description: Tema a blocchi per giannilabbate.com. Growth, intelligenza artificiale e content design: blocchi colore indaco e corallo, bordi spessi, titoli Bricolage Grotesque.
-Version: 2.0.0
+Version: 2.0.1
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -496,6 +496,20 @@ body.admin-bar .wp-site-blocks > header.wp-block-template-part{top:32px}
 .mockup:hover .mk-phone{transform:translateY(-8px) rotate(-1.5deg)}
 .mockup:focus-visible{outline:3px solid var(--coral);outline-offset:6px;border-radius:14px}
 @media (prefers-reduced-motion:reduce){.mk-browser,.mk-phone{transition:none}}
+
+/* Invito a contattarmi (pagina Progetti web) */
+.cta-sito{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:40px}
+.cta-sito-head{max-width:760px}
+.cta-sito-head .d2{margin:8px 0 0;color:var(--on-navy);text-wrap:balance}
+.cta-sito-head .lead{color:var(--on-navy-muted);margin-bottom:0}
+.cta-steps > *{border-top-color:rgba(255,255,255,.35)}
+.cta-steps .num{color:var(--coral)}
+.cta-steps .h4{color:var(--on-navy);margin:0}
+.cta-steps p{margin:0}
+.cta-sito-azioni{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.cta-sito .copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--on-navy)}
+.cta-mail{font-weight:700}
+.cta-sito .copy-btn{background:transparent;color:var(--on-navy);border:2px solid currentColor;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 
 /* ---------- Chi sono: la storia ---------- */
 .storia{display:flex;flex-direction:column}

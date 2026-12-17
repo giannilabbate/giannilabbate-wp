@@ -620,11 +620,26 @@ pattern('pagina-libri-tema', 'Pagina di un tema dei libri', G(
     desc='Pagina indicizzabile /libri/<tema>/: titolo, introduzione (descrizione del tema), tutti i libri, articoli correlati.')
 write('templates/taxonomy-gl_tema_libro.html', HEADER + main(PAT('pagina-libri-tema') + PAT('newsletter')) + FOOTER)
 pattern('pagina-progetti', 'Pagina Progetti web', G(
-    P('Pagina riservata', 'eyebrow hl-coral') + H('Progetti web', 1, 'd1')
+    H('Progetti web', 1, 'd1')
     + P('Una selezione dei siti che ho realizzato, divisi per settore. Clicca su un progetto per aprire il sito.', 'lead mt-m'),
     cls='wrap page-head')
-    + G('<!-- wp:shortcode -->\n[gl_progetti]\n<!-- /wp:shortcode -->\n', cls='wrap block'), inserter=False,
-    desc='Elenco dei progetti web (Bacheca → Progetti web) con screenshot e filtro per categoria.')
+    + G('<!-- wp:shortcode -->\n[gl_progetti]\n<!-- /wp:shortcode -->\n', cls='wrap block')
+    + G(G(G(P('Il prossimo può essere il tuo', 'eyebrow on-navy-muted')
+              + H('Hai bisogno di un sito che lavori per te?', 2, 'd2')
+              + P('Che sia il primo sito della tua attività o il rifacimento di uno che non ti rappresenta più, partiamo da cosa deve ottenere: più prenotazioni, più richieste di contatto, più clienti che ti trovano e ti scelgono.', 'lead mt-m'),
+              cls='cta-sito-head')
+          + G(''.join(G(P(str(i + 1), 'num') + P(t, 'h4') + P(x, 'on-navy-muted'), tag='div') for i, (t, x) in enumerate(
+              [('Ascolto', 'Una prima chiacchierata per capire attività, clienti, obiettivi e tempi.'),
+               ('Progetto', 'Struttura, testi e grafica pensati per chi ti cerca, a partire dal telefono.'),
+               ('Online', 'Pubblicazione, misurazione dei risultati e un sito che puoi aggiornare da solo.'),
+               ('Crescita', 'Restiamo in contatto: guardiamo i numeri e miglioriamo quello che serve.')])),
+              cls='steps cta-steps')
+          + G(BTNS(('Raccontami il tuo progetto', page('lavora-con-me') + '#contatto', 'coral'))
+              + HTML('<div class="copy-row"><span class="cta-mail" style="user-select:all">me@giannilabbate.com</span><button class="copy-btn" type="button" data-copy="me@giannilabbate.com">Copia email</button></div>'),
+              cls='cta-sito-azioni'),
+          cls='band band-navy cta-sito'), cls='wrap block', tag='section', anchor='contattami'),
+    inserter=False,
+    desc='Elenco dei progetti web (Bacheca → Progetti web) con screenshot e filtro per categoria, più invito a contattarti.')
 write('templates/page-progetti.html', HEADER + main(PAT('pagina-progetti')) + FOOTER)
 write('templates/page-libri.html', HEADER + main(PAT('pagina-libri') + PAT('newsletter')) + FOOTER)
 

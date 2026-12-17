@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GIANNILABBATE_VERSION', '2.0.0' );
+define( 'GIANNILABBATE_VERSION', '2.0.1' );
 
 /**
  * Supporti del tema.
