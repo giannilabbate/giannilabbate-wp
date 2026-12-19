@@ -3,7 +3,7 @@
  * Plugin Name:       Gianni L'Abbate Core
  * Plugin URI:        https://www.giannilabbate.com/
  * Description:       Funzioni del sito giannilabbate.com: moduli newsletter e contatti, libri consigliati con link di affiliazione Amazon, formati del blog, configurazione guidata, redirect, SEO di base e pulizia. Pensato per il tema "Gianni L'Abbate".
- * Version:           1.7.0
+ * Version:           1.7.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Gianni L'Abbate
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GL_CORE_VERSION', '1.7.0' );
+define( 'GL_CORE_VERSION', '1.7.1' );
 define( 'GL_CORE_FILE', __FILE__ );
 define( 'GL_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -143,6 +143,7 @@ function gl_core_maybe_upgrade() {
 	gl_progetti_register();
 	gl_progetti_ensure_page();
 	gl_progetti_seed();
+	gl_progetti_fix_urls();
 	if ( ! wp_next_scheduled( 'gl_progetti_shots' ) ) {
 		wp_schedule_single_event( time() + 60, 'gl_progetti_shots' );
 	}

@@ -64,7 +64,7 @@ function gl_progetti_default() {
 		'Ospitalità'                  => array( 'violacharminghouse.it', 'donnamariapolignano.it', 'marianna25.it', 'verdelunapolignano.it', 'lamamonachile.com', 'poeticapolignano.it', '2errepolignano.com' ),
 		'Ristorazione e locali'       => array( 'lacasadelmojito.com', 'ruzcucinaconfidenziale.it' ),
 		'Salute, benessere e cura'    => array( 'studiomedicomontanaro.it', 'bijayogastudio.it', 'figarobarbiere.com' ),
-		'Personal brand'              => array( 'lucabarbarossa.com', 'modestoguglielmi.it' ),
+		'Personal brand'              => array( 'lucabarbarossa.it', 'modestoguglielmi.it' ),
 		'Associazioni e non profit'   => array( 'als-fattore2a.org' ),
 	);
 }
@@ -448,3 +448,31 @@ function gl_progetti_admin_notice() {
 	}
 }
 add_action( 'admin_notices', 'gl_progetti_admin_notice' );
+
+/**
+ * Correzioni agli indirizzi dei progetti già creati (una volta sola per correzione).
+ */
+function gl_progetti_fix_urls() {
+	$fix  = array( 'lucabarbarossa.com' => 'lucabarbarossa.it' );
+	$done = (array) get_option( 'gl_progetti_fixes', array() );
+	foreach ( $fix as $from => $to ) {
+		if ( in_array( $from, $done, true ) ) {
+			continue;
+		}
+		foreach ( get_posts( array( 'post_type' => 'gl_progetto', 'post_status' => 'any', 'numberposts' => -1 ) ) as $p ) {
+			$url = (string) get_post_meta( $p->ID, '_gl_url', true );
+			if ( false === stripos( $url, $from ) ) {
+				continue;
+			}
+			update_post_meta( $p->ID, '_gl_url', str_ireplace( $from, $to, $url ) );
+			if ( $from === $p->post_title ) {
+				wp_update_post( array( 'ID' => $p->ID, 'post_title' => $to ) );
+			}
+			delete_post_meta( $p->ID, '_gl_shot_desktop' );
+			delete_post_meta( $p->ID, '_gl_shot_mobile' );
+			delete_post_meta( $p->ID, '_gl_shot_tries' );
+		}
+		$done[] = $from;
+	}
+	update_option( 'gl_progetti_fixes', $done, false );
+}
